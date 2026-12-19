@@ -3,95 +3,82 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ABY MARKET - Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABY MARKET | Admin</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial;background:#061735;color:white}
-header{background:#0b3472;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#72baff}
-.owner{font-size:12px;color:#c3dcff}
+*{box-sizing:border-box}
+body{margin:0;background:#061735;color:white;font-family:Arial}
+header{background:#0b3472;padding:20px;font-size:23px;font-weight:bold;color:#8bcaff}
 .layout{display:flex;min-height:100vh}
-aside{width:220px;background:#092650;padding:20px 12px}
-.menu{padding:15px;margin-bottom:8px;border-radius:10px;cursor:pointer;color:#c8dcff}
-.menu:hover,.active{background:#1764bd;color:white}
-main{flex:1;padding:25px;min-width:0}
-h2{margin-bottom:8px}
+aside{width:190px;background:#092650;padding:15px}
+.menu{padding:14px;margin-bottom:8px;border-radius:10px;cursor:pointer;color:#d5e8ff}
+.menu.active,.menu:hover{background:#1764bd}
+main{padding:22px;flex:1;min-width:0}
+h2{margin-top:0}
 .sub{color:#9fc8ff;font-size:13px;margin-bottom:22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
-.card{background:linear-gradient(135deg,#104a98,#087fe5);padding:19px;border-radius:15px;border:1px solid #3789e6}
-.card .emoji{font-size:30px;margin-bottom:12px}
-.card small{color:#d5eaff}
-.card h2{font-size:25px;margin-top:10px}
-.panel{background:#0b2856;padding:20px;border-radius:15px;margin-top:22px;border:1px solid #24518d}
-.panel h3{margin-bottom:17px}
-input,select{width:100%;padding:12px;margin:7px 0 14px;background:#061735;border:1px solid #3674bd;border-radius:9px;color:white}
-input[type=file]{padding:10px}
-button{background:#1684ed;border:0;color:white;padding:12px 17px;border-radius:9px;font-weight:bold;cursor:pointer}
-button:hover{background:#389cff}
-.preview{width:100%;max-width:180px;border-radius:12px;margin:10px 0;display:none}
-.product{background:#103b78;border-radius:12px;padding:13px;margin-top:12px;display:flex;align-items:center;gap:12px}
-.product img{width:65px;height:65px;object-fit:cover;border-radius:9px}
-.product-info{flex:1;min-width:0}
-.product-info small{color:#c3ddff}
-.delete{background:#d33d57;padding:9px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:linear-gradient(135deg,#1253a5,#087fe5);border:1px solid #398eea;border-radius:17px;padding:18px;min-height:130px}
+.emoji{font-size:30px;margin-bottom:12px}
+.card small{color:#d8eaff}
+.card h2{font-size:25px;margin:10px 0 0}
+.panel{background:#0b2856;border:1px solid #24518d;border-radius:15px;padding:18px;margin-top:22px}
+input,select{width:100%;padding:12px;margin:8px 0 15px;background:#061735;color:white;border:1px solid #398eea;border-radius:9px}
+button{background:#1684ed;color:white;border:0;border-radius:9px;padding:12px 17px;font-weight:bold}
+.product{background:#103b78;padding:13px;margin-top:10px;border-radius:12px;display:flex;gap:12px;align-items:center}
+.product img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+.info{flex:1}
+.delete{background:#d33d57}
 .hidden{display:none}
-@media(max-width:650px){
-.layout{display:block}
-aside{width:100%;display:flex;overflow-x:auto;padding:9px}
-.menu{white-space:nowrap;margin:0 3px;padding:12px}
-main{padding:16px}
+@media(max-width:600px){
+ .layout{display:block}
+ aside{width:auto;display:flex;overflow-x:auto;padding:8px}
+ .menu{white-space:nowrap;padding:12px;margin:3px}
+ main{padding:15px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card{padding:13px;min-height:120px}
 }
 </style>
 </head>
 <body>
 
-<header>
- <div class="logo">ABY MARKET</div>
- <div class="owner">OWNER / ADMIN</div>
-</header>
+<header>💙 ABY MARKET</header>
 
 <div class="layout">
 <aside>
- <div class="menu active" onclick="page('dashboard',this)">🏠 Dashboard</div>
- <div class="menu" onclick="page('produk',this)">🛍️ Produk</div>
- <div class="menu" onclick="page('pesanan',this)">📦 Pesanan</div>
- <div class="menu" onclick="page('pengguna',this)">👥 Pengguna</div>
- <div class="menu" onclick="page('pembayaran',this)">💳 Pembayaran</div>
- <div class="menu" onclick="page('pengaturan',this)">⚙️ Pengaturan</div>
+<div class="menu active" onclick="show('dashboard',this)">🏠 Dashboard</div>
+<div class="menu" onclick="show('produk',this)">🛍️ Produk</div>
+<div class="menu" onclick="show('pesanan',this)">📦 Pesanan</div>
+<div class="menu" onclick="show('pengguna',this)">👥 Pengguna</div>
+<div class="menu" onclick="show('pembayaran',this)">💳 Pembayaran</div>
+<div class="menu" onclick="show('pengaturan',this)">⚙️ Pengaturan</div>
 </aside>
 
 <main>
-
 <section id="dashboard">
 <h2>Dashboard Admin 👋</h2>
-<p class="sub">Selamat datang di ABY MARKET.</p>
+<p class="sub">Selamat datang di ABY MARKET</p>
 
 <div class="cards">
- <div class="card"><div class="emoji">🛍️</div><small>Total Produk</small><h2 id="total">0</h2></div>
- <div class="card"><div class="emoji">👥</div><small>Total Pengguna</small><h2>0</h2></div>
- <div class="card"><div class="emoji">📦</div><small>Total Pesanan</small><h2>0</h2></div>
- <div class="card"><div class="emoji">✅</div><small>Pesanan Selesai</small><h2>0</h2></div>
- <div class="card"><div class="emoji">💰</div><small>Total Pendapatan</small><h2>Rp 0</h2></div>
+<div class="card"><div class="emoji">🛍️</div><small>Total Produk</small><h2 id="total">0</h2></div>
+<div class="card"><div class="emoji">👥</div><small>Total Pengguna</small><h2>0</h2></div>
+<div class="card"><div class="emoji">📦</div><small>Total Pesanan</small><h2>0</h2></div>
+<div class="card"><div class="emoji">✅</div><small>Pesanan Selesai</small><h2>0</h2></div>
+<div class="card"><div class="emoji">💰</div><small>Total Pendapatan</small><h2>Rp 0</h2></div>
 </div>
 
 <div class="panel">
-<h3>💙 ABY MARKET</h3>
-<p>Selamat datang di pusat pengelolaan toko kamu.</p>
-<p style="margin-top:12px;color:#9fc8ff">Versi dashboard: Blue Edition</p>
+<h3>💙 Selamat datang, Owner!</h3>
+<p>Kelola ABY MARKET melalui dashboard ini.</p>
 </div>
 </section>
 
 <section id="produk" class="hidden">
-<h2>🛍️ Manajemen Produk</h2>
-<p class="sub">Tambahkan dan kelola katalog toko.</p>
-
+<h2>🛍️ Kelola Produk</h2>
+<p class="sub">Tambahkan produk ke katalog.</p>
 <div class="panel">
-<h3>Tambah Produk Baru</h3>
-
-<label>Nama Produk</label>
-<input id="nama" placeholder="Masukkan nama produk">
-
+<h3>Tambah Produk</h3>
+<label>Nama produk</label>
+<input id="nama" placeholder="Nama produk">
 <label>Kategori</label>
 <select id="kategori">
 <option>Top Up Game</option>
@@ -99,135 +86,94 @@ main{padding:16px}
 <option>Sewa Panel</option>
 <option>Lainnya</option>
 </select>
-
-<label>Harga (Rp)</label>
-<input id="harga" type="number" placeholder="Masukkan harga">
-
-<label>Gambar Produk</label>
-<input id="gambar" type="file" accept="image/*" onchange="previewImage()">
-<img id="preview" class="preview">
-
-<button onclick="addProduct()">＋ Tambahkan Produk</button>
+<label>Harga</label>
+<input id="harga" type="number" placeholder="Harga Rp">
+<label>Foto produk</label>
+<input id="gambar" type="file" accept="image/*">
+<button onclick="addProduct()">＋ Tambah Produk</button>
 </div>
-
 <div class="panel">
 <h3>Daftar Produk</h3>
-<div id="list">Belum ada produk.</div>
+<div id="list"></div>
 </div>
 </section>
 
 <section id="pesanan" class="hidden">
-<h2>📦 Manajemen Pesanan</h2>
-<p class="sub">Pantau pesanan pelanggan.</p>
-<div class="panel">Belum terhubung ke database pesanan.</div>
+<h2>📦 Pesanan</h2>
+<div class="panel">Database pesanan belum terhubung.</div>
 </section>
 
 <section id="pengguna" class="hidden">
-<h2>👥 Manajemen Pengguna</h2>
-<p class="sub">Data pelanggan ABY MARKET.</p>
-<div class="panel">Sistem akun pengguna belum terhubung.</div>
+<h2>👥 Pengguna</h2>
+<div class="panel">Database pengguna belum terhubung.</div>
 </section>
 
 <section id="pembayaran" class="hidden">
 <h2>💳 Pembayaran</h2>
-<p class="sub">Pantau transaksi toko.</p>
-<div class="panel">Payment gateway belum dihubungkan.</div>
+<div class="panel">Payment gateway belum terhubung.</div>
 </section>
 
 <section id="pengaturan" class="hidden">
 <h2>⚙️ Pengaturan</h2>
-<p class="sub">Pengaturan ABY MARKET.</p>
-<div class="panel">
-<h3>Informasi Toko</h3>
-<p>Nama: ABY MARKET</p>
-<p style="margin-top:10px">Pemilik: Admin ABY</p>
-<p style="margin-top:10px">Tema: Blue Edition</p>
-</div>
+<div class="panel">ABY MARKET — BLUE EDITION 💙</div>
 </section>
-
 </main>
 </div>
 
 <script>
 let products=JSON.parse(localStorage.getItem('aby_products')||'[]');
-let selectedImage='';
 
-function page(id,el){
- document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- document.querySelectorAll('.menu').forEach(m=>m.classList.remove('active'));
- el.classList.add('active');
-}
-
-function previewImage(){
- const file=document.getElementById('gambar').files[0];
- if(!file)return;
- if(file.size>1000000){
- alert('Ukuran gambar maksimal 1 MB.');
- return;
- }
- const reader=new FileReader();
- reader.onload=e=>{
- selectedImage=e.target.result;
- const img=document.getElementById('preview');
- img.src=selectedImage;
- img.style.display='block';
- };
- reader.readAsDataURL(file);
+function show(id,el){
+document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.menu').forEach(x=>x.classList.remove('active'));
+el.classList.add('active');
 }
 
 function addProduct(){
- const nama=document.getElementById('nama').value.trim();
- const harga=Number(document.getElementById('harga').value);
- const kategori=document.getElementById('kategori').value;
+let nama=document.getElementById('nama').value.trim();
+let harga=Number(document.getElementById('harga').value);
+let kategori=document.getElementById('kategori').value;
+let file=document.getElementById('gambar').files[0];
 
- if(!nama||!harga||harga<=0){
- alert('Lengkapi nama dan harga produk.');
- return;
- }
+if(!nama||harga<=0||!file){alert('Lengkapi semua data dan foto!');return}
+if(file.size>500000){alert('Foto maksimal 500 KB');return}
 
- products.push({nama,harga,kategori,gambar:selectedImage});
- try{
- localStorage.setItem('aby_products',JSON.stringify(products));
- }catch(e){
- products.pop();
- alert('Penyimpanan browser penuh. Gunakan gambar lebih kecil.');
- return;
- }
-
- document.getElementById('nama').value='';
- document.getElementById('harga').value='';
- document.getElementById('gambar').value='';
- document.getElementById('preview').style.display='none';
- selectedImage='';
- render();
- alert('Produk berhasil ditambahkan!');
+let reader=new FileReader();
+reader.onload=function(e){
+products.push({nama,harga,kategori,gambar:e.target.result});
+try{
+localStorage.setItem('aby_products',JSON.stringify(products));
+render();
+alert('Produk ditambahkan!');
+}catch(err){
+products.pop();
+alert('Penyimpanan browser penuh.');
 }
-
-function removeProduct(i){
- if(confirm('Hapus produk ini?')){
- products.splice(i,1);
- localStorage.setItem('aby_products',JSON.stringify(products));
- render();
- }
+};
+reader.readAsDataURL(file);
 }
 
 function render(){
- document.getElementById('total').textContent=products.length;
- document.getElementById('list').innerHTML=products.map((p,i)=>`
- <div class="product">
- ${p.gambar?`<img src="${p.gambar}" alt="Produk">`:'<div style="font-size:35px">🛍️</div>'}
- <div class="product-info">
- <b>${escapeText(p.nama)}</b><br>
- <small>${escapeText(p.kategori)}</small><br>
- <small>Rp ${Number(p.harga).toLocaleString('id-ID')}</small>
- </div>
- <button class="delete" onclick="removeProduct(${i})">Hapus</button>
- </div>`).join('')||'Belum ada produk.';
+document.getElementById('total').textContent=products.length;
+document.getElementById('list').innerHTML=products.map((p,i)=>`
+<div class="product">
+<img src="${p.gambar}" alt="Produk">
+<div class="info"><b>${safe(p.nama)}</b><br><small>${safe(p.kategori)}</small><br><small>Rp ${Number(p.harga).toLocaleString('id-ID')}</small></div>
+<button class="delete" onclick="removeProduct(${i})">Hapus</button>
+</div>`).join('')||'Belum ada produk.';
 }
 
-function escapeText(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function removeProduct(i){
+if(confirm('Hapus produk?')){
+products.splice(i,1);
+localStorage.setItem('aby_products',JSON.stringify(products));
+render();
+}
 }
 render();
 </script>
