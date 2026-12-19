@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABY NEXORA</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#070b16;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#0d1528;border-bottom:1px solid #173b75;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold;color:#299cff}
+button{background:#087bea;color:white;border:0;padding:11px 17px;border-radius:9px;cursor:pointer}
+.hero{margin:20px;padding:25px;border-radius:16px;background:linear-gradient(130deg,#102d61,#087bea)}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d8eaff}
+section{padding:20px}
+h2{font-size:20px;margin-bottom:15px}
+.categories{display:flex;gap:10px;overflow:auto;padding-bottom:12px}
+.category{background:#111d34;border:1px solid #1b3c70;padding:12px 15px;border-radius:10px;white-space:nowrap}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.product{background:#101a2e;border:1px solid #1a3157;border-radius:13px;overflow:hidden}
+.pic{height:110px;background:linear-gradient(135deg,#123c7b,#071326);display:flex;align-items:center;justify-content:center;font-size:42px}
+.info{padding:12px}
+.info h3{font-size:15px;margin-bottom:8px}
+.info p{font-size:12px;color:#a9bad5;margin-bottom:12px}
+.detail{width:100%}
+.modal{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-box{background:#111d34;border:1px solid #2765b2;border-radius:15px;padding:22px;width:100%;max-width:380px}
+.modal-box h2{color:#43a5ff}
+.modal-box p{color:#c3d2e8;line-height:1.6;margin-bottom:18px}
+.choice{width:100%;margin-bottom:10px}
+.close{background:#27364d;width:100%}
+footer{text-align:center;color:#8092ad;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ABY NEXORA</div>
+<button onclick="alert('Login segera tersedia')">Login</button>
+</header>
+
+<div class="hero">
+<h1>Welcome to ABY NEXORA</h1>
+<p>Temukan berbagai kebutuhan digital dalam satu tempat.</p>
+</div>
+
+<section>
+<h2>Kategori Produk</h2>
+<div class="categories">
+<div class="category">💬 WhatsApp</div>
+<div class="category">🤖 Bot & Panel</div>
+<div class="category">🎮 Game</div>
+<div class="category">📱 Suntik Sosmed</div>
+<div class="category">📶 Pulsa & Data</div>
+</div>
+</section>
+
+<section>
+<h2>Produk Populer</h2>
+<div class="products">
+<div class="product">
+<div class="pic">💬</div>
+<div class="info"><h3>JPM Nusantara</h3><p>Jasa promosi WhatsApp</p>
+<button class="detail" onclick="showDetail('JPM Nusantara','Jasa promosi melalui grup WhatsApp.')">Detail Produk</button></div>
+</div>
+
+<div class="product">
+<div class="pic">🤖</div>
+<div class="info"><h3>Sewa Bot & Panel</h3><p>Layanan bot dan panel</p>
+<button class="detail" onclick="showChoices()">Detail Produk</button></div>
+</div>
+
+<div class="product">
+<div class="pic">🎮</div>
+<div class="info"><h3>Game & Top Up</h3><p>Kebutuhan game favoritmu</p>
+<button class="detail" onclick="showDetail('Game & Top Up','Pilihan layanan top up game yang tersedia.')">Detail Produk</button></div>
+</div>
+
+<div class="product">
+<div class="pic">📱</div>
+<div class="info"><h3>Suntik Sosmed</h3><p>Layanan media sosial</p>
+<button class="detail" onclick="showDetail('Suntik Sosmed','Pilihan layanan media sosial yang tersedia.')">Detail Produk</button></div>
+</div>
+
+<div class="product">
+<div class="pic">📶</div>
+<div class="info"><h3>Pulsa & Paket Data</h3><p>Isi ulang pulsa dan internet</p>
+<button class="detail" onclick="showDetail('Pulsa & Paket Data','Pilihan operator dan paket yang tersedia.')">Detail Produk</button></div>
+</div>
+</div>
+</section>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h2 id="title"></h2>
+<p id="description"></p>
+<div id="choices"></div>
+<button class="close" onclick="closeDetail()">Kembali</button>
+</div>
+</div>
+
+<footer>© 2026 ABY NEXORA · Digital Marketplace</footer>
+
+<script>
+function showDetail(name,description){
+document.getElementById('title').textContent=name;
+document.getElementById('description').textContent=description;
+document.getElementById('choices').innerHTML='';
+document.getElementById('modal').style.display='flex';
+}
+function showChoices(){
+document.getElementById('title').textContent='Sewa Bot & Panel';
+document.getElementById('description').textContent='Silakan pilih layanan yang ingin dilihat.';
+document.getElementById('choices').innerHTML=
+'<button class="choice" onclick="showDetail(\'Sewa Bot WhatsApp\',\'Informasi paket sewa bot WhatsApp akan tersedia di sini.\')">Sewa Bot WhatsApp</button>'+
+'<button class="choice" onclick="showDetail(\'Sewa Panel\',\'Informasi paket sewa panel akan tersedia di sini.\')">Sewa Panel</button>';
+document.getElementById('modal').style.display='flex';
+}
+function closeDetail(){
+document.getElementById('modal').style.display='none';
+}
+</script>
+</body>
+</html>
