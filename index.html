@@ -3,186 +3,208 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABY MARKET</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#070b16;color:white;font-family:Arial,sans-serif}
-header{padding:18px 20px;background:#0d1528;border-bottom:1px solid #193b68;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
-.logo{font-size:22px;font-weight:bold;color:#168bff}
-.login{background:#087bea;color:white;padding:10px 17px;border:0;border-radius:10px}
-main{padding:20px;max-width:900px;margin:auto}
-.hero{padding:30px 25px;border-radius:22px;background:linear-gradient(120deg,#123c78,#087bea);margin:18px 0 30px}
-.hero h1{font-size:29px;margin:0 0 12px}
+body{margin:0;background:#080e1c;color:white;font-family:Arial,sans-serif}
+header{background:#101c32;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #23436d;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#2995ff}
+button{cursor:pointer}
+main{max-width:950px;margin:auto;padding:18px}
+.hero{background:linear-gradient(120deg,#123d78,#087bea);padding:28px 22px;border-radius:20px;margin:15px 0 28px}
+.hero h1{margin:0 0 12px;font-size:28px}
 .hero p{color:#e0efff;line-height:1.5}
-h2{font-size:22px;margin:30px 0 17px}
-.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:12px}
-.cat{white-space:nowrap;padding:13px 17px;border-radius:13px;background:#111e35;border:1px solid #294978;color:white;font-size:14px}
+h2{font-size:21px;margin:27px 0 15px}
+.categories{display:flex;gap:9px;overflow:auto;padding-bottom:12px}
+.cat{background:#14233b;color:white;border:1px solid #294b76;border-radius:12px;padding:13px 16px;white-space:nowrap}
 .cat.active{background:#087bea}
-.platforms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.platform{background:linear-gradient(120deg,#123c78,#087bea);padding:17px 10px;border:0;border-radius:14px;color:white;font-size:16px;min-height:65px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.product{background:#101b30;border:1px solid #213b60;border-radius:16px;overflow:hidden}
-.picture{height:115px;background:linear-gradient(135deg,#123c78,#087bea);display:flex;align-items:center;justify-content:center;font-size:43px}
-.info{padding:13px}
-.info h3{font-size:16px;margin:4px 0 8px}
-.info p{font-size:13px;color:#aabbd4;line-height:1.5;min-height:35px}
-.detail{width:100%;padding:12px;background:#087bea;border:0;border-radius:10px;color:white;font-size:14px}
-.back{background:#172943;color:white;border:1px solid #31527e;padding:11px 16px;border-radius:10px;margin-bottom:18px}
-.empty{text-align:center;padding:30px;color:#aabbd4;grid-column:1/-1}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.platform,.product{background:#13213a;border:1px solid #29466d;border-radius:15px;overflow:hidden}
+.platform{padding:20px 10px;text-align:center;color:white;font-size:16px}
+.platform span{display:block;font-size:32px;margin-bottom:10px}
+.product{padding:15px}
+.product h3{font-size:15px;margin:5px 0 9px}
+.product p{font-size:12px;color:#a9bad2;line-height:1.5}
+.product button{width:100%;padding:11px;border:0;border-radius:10px;background:#087bea;color:white}
+.back{padding:11px 16px;background:#1a2d49;color:white;border:1px solid #38577e;border-radius:10px;margin-bottom:15px}
+.sub{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.sub button{background:#172b48;border:1px solid #34577e;color:white;padding:10px 13px;border-radius:10px}
+.sub button.active{background:#087bea}
 .hidden{display:none}
-footer{text-align:center;color:#8193ad;padding:30px 15px;font-size:13px}
+.empty{text-align:center;color:#aabbd4;padding:30px;grid-column:1/-1}
+footer{text-align:center;color:#8495ae;padding:30px;font-size:13px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">ABY MARKET</div>
-<button class="login" onclick="alert('Fitur login akan segera tersedia.')">Login</button>
+<div>🛍️ STORE</div>
 </header>
 
 <main>
-<section class="hero">
-<h1>Welcome to ABY MARKET</h1>
-<p>Temukan berbagai kebutuhan dan layanan dalam satu tempat.</p>
-</section>
+<div class="hero">
+<h1>WELCOME TO ABY MARKET</h1>
+<p>Temukan berbagai layanan digital dan kebutuhanmu dalam satu tempat.</p>
+</div>
 
 <section id="home">
 <h2>Kategori Produk</h2>
 <div class="categories">
-<button class="cat active" onclick="category('Semua',this)">Semua</button>
-<button class="cat" onclick="category('WhatsApp',this)">💬 WhatsApp</button>
-<button class="cat" onclick="category('Suntik Sosmed',this)">📱 Suntik Sosmed</button>
-<button class="cat" onclick="category('Bot & Panel',this)">🤖 Bot & Panel</button>
-<button class="cat" onclick="category('Game',this)">🎮 Game</button>
-<button class="cat" onclick="category('Top Up',this)">💳 Top Up</button>
+<button class="cat active" onclick="showCategory('Semua',this)">Semua</button>
+<button class="cat" onclick="showCategory('WhatsApp',this)">💬 WhatsApp</button>
+<button class="cat" onclick="showCategory('Suntik Sosmed',this)">📱 Suntik Sosmed</button>
+<button class="cat" onclick="showCategory('Bot & Panel',this)">🤖 Bot & Panel</button>
+<button class="cat" onclick="showCategory('Game',this)">🎮 Game</button>
+<button class="cat" onclick="showCategory('Top Up',this)">💳 Top Up</button>
 </div>
-
-<h2 id="heading">Produk Populer</h2>
-<div class="products" id="products"></div>
+<h2 id="homeTitle">Produk Kami</h2>
+<div class="grid" id="homeProducts"></div>
 </section>
 
 <section id="social" class="hidden">
-<button class="back" onclick="goHome()">← Kembali</button>
-<h2 id="socialTitle">Suntik Sosmed</h2>
-<div class="platforms" id="platforms"></div>
+<button class="back" onclick="home()">← Kembali</button>
+<h2>Pilih Platform</h2>
+<div class="grid" id="platforms"></div>
 </section>
 
 <section id="services" class="hidden">
-<button class="back" onclick="goSocial()">← Kembali</button>
-<h2 id="serviceTitle">Daftar Produk</h2>
-<div class="products" id="serviceProducts"></div>
+<button class="back" onclick="socialHome()">← Platform</button>
+<h2 id="platformTitle"></h2>
+<p style="color:#aabbd4;font-size:13px">Pilih layanan yang ingin dilihat.</p>
+<div class="sub" id="serviceTypes"></div>
+<div class="sub" id="countries">
+<button class="active" onclick="setCountry('Indonesia',this)">🇮🇩 Indonesia</button>
+<button onclick="setCountry('All Negara',this)">🌍 All Negara</button>
+</div>
+<h2>Daftar Layanan</h2>
+<div class="grid" id="serviceList"></div>
 </section>
 </main>
 
-<footer>
-© 2026 ABY MARKET<br>
-All Rights Reserved.
-</footer>
+<footer>© 2026 ABY MARKET · All Rights Reserved</footer>
 
 <script>
-const icons={
-"Instagram":"📸","TikTok":"🎵","Facebook":"📘",
-"YouTube":"▶️","Shopee / Tokopedia":"🛒",
-"Twitter / X":"🐦","Twitch":"🎮","Pinterest":"📌",
-"Spotify":"🎧","Telegram":"✈️","LinkedIn":"💼",
-"WhatsApp":"💬"
-};
-
 const platforms=[
-"Instagram","TikTok","Facebook","YouTube",
-"Shopee / Tokopedia","Twitter / X","Twitch",
-"Pinterest","Spotify","Telegram","LinkedIn","WhatsApp"
+["Instagram","📸"],["TikTok","🎵"],["Facebook","📘"],
+["YouTube","▶️"],["Shopee / Tokopedia","🛒"],
+["Twitter / X","🐦"],["Twitch","🎮"],["Pinterest","📌"],
+["Spotify","🎧"],["Telegram","✈️"],["LinkedIn","💼"],
+["WhatsApp","💬"]
 ];
 
-const services={
-"Instagram":["Followers Instagram","Likes Instagram","Views Instagram"],
-"TikTok":["Followers TikTok","Likes TikTok","Views TikTok"],
-"Facebook":["Followers Facebook","Likes Facebook","Views Facebook"],
-"YouTube":["Subscribers YouTube","Views YouTube","Likes YouTube"],
-"Shopee / Tokopedia":["Followers Toko","Views Produk"],
-"Twitter / X":["Followers Twitter","Likes Twitter","Views Twitter"],
-"Twitch":["Followers Twitch","Views Twitch"],
-"Pinterest":["Followers Pinterest","Saves Pinterest"],
-"Spotify":["Followers Spotify","Plays Spotify"],
-"Telegram":["Members Telegram","Views Telegram"],
-"LinkedIn":["Followers LinkedIn","Likes LinkedIn"],
-"WhatsApp":["Followers Saluran WhatsApp","Views Status WhatsApp"]
+const catalog={
+"Instagram":["Followers","Likes","Views","Story Views","Reels Views","Saves","Shares","Comments","Impressions","Reach"],
+"TikTok":["Followers","Likes","Views","Shares","Comments","Saves","Live Viewers"],
+"Facebook":["Followers","Likes","Views","Shares","Comments","Reactions","Video Views"],
+"YouTube":["Subscribers","Views","Likes","Comments","Shares","Shorts Views"],
+"Shopee / Tokopedia":["Followers Toko","Product Views","Product Likes"],
+"Twitter / X":["Followers","Likes","Views","Retweets","Comments"],
+"Twitch":["Followers","Live Viewers","Views"],
+"Pinterest":["Followers","Saves","Views","Clicks"],
+"Spotify":["Followers","Monthly Listeners","Plays"],
+"Telegram":["Members","Post Views","Reactions"],
+"LinkedIn":["Followers","Connections","Post Likes","Post Views"],
+"WhatsApp":["Followers Saluran","Views Status","Reactions"]
 };
 
-const data=[
-{name:"JPM Nusantara",category:"WhatsApp",icon:"💬",desc:"Jasa promosi WhatsApp."},
-{name:"Sewa Bot",category:"Bot & Panel",icon:"🤖",desc:"Layanan penyewaan bot WhatsApp."},
-{name:"Sewa Panel",category:"Bot & Panel",icon:"🖥️",desc:"Layanan penyewaan panel."}
+const simple=[
+{name:"JPM Nusantara",category:"WhatsApp",icon:"💬",desc:"Layanan promosi WhatsApp."},
+{name:"Sewa Bot",category:"Bot & Panel",icon:"🤖",desc:"Penyewaan bot WhatsApp."},
+{name:"Sewa Panel",category:"Bot & Panel",icon:"🖥️",desc:"Penyewaan panel."}
 ];
+
+let currentPlatform="";
+let currentService="Followers";
+let currentCountry="Indonesia";
 
 function card(name,icon,desc){
 return `<div class="product">
-<div class="picture">${icon}</div>
-<div class="info">
-<h3>${name}</h3>
+<h3>${icon} ${name}</h3>
 <p>${desc}</p>
-<button class="detail" onclick="details('${name.replace(/'/g,"\\'")}')">Detail Produk</button>
-</div></div>`;
+<button onclick="detail('${name.replace(/'/g,"\\'")}')">Detail Produk</button>
+</div>`;
 }
 
-function details(name){
-alert(name+"\n\nDetail dan harga produk akan segera ditambahkan.");
+function detail(name){
+alert(name+"\n\nHarga: Belum ditambahkan.\nStatus: Menunggu katalog supplier.");
 }
 
-function category(name,btn){
+function showCategory(name,btn){
 document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
 btn.classList.add('active');
-document.getElementById('heading').textContent=
-name==='Semua'?'Produk Populer':name;
+document.getElementById('homeTitle').textContent=name==="Semua"?"Produk Kami":name;
+document.getElementById('home').classList.remove('hidden');
+document.getElementById('social').classList.add('hidden');
+document.getElementById('services').classList.add('hidden');
 
-if(name==='Suntik Sosmed'){
+if(name==="Suntik Sosmed"){
 document.getElementById('home').classList.add('hidden');
 document.getElementById('social').classList.remove('hidden');
 return;
 }
-
-document.getElementById('home').classList.remove('hidden');
-document.getElementById('social').classList.add('hidden');
-document.getElementById('services').classList.add('hidden');
-
-let list=name==='Semua'?data:data.filter(x=>x.category===name);
-
-if(name==='Game'||name==='Top Up'){
-document.getElementById('products').innerHTML=
-'<div class="empty">Produk segera ditambahkan.</div>';
-}else{
-document.getElementById('products').innerHTML=
+let list=name==="Semua"?simple:simple.filter(x=>x.category===name);
+document.getElementById('homeProducts').innerHTML=
 list.length?list.map(x=>card(x.name,x.icon,x.desc)).join(''):
-'<div class="empty">Belum ada produk.</div>';
-}
-}
-
-function showPlatforms(){
-document.getElementById('platforms').innerHTML=
-platforms.map(p=>`<button class="platform" onclick="showServices('${p}')">${icons[p]} ${p}</button>`).join('');
+'<div class="empty">Produk akan segera ditambahkan.</div>';
 }
 
-function showServices(platform){
-document.getElementById('social').classList.add('hidden');
-document.getElementById('services').classList.remove('hidden');
-document.getElementById('serviceTitle').textContent=platform;
-document.getElementById('serviceProducts').innerHTML=
-services[platform].map(s=>card(s,icons[platform],"Layanan "+s+".")).join('');
-}
-
-function goHome(){
-document.getElementById('social').classList.add('hidden');
-document.getElementById('home').classList.remove('hidden');
-}
-
-function goSocial(){
+function socialHome(){
 document.getElementById('services').classList.add('hidden');
 document.getElementById('social').classList.remove('hidden');
 }
 
-showPlatforms();
-category('Semua',document.querySelector('.cat'));
+function home(){
+document.getElementById('social').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+}
+
+function openPlatform(name,icon){
+currentPlatform=name;
+currentService=catalog[name][0];
+currentCountry="Indonesia";
+document.getElementById('social').classList.add('hidden');
+document.getElementById('services').classList.remove('hidden');
+document.getElementById('platformTitle').textContent=icon+" "+name;
+renderTypes();
+renderServices();
+}
+
+function renderTypes(){
+document.getElementById('serviceTypes').innerHTML=
+catalog[currentPlatform].map(s=>
+`<button class="${s===currentService?'active':''}" onclick="chooseService('${s}',this)">${s}</button>`
+).join('');
+}
+
+function chooseService(s){
+currentService=s;
+renderTypes();
+renderServices();
+}
+
+function setCountry(c){
+currentCountry=c;
+document.querySelectorAll('#countries button').forEach(b=>b.classList.remove('active'));
+event.currentTarget.classList.add('active');
+renderServices();
+}
+
+function renderServices(){
+const name=currentPlatform+" "+currentService;
+const variants=["Standard","Refill","No Refill"];
+document.getElementById('serviceList').innerHTML=
+variants.map(v=>card(name+" "+currentCountry+" "+v,"📦",
+"Varian "+currentCountry+" · "+v+". Harga dan ketersediaan menyusul.")).join('');
+}
+
+document.getElementById('platforms').innerHTML=platforms.map(p=>
+`<button class="platform" onclick="openPlatform('${p[0]}','${p[1]}')"><span>${p[1]}</span>${p[0]}</button>`
+).join('');
+
+showCategory("Semua",document.querySelector('.cat'));
 </script>
 </body>
 </html>
