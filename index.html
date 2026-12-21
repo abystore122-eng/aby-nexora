@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,8 +10,7 @@
 body{margin:0;background:radial-gradient(circle at 80% 0%,#142d55,transparent 34%),var(--bg);color:var(--white);font-family:Arial,sans-serif}
 header{position:sticky;top:0;background:#080e1dee;border-bottom:1px solid #203451;z-index:5}
 .nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:20px;letter-spacing:1px}
-.logo span{color:var(--cyan)}
+.logo{font-weight:900;font-size:20px;letter-spacing:1px}.logo span{color:var(--cyan)}
 .pill{border:1px solid #2b4b73;padding:9px 13px;border-radius:30px;font-size:12px;color:#b9d8ff}
 main{max-width:1100px;margin:auto;padding:30px 20px 70px}
 .hero{padding:34px 28px;border:1px solid #24466e;border-radius:24px;background:linear-gradient(120deg,#102344,#0b1426 70%)}
@@ -21,19 +19,16 @@ h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:13px 0}
 .hero p{color:#b7c6dc;line-height:1.6}
 .search{margin:24px 0;width:100%;padding:14px;border:1px solid #294363;border-radius:13px;background:#0d1728;color:white;font-size:14px}
 .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:26px 0 15px}
-h2{font-size:20px;margin:0}
-.hint{color:#9aabc4;font-size:12px}
+h2{font-size:20px;margin:0}.hint{color:#9aabc4;font-size:12px}
 .grid,.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .category{border:1px solid #398bff;border-radius:17px;padding:18px;background:linear-gradient(145deg,#1766c5,#123d78);color:white;text-align:left;cursor:pointer;min-height:125px}
 .symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#1d4d83;color:#9ce5ff;font-size:20px;margin-bottom:13px}
 .symbol svg{display:block;filter:drop-shadow(0 2px 4px #0005)}
-.category strong{display:block;margin-bottom:6px}
-.category small{color:#c3dcff;line-height:1.4}
+.category strong{display:block;margin-bottom:6px}.category small{color:#c3dcff;line-height:1.4}
 .hidden{display:none!important}
 .back{border:1px solid #31547c;border-radius:10px;padding:10px 13px;background:#12213a;color:#d9eaff;cursor:pointer;margin:18px 0}
-.item{background:linear-gradient(145deg,#1766c5,#123d78);border:1px solid #398bff;border-radius:16px;padding:18px 14px;min-height:108px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px}
-.item strong{font-size:14px}
-.item small{display:block;color:#c3dcff;margin-top:5px}
+.item{background:linear-gradient(145deg,#1766c5,#123d78);border:1px solid #398bff;border-radius:16px;padding:16px 14px;min-height:108px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px}
+.item strong{font-size:14px}.item small{display:block;color:#c3dcff;margin-top:5px}
 .item button{border:0;background:linear-gradient(110deg,#2878e8,#27b8e9);color:white;font-weight:bold;border-radius:10px;padding:10px 13px;cursor:pointer}
 .notice{margin-top:24px;padding:15px;border:1px solid #233e60;background:#0d1829;border-radius:13px;color:#aebfd6;font-size:12px;line-height:1.6}
 footer{text-align:center;padding:25px;color:#7186a5;font-size:12px;border-top:1px solid #1a2b43}
@@ -42,183 +37,124 @@ footer{text-align:center;padding:25px;color:#7186a5;font-size:12px;border-top:1p
 </style>
 </head>
 <body>
-<header>
-<div class="nav">
-<div class="logo">ABY <span>NEXORA</span></div>
-<div class="pill">DIGITAL STORE</div>
-</div>
-</header>
+<header><div class="nav"><div class="logo">ABY <span>NEXORA</span></div><div class="pill">DIGITAL STORE</div></div></header>
 <main>
-<section class="hero">
-<div class="eyebrow">WELCOME TO ABY NEXORA</div>
-<h1>Everything you<br><span style="color:#62cfff">need, in one place.</span></h1>
-<p>Pilih kategori layanan yang kamu cari. Detail produk akan muncul setelah kamu memilih kategori.</p>
-</section>
-
+<section class="hero"><div class="eyebrow">WELCOME TO ABY NEXORA</div><h1>Everything you<br><span style="color:#62cfff">need, in one place.</span></h1><p>Pilih kategori layanan yang kamu cari. Detail produk akan muncul setelah kamu memilih kategori.</p></section>
 <input id="search" class="search" type="search" placeholder="Cari kategori...">
-
-<section id="home">
-<div class="section-head">
-<h2>Kategori layanan</h2>
-<span class="hint">Pilih untuk melihat produk</span>
-</div>
+<section id="home"><div class="section-head"><h2>Kategori layanan</h2><span class="hint">Pilih untuk melihat produk</span></div>
 <div class="grid">
 <button class="category" data-name="Top Up Game"><span class="symbol">🎮</span><strong>Top Up Game</strong><small>Mobile Legends, Free Fire, PUBG dan lainnya</small></button>
-
-<button class="category" data-name="Robux">
-<span class="symbol">
-<svg viewBox="0 0 100 100" width="38" height="38">
-<path d="M50 3 L88 25 L88 75 L50 97 L12 75 L12 25 Z" fill="#ffbd43" stroke="#ffe49a" stroke-width="5"/>
-<path d="M50 13 L79 30 L79 70 L50 87 L21 70 L21 30 Z" fill="#d98b19"/>
-<path d="M37 37 H63 V63 H37 Z" fill="#182b48" stroke="#ffe49a" stroke-width="4"/>
-</svg>
-</span>
-<strong>Robux</strong><small>Layanan top up Robux</small>
-</button>
-
+<button class="category" data-name="Robux"><span class="symbol">💠</span><strong>Robux</strong><small>Layanan top up Robux</small></button>
 <button class="category" data-name="Tools"><span class="symbol">🧰</span><strong>Tools</strong><small>Berbagai tools pilihan</small></button>
 <button class="category" data-name="NOKOS"><span class="symbol">📞</span><strong>NOKOS</strong><small>Nomor kosong</small></button>
 <button class="category" data-name="Pulsa & Paket Data"><span class="symbol">📱</span><strong>Pulsa & Paket Data</strong><small>Kebutuhan pulsa dan internet</small></button>
 <button class="category" data-name="JPM Nusantara"><span class="symbol">👥</span><strong>JPM Nusantara</strong><small>Jasa push member</small></button>
 <button class="category" data-name="Suntik Sosmed"><span class="symbol">📈</span><strong>Suntik Sosmed</strong><small>Instagram, TikTok, Facebook dan lainnya</small></button>
 <button class="category" data-name="Sewa Bot & Panel"><span class="symbol">🤖</span><strong>Sewa Bot & Panel</strong><small>Sewa bot dan panel</small></button>
-</div>
-</section>
-
-<section id="products" class="hidden">
-<button class="back" id="back">← Kembali</button>
-<div class="section-head">
-<h2 id="categoryTitle">Produk</h2>
-<span class="hint">Pilih produk untuk lanjut</span>
-</div>
-<div class="items" id="items"></div>
-<div class="notice">Harga dan detail akan ditampilkan sesuai katalog. Hubungi admin jika produk belum tersedia.</div>
-</section>
-
+</div></section>
+<section id="products" class="hidden"><button class="back" id="back">← Kembali</button><div class="section-head"><h2 id="categoryTitle">Produk</h2><span class="hint">Pilih produk untuk lanjut</span></div><div class="items" id="items"></div><div class="notice">Harga dan detail ditampilkan sesuai katalog. Hubungi admin jika produk belum tersedia.</div></section>
 <div class="notice">Transaksi diproses oleh admin. Pastikan pilihan produk dan data akun sudah benar sebelum melakukan pemesanan.</div>
 </main>
 <footer>© 2026 ABY NEXORA · Official Store</footer>
-
 <script>
 const data={
 "Top Up Game":["Mobile Legends","Free Fire","PUBG Mobile","Honor of Kings","Magic Chess: Go Go","Genshin Impact","Roblox Game Pass"],
 "Robux":["Robux via VILOG","Robux via Gamepass","Robux via Username","Robux Gift Card","Item Roblox"],
-"Tools":["Tools pilihan"],
-"NOKOS":["NOKOS Indonesia","NOKOS negara lain"],
-"Pulsa & Paket Data":["Pulsa","Paket Data"],
-"JPM Nusantara":["Jasa Push Member (JPM)"],
+"Tools":["Tools pilihan"],"NOKOS":["NOKOS Indonesia","NOKOS negara lain"],
+"Pulsa & Paket Data":["Pulsa","Paket Data"],"JPM Nusantara":["Jasa Push Member (JPM)"],
 "Suntik Sosmed":["Instagram","TikTok","Facebook","YouTube","Shopee / Tokopedia","Twitter / X","Twitch","Pinterest","Spotify","Telegram","LinkedIn","WhatsApp","Semua Sosmed"],
 "Sewa Bot & Panel":["Sewa Bot WhatsApp","Sewa Panel"]
 };
-
 const prices={
-"Robux Gift Card":[
-["100 Robux","21.000"],["200 Robux","42.500"],["250 Robux","47.500"],["300 Robux","59.000"],["400 Robux","83.000"],["500 Robux","94.445"],["800 Robux","143.000"],["1.000 Robux","170.000"],["1.200 Robux","208.500"],["1.500 Robux","244.000"],["1.600 Robux","263.988"],["1.700 Robux","272.499"],["2.000 Robux","330.499"],["2.200 Robux","378.988"],["2.500 Robux","415.449"],["2.700 Robux","440.489"],["3.000 Robux","476.445"],["3.600 Robux","565.239"],["4.000 Robux","650.000"],["4.500 Robux","740.000"]
-],
-"Robux via VILOG":[
-["80 Robux","15.500"],["400 Robux","77.988"],["500 Robux","75.000"],["800 Robux","140.460"],["1.000 Robux","145.500"],["1.500 Robux","227.900"],["1.700 Robux","270.000"],["2.000 Robux","283.880"],["4.500 Robux","610.880"],["10.000 Robux","1.190.000"],["22.500 Robux","2.720.000"]
-],
-"Robux via Gamepass":[
-["100 Robux","13.000"],["500 Robux","64.000"],["1.000 Robux","132.000"],["1.500 Robux","204.000"],["2.000 Robux","256.599"],["3.000 Robux","435.000"],["4.000 Robux","625.000"],["5.000 Robux","747.000"],["6.000 Robux","900.000"],["7.000 Robux","1.050.000"],["8.000 Robux","1.200.000"],["9.000 Robux","1.160.000"],["10.000 Robux","1.300.000"]
-],
-"Robux via Username":[
-["100 Robux","14.000"],["200 Robux","28.000"],["300 Robux","42.000"],["400 Robux","56.000"],["500 Robux","70.000"],["600 Robux","84.000"],["700 Robux","98.000"],["800 Robux","112.000"],["900 Robux","126.000"],["1.000 Robux","140.000"],["1.500 Robux","210.000"],["2.000 Robux","280.000"],["5.000 Robux","660.000"]
-]
+"Robux Gift Card":[["100 Robux","21.000"],["200 Robux","42.500"],["250 Robux","47.500"],["300 Robux","59.000"],["400 Robux","83.000"],["500 Robux","94.445"],["800 Robux","143.000"],["1.000 Robux","170.000"],["1.200 Robux","208.500"],["1.500 Robux","244.000"],["1.600 Robux","263.988"],["1.700 Robux","272.499"],["2.000 Robux","330.499"],["2.200 Robux","378.988"],["2.500 Robux","415.449"],["2.700 Robux","440.489"],["3.000 Robux","476.445"],["3.600 Robux","565.239"],["4.000 Robux","650.000"],["4.500 Robux","740.000"]],
+"Robux via VILOG":[["80 Robux","15.500"],["400 Robux","77.988"],["500 Robux","75.000"],["800 Robux","140.460"],["1.000 Robux","145.500"],["1.500 Robux","227.900"],["1.700 Robux","270.000"],["2.000 Robux","283.880"],["4.500 Robux","610.880"],["10.000 Robux","1.190.000"],["22.500 Robux","2.720.000"]],
+"Robux via Gamepass":[["100 Robux","13.000"],["500 Robux","64.000"],["1.000 Robux","132.000"],["1.500 Robux","204.000"],["2.000 Robux","256.599"],["3.000 Robux","435.000"],["4.000 Robux","625.000"],["5.000 Robux","747.000"],["6.000 Robux","900.000"],["7.000 Robux","1.050.000"],["8.000 Robux","1.200.000"],["9.000 Robux","1.160.000"],["10.000 Robux","1.300.000"]],
+"Robux via Username":[["100 Robux","14.000"],["200 Robux","28.000"],["300 Robux","42.000"],["400 Robux","56.000"],["500 Robux","70.000"],["600 Robux","84.000"],["700 Robux","98.000"],["800 Robux","112.000"],["900 Robux","126.000"],["1.000 Robux","140.000"],["1.500 Robux","210.000"],["2.000 Robux","280.000"],["5.000 Robux","660.000"]]
 };
 
-const home=document.getElementById("home");
-const products=document.getElementById("products");
-const items=document.getElementById("items");
-const title=document.getElementById("categoryTitle");
-const back=document.getElementById("back");
-const search=document.getElementById("search");
-let robuxMode=false;
-
-function addItem(label,price,description){
-const row=document.createElement("div");
-row.className="item";
-const info=document.createElement("div");
-const strong=document.createElement("strong");
-strong.textContent=label;
-const small=document.createElement("small");
-small.textContent=description;
-info.append(strong,small);
-if(price){
-const cost=document.createElement("small");
-cost.textContent="Rp "+price;
-info.append(cost);
+// Katalog Diamond Mobile Legends
+const mlbbDM = [
+[5,1700],[10,3400],[15,5200],[20,6900],[24,8100],[28,9200],[30,10400],[36,12100],[42,14500],[44,13800],[45,15000],[46,15600],[50,16800],[54,17300],[55,18100],[59,18300],[60,19600],[65,21400],[67,22000],[70,22600],[71,22300],[75,24300],[78,24900],[80,26100],[83,26700],[85,26300],[86,27800],[88,27800],[90,28200],[92,29600],[98,31300],[100,31900],[110,35200],[116,37100],[128,40600],[140,44700],[145,46700],[148,47600],[150,48100],[153,48700],
+[165,52600],[168,53400],[170,53000],[173,54600],[176,55700],[182,57100],[185,58600],[194,61400],[200,63200],[210,66600],[220,70000],[223,70700],[225,71300],[228,71500],[240,76500],[250,78400],[253,80000],[257,81300],[259,81700],[261,82300],[275,86500],[276,88800],[277,86800],[278,86100],[279,88200],[280,88200],[281,88800],[282,89400],[284,88500],[296,94200],[300,93900],[305,98200],[323,102900],[332,106400],[336,106000],[336,107200],[343,108000],[344,107800],[345,108500],[355,112600],[366,115500],[369,116100],
+[370,118900],[372,117200],[373,117300],[380,121900],[381,119600],[383,120700],[384,123100],[388,124700],[395,124800],[399,125400],[406,126900],[408,127600],[415,129800],[416,130300],[425,135900],[427,134000],[429,136200],[440,138200],[444,142500],[448,141600],[453,146100],[460,145100],[500,156300],[509,159100],[513,161400],[514,161500],[516,165300],[518,166200],[530,166600],[550,171800],[554,175400],[556,174200],[565,174300],[568,172900],[570,176700],[600,184200],[635,196200],[642,198900],[659,204000],[666,205300],[702,215200],[706,218300],
+[708,218900],[710,219500],[712,219200],[715,221600],[716,219700],[724,222100],[740,233000],[749,231700],[750,231400],[758,234600],[760,236200],[790,244100],[792,250200],[841,257500],[845,265700],[850,268400],[870,267200],[874,268300],[875,268300],[877,270000],[878,268800],[882,271800],[888,272400],[938,287100],[962,298700],[963,297000],[966,302200],[967,300400],[975,302800],[1000,305200],[1002,311500],[1045,326500],[1048,325400],[1065,325400],[1067,328200],[1084,337800],[1124,349800],[1134,353100],[1135,353100],[1136,353100],[1154,354900],[1155,354900],
+[1159,361400],[1163,362500],[1165,363200],[1188,370800],[1200,368800],[1220,382100],[1336,419300],[1346,415300],[1358,423400],[1412,443600],[1416,436800],[1442,443300],[1443,441000],[1446,451300],[1453,444300],[1500,468400],[1502,461900],[1506,470300],[1516,465300],[1558,477300],[1584,495100],[1647,505700],[1669,522200],[1672,512700],[1700,524900],[1704,519300],[1750,544200],[1756,540100],[1765,539700],[1780,554800],[1800,551300],[1801,551000],[1825,561100],[1830,562800],[1841,578300],[1887,574300],[2096,632400],[2232,646800],[3024,891000],[3198,942100],[4830,1412500],[5532,1600600],[5568,1670200],[6030,1740400]
+];
+const mlbbSpecial=[
+["First Top Up 50 + Bonus",16750],
+["Weekly Elite Bundle",17045],
+["WDP 1x",30610],["WDP 2x",61695],["WDP 3x",94056],["WDP 4x",125390],["WDP 5x",155725],
+["Starlight Member",89456],["Starlight Member Plus",229628],
+["Bonus Top Up 50 Diamond",16750],["Bonus Top Up 150 Diamond",48500],["Bonus Top Up 250 Diamond",80200],["Bonus Top Up 500 Diamond",165880]
+];
+const home=document.getElementById("home"),products=document.getElementById("products"),items=document.getElementById("items"),title=document.getElementById("categoryTitle"),back=document.getElementById("back"),search=document.getElementById("search");
+let viewStack=[];
+function rupiah(n){return "Rp "+Number(n).toLocaleString("id-ID")}
+function addItem(label,price,description="Harga katalog"){
+ const row=document.createElement("div");row.className="item";
+ const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
+ strong.textContent=label;small.textContent=description;info.append(strong,small);
+ if(price!==null&&price!==undefined){const cost=document.createElement("small");cost.textContent=rupiah(price);info.append(cost)}
+ const action=document.createElement("button");action.textContent="Pilih";
+ action.addEventListener("click",()=>alert("Pilihan: "+label+(price!==null&&price!==undefined?"\nHarga: "+rupiah(price):"")+"\n\nSilakan hubungi admin untuk pemesanan."));
+ row.append(info,action);items.append(row);
 }
-const action=document.createElement("button");
-action.textContent="Pilih";
-action.addEventListener("click",()=>{
-alert("Pilihan: "+label+(price?"\nHarga: Rp "+price:"")+"\n\nFitur pemesanan akan ditambahkan berikutnya.");
-});
-row.append(info,action);
-items.append(row);
+function openProducts(name,rows,backAction){
+ title.textContent=name;items.innerHTML="";back.textContent="← Kembali";viewStack.push(backAction);
+ rows.forEach(([label,price])=>addItem(label,price));
+ home.classList.add("hidden");products.classList.remove("hidden");search.classList.add("hidden");
 }
-
 function showCategory(name){
-robuxMode=false;
-title.textContent=name;
-items.innerHTML="";
-back.textContent="← Kembali ke kategori";
-(data[name]||[]).forEach(label=>{
-const row=document.createElement("div");
-row.className="item";
-const info=document.createElement("div");
-const strong=document.createElement("strong");
-strong.textContent=label;
-const small=document.createElement("small");
-small.textContent=name==="Robux"?"Lihat nominal dan harga":"Lihat detail produk";
-info.append(strong,small);
-const action=document.createElement("button");
-action.textContent="Pilih";
-action.addEventListener("click",()=>{
-if(name==="Robux")showRobuxMethod(label);
-else alert("Katalog "+label+" akan ditambahkan berikutnya.");
-});
-row.append(info,action);
-items.append(row);
-});
-home.classList.add("hidden");
-products.classList.remove("hidden");
-search.classList.add("hidden");
+ viewStack=[];
+ if(name==="Top Up Game"){
+  title.textContent=name;items.innerHTML="";
+  data[name].forEach(label=>{
+   const row=document.createElement("div");row.className="item";
+   const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
+   strong.textContent=label;small.textContent="Lihat katalog produk";info.append(strong,small);
+   const btn=document.createElement("button");btn.textContent="Pilih";
+   btn.addEventListener("click",()=>{if(label==="Mobile Legends")showMLMenu();else alert("Katalog "+label+" akan ditambahkan berikutnya.")});
+   row.append(info,btn);items.append(row);
+  });
+ }else{
+  title.textContent=name;items.innerHTML="";
+  (data[name]||[]).forEach(label=>{
+   const row=document.createElement("div");row.className="item";
+   const info=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");
+   strong.textContent=label;small.textContent=name==="Robux"?"Lihat nominal dan harga":"Lihat detail produk";info.append(strong,small);
+   const btn=document.createElement("button");btn.textContent="Pilih";
+   btn.addEventListener("click",()=>{if(name==="Robux")showRobuxMethod(label);else alert("Katalog "+label+" akan ditambahkan berikutnya.")});
+   row.append(info,btn);items.append(row);
+  });
+ }
+ home.classList.add("hidden");products.classList.remove("hidden");search.classList.add("hidden");
 }
-
+function showMLMenu(){
+ viewStack=["category"];
+ title.textContent="Mobile Legends";items.innerHTML="";
+ const choices=[["Diamond ML","Lihat semua nominal DM"],["Paket & Membership","WDP, Starlight dan bundle"],["Bonus Top Up","Paket bonus diamond"]];
+ choices.forEach(([label,desc],i)=>{
+  const row=document.createElement("div");row.className="item";
+  const info=document.createElement("div"),s=document.createElement("strong"),sm=document.createElement("small");
+  s.textContent=label;sm.textContent=desc;info.append(s,sm);
+  const b=document.createElement("button");b.textContent="Pilih";
+  b.addEventListener("click",()=>{if(i===0)openProducts("Diamond Mobile Legends",mlbbDM.map(([d,p])=>[d+" Diamond",p]),"mlmenu");if(i===1)openProducts("Paket & Membership",mlbbSpecial.slice(0,9),"mlmenu");if(i===2)openProducts("Bonus Top Up",mlbbSpecial.slice(9),"mlmenu")});
+  row.append(info,b);items.append(row);
+ });
+}
 function showRobuxMethod(method){
-robuxMode=true;
-title.textContent=method;
-items.innerHTML="";
-back.textContent="← Kembali ke metode Robux";
-if(method==="Item Roblox"){
-addItem("Item Roblox",null,"Katalog item akan segera ditambahkan.");
-return;
+ viewStack=["categoryRobux"];title.textContent=method;items.innerHTML="";
+ if(method==="Item Roblox"){addItem("Item Roblox",null,"Katalog item akan segera ditambahkan.");return}
+ (prices[method]||[]).forEach(([nominal,harga])=>addItem(nominal,Number(harga.replaceAll(".",""))));
 }
-(prices[method]||[]).forEach(([nominal,harga])=>{
-addItem(nominal,harga,"Harga katalog");
-});
-}
-
-document.querySelectorAll(".category").forEach(btn=>{
-btn.addEventListener("click",()=>showCategory(btn.dataset.name));
-});
-
+document.querySelectorAll(".category").forEach(btn=>btn.addEventListener("click",()=>showCategory(btn.dataset.name)));
 back.addEventListener("click",()=>{
-if(robuxMode){
-showCategory("Robux");
-return;
-}
-products.classList.add("hidden");
-home.classList.remove("hidden");
-search.classList.remove("hidden");
+ const previous=viewStack.pop();
+ if(previous==="mlmenu"){showMLMenu();return}
+ if(previous==="categoryRobux"){showCategory("Robux");return}
+ products.classList.add("hidden");home.classList.remove("hidden");search.classList.remove("hidden");viewStack=[];
 });
-
-search.addEventListener("input",e=>{
-const q=e.target.value.toLowerCase();
-document.querySelectorAll(".category").forEach(c=>{
-c.classList.toggle("hidden",!c.dataset.name.toLowerCase().includes(q));
-});
-});
+search.addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll(".category").forEach(c=>c.classList.toggle("hidden",!c.dataset.name.toLowerCase().includes(q)))});
 </script>
 </body>
 </html>
