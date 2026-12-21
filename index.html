@@ -89,5 +89,229 @@ document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click'
 function showCategory(name){title.textContent=name;items.innerHTML='';(data[name]||[]).forEach(label=>{const row=document.createElement('div');row.className='item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=label;const small=document.createElement('small');small.textContent='Lihat detail produk';info.append(strong,small);const action=document.createElement('button');action.textContent='Pilih';action.addEventListener('click',()=>alert('Detail '+label+' akan ditambahkan setelah katalog dan harga disiapkan.'));row.append(info,action);items.append(row)});home.classList.add('hidden');products.classList.remove('hidden');document.getElementById('search').classList.add('hidden');}
 document.getElementById('back').addEventListener('click',()=>{products.classList.add('hidden');home.classList.remove('hidden');document.getElementById('search').classList.remove('hidden')});
 document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.category').forEach(c=>c.classList.toggle('hidden',!c.dataset.name.toLowerCase().includes(q)))});
+
+<script>
+const data = {
+  "Top Up Game":["Mobile Legends","Free Fire","PUBG Mobile","Honor of Kings","Magic Chess: Go Go","Genshin Impact","Roblox Game Pass"],
+  "Robux":[
+    "Robux via VILOG",
+    "Robux via Gamepass",
+    "Robux via Username",
+    "Robux Gift Card",
+    "Item Roblox"
+  ],
+  "Tools":["Tools pilihan"],
+  "NOKOS":["NOKOS Indonesia","NOKOS negara lain"],
+  "Pulsa & Paket Data":["Pulsa","Paket Data"],
+  "JPM Nusantara":["Jasa Push Member (JPM)"],
+  "Suntik Sosmed":["Instagram","TikTok","Facebook","YouTube","Shopee / Tokopedia","Twitter / X","Twitch","Pinterest","Spotify","Telegram","LinkedIn","WhatsApp","Semua Sosmed"],
+  "Sewa Bot & Panel":["Sewa Bot WhatsApp","Sewa Panel"]
+};
+
+const prices = {
+  "Robux Gift Card":[
+    ["100 Robux","21.000"],
+    ["200 Robux","42.500"],
+    ["250 Robux","47.500"],
+    ["300 Robux","59.000"],
+    ["400 Robux","83.000"],
+    ["500 Robux","94.445"],
+    ["800 Robux","143.000"],
+    ["1.000 Robux","170.000"],
+    ["1.200 Robux","208.500"],
+    ["1.500 Robux","244.000"],
+    ["1.600 Robux","263.988"],
+    ["1.700 Robux","272.499"],
+    ["2.000 Robux","330.499"],
+    ["2.200 Robux","378.988"],
+    ["2.500 Robux","415.449"],
+    ["2.700 Robux","440.489"],
+    ["3.000 Robux","476.445"],
+    ["3.600 Robux","565.239"],
+    ["4.000 Robux","650.000"],
+    ["4.500 Robux","740.000"]
+  ],
+
+  "Robux via VILOG":[
+    ["80 Robux","15.500"],
+    ["400 Robux","77.988"],
+    ["500 Robux","75.000"],
+    ["800 Robux","140.460"],
+    ["1.000 Robux","145.500"],
+    ["1.500 Robux","227.900"],
+    ["1.700 Robux","270.000"],
+    ["2.000 Robux","283.880"],
+    ["4.500 Robux","610.880"],
+    ["10.000 Robux","1.190.000"],
+    ["22.500 Robux","2.720.000"]
+  ],
+
+  "Robux via Gamepass":[
+    ["100 Robux","13.000"],
+    ["500 Robux","64.000"],
+    ["1.000 Robux","132.000"],
+    ["1.500 Robux","204.000"],
+    ["2.000 Robux","256.599"],
+    ["3.000 Robux","435.000"],
+    ["4.000 Robux","625.000"],
+    ["5.000 Robux","747.000"],
+    ["6.000 Robux","900.000"],
+    ["7.000 Robux","1.050.000"],
+    ["8.000 Robux","1.200.000"],
+    ["9.000 Robux","1.160.000"],
+    ["10.000 Robux","1.300.000"]
+  ],
+
+  "Robux via Username":[
+    ["100 Robux","14.000"],
+    ["200 Robux","28.000"],
+    ["300 Robux","42.000"],
+    ["400 Robux","56.000"],
+    ["500 Robux","70.000"],
+    ["600 Robux","84.000"],
+    ["700 Robux","98.000"],
+    ["800 Robux","112.000"],
+    ["900 Robux","126.000"],
+    ["1.000 Robux","140.000"],
+    ["1.500 Robux","210.000"],
+    ["2.000 Robux","280.000"],
+    ["5.000 Robux","660.000"]
+  ]
+};
+
+const home = document.getElementById("home");
+const products = document.getElementById("products");
+const items = document.getElementById("items");
+const title = document.getElementById("categoryTitle");
+const back = document.getElementById("back");
+const search = document.getElementById("search");
+
+let currentCategory = "";
+let robuxMode = false;
+
+document.querySelectorAll(".category").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    showCategory(btn.dataset.name);
+  });
+});
+
+function showCategory(name){
+  currentCategory = name;
+  robuxMode = false;
+  title.textContent = name;
+  items.innerHTML = "";
+  back.textContent = "← Kembali ke kategori";
+
+  (data[name] || []).forEach(label=>{
+    const row = document.createElement("div");
+    row.className = "item";
+
+    const info = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = label;
+
+    const small = document.createElement("small");
+    small.textContent = name === "Robux"
+      ? "Lihat nominal dan harga"
+      : "Lihat detail produk";
+
+    info.append(strong,small);
+
+    const action = document.createElement("button");
+    action.textContent = "Pilih";
+
+    action.addEventListener("click",()=>{
+      if(name === "Robux"){
+        showRobuxMethod(label);
+      } else {
+        alert("Katalog "+label+" akan ditambahkan berikutnya.");
+      }
+    });
+
+    row.append(info,action);
+    items.append(row);
+  });
+
+  home.classList.add("hidden");
+  products.classList.remove("hidden");
+  search.classList.add("hidden");
+}
+
+function showRobuxMethod(method){
+  robuxMode = true;
+  title.textContent = method;
+  items.innerHTML = "";
+  back.textContent = "← Kembali ke metode Robux";
+
+  if(method === "Item Roblox"){
+    const row = document.createElement("div");
+    row.className = "item";
+
+    const info = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = "Item Roblox";
+
+    const small = document.createElement("small");
+    small.textContent = "Katalog item dari berbagai game Roblox akan segera ditambahkan.";
+
+    info.append(strong,small);
+    row.append(info);
+    items.append(row);
+    return;
+  }
+
+  (prices[method] || []).forEach(([nominal,harga])=>{
+    const row = document.createElement("div");
+    row.className = "item";
+
+    const info = document.createElement("div");
+
+    const strong = document.createElement("strong");
+    strong.textContent = nominal;
+
+    const small = document.createElement("small");
+    small.textContent = "Rp "+harga;
+
+    info.append(strong,small);
+
+    const action = document.createElement("button");
+    action.textContent = "Pilih";
+
+    action.addEventListener("click",()=>{
+      alert(
+        "Pilihan: "+method+
+        "\nNominal: "+nominal+
+        "\nHarga: Rp "+harga+
+        "\n\nFitur pemesanan akan ditambahkan berikutnya."
+      );
+    });
+
+    row.append(info,action);
+    items.append(row);
+  });
+}
+
+back.addEventListener("click",()=>{
+  if(robuxMode){
+    showCategory("Robux");
+    return;
+  }
+
+  products.classList.add("hidden");
+  home.classList.remove("hidden");
+  search.classList.remove("hidden");
+});
+
+search.addEventListener("input",e=>{
+  const q = e.target.value.toLowerCase();
+
+  document.querySelectorAll(".category").forEach(c=>{
+    c.classList.toggle(
+      "hidden",
+      !c.dataset.name.toLowerCase().includes(q)
+    );
+  });
+});
 </script>
+
 </body></html>
