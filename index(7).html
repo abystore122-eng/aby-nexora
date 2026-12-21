@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABY NEXORA</title>
+<style>
+:root{--bg:#070b16;--panel:#101a2d;--panel2:#14233b;--blue:#398bff;--cyan:#61d8ff;--muted:#9aabc4;--white:#f4f8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#142d55 0,transparent 34%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#080e1deF;backdrop-filter:blur(14px);border-bottom:1px solid #203451}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:900;letter-spacing:1.5px;font-size:20px}.logo span{color:var(--cyan)}
+.pill{border:1px solid #2b4b73;color:#b9d8ff;padding:9px 13px;border-radius:999px;font-size:12px}
+main{max-width:1100px;margin:auto;padding:30px 20px 70px}
+.hero{padding:34px 28px;border:1px solid #24466e;border-radius:24px;background:linear-gradient(120deg,#102344,#0b1426 70%);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:#268dff22;right:-60px;top:-70px;filter:blur(5px)}
+.eyebrow{color:var(--cyan);font-size:11px;font-weight:bold;letter-spacing:2px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:13px 0}.hero p{color:#b7c6dc;max-width:520px;line-height:1.6;margin:0}
+.search{margin:24px 0 30px;width:100%;padding:14px 16px;border:1px solid #294363;border-radius:13px;background:#0d1728;color:white;font-size:14px;outline:none}
+.search:focus{border-color:var(--blue)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:26px 0 15px}
+h2{font-size:20px;margin:0}.hint{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.category{border:1px solid #398bff;border-radius:17px;padding:18px;background:linear-gradient(145deg,#1766c5,#123d78);color:white;text-align:left;cursor:pointer;min-height:130px;transition:.18s}
+.category:hover{transform:translateY(-3px);border-color:#8bc4ff;background:linear-gradient(145deg,#247fe8,#17529c)}
+.symbol{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#1d4d83;color:#9ce5ff;font-size:20px;margin-bottom:13px}
+.category strong{display:block;font-size:15px;margin-bottom:6px}.category small{color:var(--muted);line-height:1.4}
+.hidden{display:none!important}
+.back{border:1px solid #31547c;border-radius:10px;padding:10px 13px;background:#12213a;color:#d9eaff;cursor:pointer;margin:18px 0}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.item{background:linear-gradient(145deg,#1766c5,#123d78);border:1px solid #398bff;border-radius:16px;padding:18px 14px;min-height:108px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:12px}
+.item strong{font-size:14px}.item small{display:block;color:#c3dcff;margin-top:5px}
+.item button,.primary{border:0;background:linear-gradient(110deg,#2878e8,#27b8e9);color:#fff;font-weight:bold;border-radius:10px;padding:10px 13px;cursor:pointer}
+.notice{margin-top:24px;padding:15px;border:1px solid #233e60;background:#0d1829;border-radius:13px;color:#aebfd6;font-size:12px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#7186a5;font-size:12px;border-top:1px solid #1a2b43}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:27px 21px}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.category{min-height:110px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">ABY <span>NEXORA</span></div><div class="pill">DIGITAL STORE</div></div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">WELCOME TO ABY NEXORA</div>
+<h1>Everything you<br><span style="color:#62cfff">need, in one place.</span></h1>
+<p>Pilih kategori layanan yang kamu cari. Detail produk akan muncul setelah kamu memilih kategori.</p>
+</section>
+<input id="search" class="search" type="search" placeholder="Cari kategori..." aria-label="Cari kategori">
+<section id="home">
+<div class="section-head"><h2>Kategori layanan</h2><span class="hint">Pilih untuk melihat produk</span></div>
+<div class="grid" id="categories">
+<button class="category" data-name="Top Up Game"><span class="symbol">🎮</span><strong>Top Up Game</strong><small>Mobile Legends, Free Fire, PUBG, dan lainnya</small></button>
+<button class="category" data-name="Robux"><span class="symbol">💠</span><strong>Robux</strong><small>Layanan top up Robux</small></button>
+<button class="category" data-name="Tools"><span class="symbol">🧰</span><strong>Tools</strong><small>Berbagai tools pilihan</small></button>
+<button class="category" data-name="NOKOS"><span class="symbol">📞</span><strong>NOKOS</strong><small>Nomor kosong untuk layanan yang didukung</small></button>
+<button class="category" data-name="Pulsa & Paket Data"><span class="symbol">📱</span><strong>Pulsa & Paket Data</strong><small>Kebutuhan pulsa dan internet</small></button>
+<button class="category" data-name="JPM Nusantara"><span class="symbol">👥</span><strong>JPM Nusantara</strong><small>Jasa push member</small></button>
+<button class="category" data-name="Suntik Sosmed"><span class="symbol">📈</span><strong>Suntik Sosmed</strong><small>Instagram, TikTok, Facebook, YouTube, marketplace, dan platform lainnya</small></button>
+<button class="category" data-name="Sewa Bot & Panel"><span class="symbol">🤖</span><strong>Sewa Bot & Panel</strong><small>Sewa bot dan panel dalam satu kategori</small></button>
+</div>
+</section>
+<section id="products" class="hidden">
+<button class="back" id="back">← Kembali ke kategori</button>
+<div class="section-head"><h2 id="categoryTitle">Produk</h2><span class="hint">Pilih produk untuk lanjut</span></div>
+<div class="items" id="items"></div>
+<div class="notice">Harga dan detail akan ditampilkan pada tahap berikutnya. Jika produk yang dicari belum tersedia, silakan hubungi admin.</div>
+</section>
+<div class="notice">Transaksi diproses oleh admin. Pastikan pilihan produk dan data akun sudah benar sebelum melakukan pemesanan.</div>
+</main>
+<footer>© 2026 ABY NEXORA · Official Store</footer>
+<script>
+const data={
+"Top Up Game":["Mobile Legends","Free Fire","PUBG Mobile","Honor of Kings","Magic Chess: Go Go","Genshin Impact","Roblox Game Pass"],
+"Robux":["Robux"],
+"Tools":["Tools pilihan"],
+"NOKOS":["NOKOS Indonesia","NOKOS negara lain"],
+"Pulsa & Paket Data":["Pulsa","Paket Data"],
+"JPM Nusantara":["Jasa Push Member (JPM)"],
+"Suntik Sosmed":["Instagram","TikTok","Facebook","YouTube","Shopee / Tokopedia","Twitter / X","Twitch","Pinterest","Spotify","Telegram","LinkedIn","WhatsApp","Semua Sosmed"],
+"Sewa Bot & Panel":["Sewa Bot WhatsApp","Sewa Panel"]
+};
+const home=document.getElementById('home'),products=document.getElementById('products'),items=document.getElementById('items'),title=document.getElementById('categoryTitle');
+document.querySelectorAll('.category').forEach(btn=>btn.addEventListener('click',()=>showCategory(btn.dataset.name)));
+function showCategory(name){title.textContent=name;items.innerHTML='';(data[name]||[]).forEach(label=>{const row=document.createElement('div');row.className='item';const info=document.createElement('div');const strong=document.createElement('strong');strong.textContent=label;const small=document.createElement('small');small.textContent='Lihat detail produk';info.append(strong,small);const action=document.createElement('button');action.textContent='Pilih';action.addEventListener('click',()=>alert('Detail '+label+' akan ditambahkan setelah katalog dan harga disiapkan.'));row.append(info,action);items.append(row)});home.classList.add('hidden');products.classList.remove('hidden');document.getElementById('search').classList.add('hidden');}
+document.getElementById('back').addEventListener('click',()=>{products.classList.add('hidden');home.classList.remove('hidden');document.getElementById('search').classList.remove('hidden')});
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.category').forEach(c=>c.classList.toggle('hidden',!c.dataset.name.toLowerCase().includes(q)))});
+</script>
+</body></html>
