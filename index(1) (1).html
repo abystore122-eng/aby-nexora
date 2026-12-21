@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#1245a5">
+<title>ABY MARKET — Kategori Game</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#202a38;font-family:Arial,sans-serif}
+.topbar{background:linear-gradient(110deg,#103b91,#1557bd);color:white;box-shadow:0 3px 14px #0a2c6825}
+.top-inner{max-width:1100px;margin:auto;padding:15px 20px;display:flex;align-items:center;gap:18px}
+.menu{font-size:25px;border:0;background:none;color:white}.brand{display:flex;align-items:center;gap:9px;font-size:23px;font-weight:900;white-space:nowrap}
+.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#fff,#9eeaff);color:#1245a5;display:grid;place-items:center;font-size:16px}
+.brand small{display:block;font-size:9px;letter-spacing:2px;opacity:.8;margin-top:3px}.icons{margin-left:auto;display:flex;gap:16px;font-size:22px}
+.search-wrap{max-width:1100px;margin:auto;padding:0 20px 16px}.searchbox,.category-search{display:flex;align-items:center;background:white;border:1.5px solid #a9cbee;border-radius:9px;padding:0 13px;color:#6c7785}
+.searchbox span,.category-search span{font-size:24px}.searchbox input,.category-search input{width:100%;padding:13px 10px;border:0;outline:0;font-size:16px}
+.page{max-width:1100px;margin:auto;background:white;min-height:85vh}.title{padding:22px;border-bottom:1px solid #e1e8f0;font-size:21px;font-weight:800}.crumb{padding:18px 22px;color:#6e7887;border-bottom:1px solid #e9eef5}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #dce5f0}.tab{padding:15px 5px;border:0;border-right:1px solid #dce5f0;background:#edf5ff;color:#5e6d7e;font-size:13px}.tab b{display:block;font-size:23px;margin-bottom:6px}.tab.active{background:white;color:#183c79;border-bottom:3px solid #2877d8;font-weight:700}
+.content{padding:22px 22px 95px;position:relative}.category-search{max-width:720px;margin:0 25px 24px 0}.heading{font-size:18px;font-weight:800;margin:23px 0 16px}.heading small{float:right;font-size:11px;color:#8592a2;font-weight:400}
+.games-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px 12px;padding:4px 18px 18px}
+.game-card{border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;color:#485365;padding:0 2px}
+.game-art{width:min(100%,88px);aspect-ratio:1;border-radius:12px;background:linear-gradient(140deg,#dceeff,#c4ddf9);display:grid;place-items:center;box-shadow:0 2px 6px #1c4d8320;border:1px solid #d5e4f6;transition:.18s}.game-card:hover .game-art{transform:translateY(-3px);box-shadow:0 6px 15px #1a5ca52b}.game-art span{font-size:38px}
+.art-1{background:linear-gradient(140deg,#ffe4c8,#ffb86c)}.art-2{background:linear-gradient(140deg,#dceaff,#8eb6e9)}.art-3{background:linear-gradient(140deg,#f7dfff,#d1b4ff)}.art-4{background:linear-gradient(140deg,#d8fbf6,#8ce4d9)}.art-5{background:linear-gradient(140deg,#ffe0e4,#f5a5b0)}.art-6{background:linear-gradient(140deg,#fff2c9,#f5d36d)}.art-7{background:linear-gradient(140deg,#d9e8ff,#9ebdf5)}
+.game-name{font-size:13px;text-align:center;line-height:1.3;max-width:115px;overflow-wrap:anywhere}
+.new-strip{margin:16px 0;padding:17px;border-radius:10px;background:linear-gradient(100deg,#f0f7ff,#fff0f1);border:1px solid #e5edf8;font-size:13px;line-height:1.6}
+.empty{display:none;text-align:center;color:#8290a0;padding:25px}.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dbe4ef;display:flex;justify-content:center}
+.bottom-inner{width:min(100%,700px);display:flex;justify-content:space-around;padding:9px}.bottom a{text-decoration:none;text-align:center;color:#708095;font-size:11px}.bottom b{display:block;font-size:19px;color:#2467bb;margin-bottom:3px}
+.modal{display:none;position:fixed;inset:0;background:#07182c99;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{background:white;border-radius:18px;padding:22px;width:min(100%,440px)}.dialog p{font-size:13px;color:#718096}.field{display:block;margin:12px 0;font-size:12px}.field input,.field select{display:block;width:100%;padding:12px;margin-top:6px;border:1px solid #d4deeb;border-radius:9px;background:white}.notice{font-size:11px;line-height:1.5;color:#718096;background:#f3f7fc;padding:10px;border-radius:8px}.btns{display:flex;gap:9px;margin-top:15px}.btn{flex:1;padding:12px;border:0;border-radius:9px;font-weight:700}.primary{background:#1559b7;color:white}.secondary{background:#edf2f8;color:#526174}
+@media(min-width:700px){.games-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:30px 20px}.game-art{width:100px}.content{padding:28px 35px 100px}}
+@media(max-width:390px){.top-inner{gap:10px;padding:12px}.brand{font-size:19px}.icons{gap:10px}.games-grid{padding-left:8px;padding-right:8px;gap:20px 8px}.game-name{font-size:12px}}
+</style></head><body>
+<header class="topbar"><div class="top-inner"><button class="menu">☰</button><div class="brand"><div class="mark">ABY</div><div>ABY MARKET<small>TOP UP GAME CENTER</small></div></div><div class="icons"><span>🇮🇩</span><span>♡</span><span>♧</span><span>🛒</span></div></div>
+<div class="search-wrap"><div class="searchbox"><span>⌕</span><input id="mainSearch" placeholder="Cari Game, Diamond, Hero...." oninput="searchGames(this.value)"></div></div></header>
+<main class="page"><div class="title">‹　Eksplor Kategori ABY MARKET</div><div class="crumb">Beranda　›　Kategori</div>
+<div class="tabs"><button class="tab active" onclick="setTab(this,'all')"><b>💎</b>Top Up Game</button><button class="tab" onclick="setTab(this,'roblox')"><b>🟦</b>Roblox Games</button><button class="tab" onclick="setTab(this,'key')"><b>🎮</b>Game Key</button><button class="tab" onclick="setTab(this,'account')"><b>👤</b>Akun</button></div>
+<section class="content"><div class="category-search"><span>⌕</span><input id="categorySearch" placeholder="Cari Nama Kategori" oninput="searchGames(this.value)"></div>
+<div class="heading">🏅 Kategori Populer <small id="count">22 game</small></div><div class="games-grid" id="popularGrid"><button class="game-card" data-name="mobile legends" onclick="openGame('Mobile Legends')"><div class="game-art art-0"><span>⚔️</span></div><span class="game-name">Mobile Legends</span></button>
+<button class="game-card" data-name="free fire" onclick="openGame('Free Fire')"><div class="game-art art-1"><span>🔥</span></div><span class="game-name">Free Fire</span></button>
+<button class="game-card" data-name="pubg mobile" onclick="openGame('PUBG Mobile')"><div class="game-art art-2"><span>🎯</span></div><span class="game-name">PUBG Mobile</span></button>
+<button class="game-card" data-name="valorant" onclick="openGame('Valorant')"><div class="game-art art-3"><span>🔺</span></div><span class="game-name">Valorant</span></button>
+<button class="game-card" data-name="blood strike" onclick="openGame('Blood Strike')"><div class="game-art art-4"><span>⚡</span></div><span class="game-name">Blood Strike</span></button>
+<button class="game-card" data-name="call of duty: mobile" onclick="openGame('Call of Duty: Mobile')"><div class="game-art art-5"><span>🎮</span></div><span class="game-name">Call of Duty: Mobile</span></button>
+<button class="game-card" data-name="honor of kings" onclick="openGame('Honor of Kings')"><div class="game-art art-6"><span>👑</span></div><span class="game-name">Honor of Kings</span></button>
+<button class="game-card" data-name="magic chess: go go" onclick="openGame('Magic Chess: Go Go')"><div class="game-art art-7"><span>♟️</span></div><span class="game-name">Magic Chess: Go Go</span></button>
+</div>
+<div class="heading" id="adminProductsHeading">✨ Produk ABY-NEXORA <small id="adminProductCount">0 produk</small></div><div class="games-grid" id="adminProductsGrid"></div>
+<div class="heading" id="allHeading">🎮 Semua Kategori</div><div class="games-grid" id="allGrid"><button class="game-card" data-name="mobile legends" onclick="openGame('Mobile Legends')"><div class="game-art art-0"><span>⚔️</span></div><span class="game-name">Mobile Legends</span></button>
+<button class="game-card" data-name="free fire" onclick="openGame('Free Fire')"><div class="game-art art-1"><span>🔥</span></div><span class="game-name">Free Fire</span></button>
+<button class="game-card" data-name="pubg mobile" onclick="openGame('PUBG Mobile')"><div class="game-art art-2"><span>🎯</span></div><span class="game-name">PUBG Mobile</span></button>
+<button class="game-card" data-name="valorant" onclick="openGame('Valorant')"><div class="game-art art-3"><span>🔺</span></div><span class="game-name">Valorant</span></button>
+<button class="game-card" data-name="blood strike" onclick="openGame('Blood Strike')"><div class="game-art art-4"><span>⚡</span></div><span class="game-name">Blood Strike</span></button>
+<button class="game-card" data-name="call of duty: mobile" onclick="openGame('Call of Duty: Mobile')"><div class="game-art art-5"><span>🎮</span></div><span class="game-name">Call of Duty: Mobile</span></button>
+<button class="game-card" data-name="magic chess: go go" onclick="openGame('Magic Chess: Go Go')"><div class="game-art art-6"><span>♟️</span></div><span class="game-name">Magic Chess: Go Go</span></button>
+<button class="game-card" data-name="genshin impact" onclick="openGame('Genshin Impact')"><div class="game-art art-7"><span>✨</span></div><span class="game-name">Genshin Impact</span></button>
+<button class="game-card" data-name="honkai: star rail" onclick="openGame('Honkai: Star Rail')"><div class="game-art art-0"><span>🚄</span></div><span class="game-name">Honkai: Star Rail</span></button>
+<button class="game-card" data-name="roblox" onclick="openGame('Roblox')"><div class="game-art art-1"><span>🧱</span></div><span class="game-name">Roblox</span></button>
+<button class="game-card" data-name="arena of valor" onclick="openGame('Arena of Valor')"><div class="game-art art-2"><span>💠</span></div><span class="game-name">Arena of Valor</span></button>
+<button class="game-card" data-name="wild rift" onclick="openGame('Wild Rift')"><div class="game-art art-3"><span>🌌</span></div><span class="game-name">Wild Rift</span></button>
+<button class="game-card" data-name="sausage man" onclick="openGame('Sausage Man')"><div class="game-art art-4"><span>🌭</span></div><span class="game-name">Sausage Man</span></button>
+<button class="game-card" data-name="clash of clans" onclick="openGame('Clash of Clans')"><div class="game-art art-5"><span>🏰</span></div><span class="game-name">Clash of Clans</span></button>
+<button class="game-card" data-name="minecraft" onclick="openGame('Minecraft')"><div class="game-art art-6"><span>⛏️</span></div><span class="game-name">Minecraft</span></button>
+<button class="game-card" data-name="growtopia" onclick="openGame('Growtopia')"><div class="game-art art-7"><span>🌱</span></div><span class="game-name">Growtopia</span></button>
+<button class="game-card" data-name="honor of kings" onclick="openGame('Honor of Kings')"><div class="game-art art-0"><span>👑</span></div><span class="game-name">Honor of Kings</span></button>
+<button class="game-card" data-name="zepeto" onclick="openGame('ZEPETO')"><div class="game-art art-1"><span>👤</span></div><span class="game-name">ZEPETO</span></button>
+<button class="game-card" data-name="dragon nest m" onclick="openGame('Dragon Nest M')"><div class="game-art art-2"><span>🐉</span></div><span class="game-name">Dragon Nest M</span></button>
+<button class="game-card" data-name="ragnarok origin" onclick="openGame('Ragnarok Origin')"><div class="game-art art-3"><span>🗡️</span></div><span class="game-name">Ragnarok Origin</span></button>
+<button class="game-card" data-name="super sus" onclick="openGame('Super Sus')"><div class="game-art art-4"><span>🕵️</span></div><span class="game-name">Super Sus</span></button>
+<button class="game-card" data-name="hago" onclick="openGame('Hago')"><div class="game-art art-5"><span>🎲</span></div><span class="game-name">Hago</span></button>
+</div><div class="empty" id="empty">Game tidak ditemukan.</div>
+<div class="new-strip">🆕 <b>Kategori Baru</b><br>Game baru akan ditambahkan ke ABY MARKET secara bertahap.</div></section></main>
+<footer class="bottom"><div class="bottom-inner"><a href="#"><b>⌂</b>Beranda</a><a href="#allHeading"><b>▦</b>Kategori</a><a href="#" onclick="document.getElementById('modal').classList.add('show')"><b>＋</b>Pesanan</a><a href="#"><b>◎</b>Akun</a></div></footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><h3 id="modalTitle">Pilih Game</h3><p>Masukkan data untuk menyiapkan pesanan top up.</p>
+<label class="field">User ID / Player ID<input placeholder="Masukkan ID game"></label><label class="field">Server / Zone (jika diperlukan)<input placeholder="Masukkan server"></label><label class="field">Pilih nominal<select><option>Nominal dan harga segera tersedia</option></select></label>
+<div class="notice">Katalog masih disiapkan. Harga dan nominal belum aktif. Jangan pernah memberikan password akun game.</div><div class="btns"><button class="btn secondary" onclick="closeModal()">Tutup</button><button class="btn primary" onclick="alert('Pemesanan belum aktif. Nominal dan kontak admin akan ditambahkan setelah katalog selesai.')">Lanjut</button></div></div></div>
+<script>
+
+const ABY_PRODUCT_KEY='abyNexoraAdminProducts';
+function escapeProductText(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function loadAdminProducts(){
+ let products=[];try{products=JSON.parse(localStorage.getItem(ABY_PRODUCT_KEY)||'[]')}catch(e){products=[]}
+ const grid=document.getElementById('adminProductsGrid');
+ document.getElementById('adminProductCount').textContent=products.length+' produk';
+ grid.innerHTML=products.map((p,i)=>`<button class="game-card" data-name="${escapeProductText(String(p.name||'').toLowerCase())}" onclick="openAdminProduct(${i})"><div class="game-art art-${i%8}"><span>🛍️</span></div><span class="game-name">${escapeProductText(p.name||'Produk')}</span><small style="display:block;color:#1559b7;font-weight:700;margin-top:5px">${new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)}</small><small style="display:block;color:#718096;margin-top:3px">${escapeProductText(p.category||'Produk')}</small></button>`).join('');
+ document.getElementById('adminProductsHeading').style.display=products.length?'':'none';
+ grid.style.display=products.length?'grid':'none';
+}
+function openAdminProduct(index){
+ let products=[];try{products=JSON.parse(localStorage.getItem(ABY_PRODUCT_KEY)||'[]')}catch(e){products=[]}
+ const p=products[index];if(!p)return;
+ document.getElementById('modalTitle').textContent=p.name;
+ document.querySelector('#modal .notice').textContent='Harga katalog: '+new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)+'. Pemesanan online belum diaktifkan.';
+ document.getElementById('modal').classList.add('show');
+}
+
+function searchGames(q){q=q.toLowerCase().trim();let n=0;document.querySelectorAll('.game-card').forEach(c=>{let ok=c.dataset.name.includes(q);c.style.display=ok?'':'none';if(ok)n++});document.getElementById('empty').style.display=n?'none':'block';document.getElementById('count').textContent=n+' game ditemukan'}
+function setTab(btn,tab){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('#allGrid .game-card').forEach(c=>{let name=c.dataset.name;let show=tab==='all'||(tab==='roblox'&&name==='roblox')||(tab==='key'&&name==='minecraft')||(tab==='account'&&name==='zepeto');c.style.display=show?'':'none'});document.getElementById('allHeading').textContent=tab==='all'?'🎮 Semua Kategori':tab==='roblox'?'🟦 Roblox Games':tab==='key'?'🎮 Game Key':'👤 Akun';document.getElementById('empty').style.display='none'}
+function openGame(name){document.getElementById('modalTitle').textContent='Top Up '+name;document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+loadAdminProducts();
+</script></body></html>

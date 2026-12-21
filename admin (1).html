@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin ABY-NEXORA</title>
+<style>
+:root{--bg:#f4f7fc;--panel:#fff;--ink:#17233c;--muted:#78849a;--blue:#3978f6;--line:#e8edf5;--nav:#101c35;--cyan:#50c7e8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}.layout{min-height:100vh;display:flex}.sidebar{width:245px;background:var(--nav);color:#fff;padding:24px 16px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:4px 9px 30px;font-weight:800;font-size:18px;letter-spacing:.3px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#4b8cff,#48d2e9);display:grid;place-items:center;font-size:20px}.nav-label{font-size:10px;letter-spacing:1.7px;color:#8090ad;padding:10px 12px}.nav a{display:flex;gap:12px;align-items:center;color:#bdc9dd;text-decoration:none;padding:12px;border-radius:11px;margin:4px 0;font-size:14px}.nav a.active,.nav a:hover{background:#243858;color:#fff}.nav .ico{width:20px;text-align:center}.side-bottom{margin-top:36px;padding:14px 12px;border:1px solid #2b3b58;border-radius:13px;color:#aab8ce;font-size:12px;line-height:1.6}
+main{flex:1;min-width:0;padding:28px 32px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.top h1{font-size:24px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}.admin{display:flex;align-items:center;gap:10px;background:#fff;padding:8px 13px;border:1px solid var(--line);border-radius:13px;font-size:13px}.avatar{width:34px;height:34px;border-radius:11px;background:#e7efff;color:#3978f6;display:grid;place-items:center;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 18px #1c37600a}.stat{padding:19px}.stat-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:11px;background:#edf3ff;display:grid;place-items:center;font-size:17px}.num{font-size:27px;font-weight:800;margin:15px 0 4px}.hint{font-size:11px;color:var(--muted)}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:17px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}.panel h2{font-size:16px;margin:0}.muted{color:var(--muted);font-size:12px}.btn{border:0;border-radius:10px;padding:10px 14px;background:var(--blue);color:white;font-weight:700;font-size:12px;cursor:pointer}.btn.secondary{background:#edf3ff;color:#3169dc}.btn.danger{background:#fff0f0;color:#d44}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:450px}th,td{text-align:left;padding:13px 9px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:600}td{font-weight:600}.empty{text-align:center;color:var(--muted);padding:26px}.status{background:#eaf8f0;color:#1d9a58;padding:5px 8px;border-radius:20px;font-size:10px}.quick{display:grid;gap:10px}.quick button{display:flex;align-items:center;gap:12px;padding:14px;background:#f8faff;border:1px solid var(--line);border-radius:12px;text-align:left;color:var(--ink);cursor:pointer}.quick b{display:block;font-size:12px}.quick small{color:var(--muted);font-size:11px}.note{margin-top:17px;padding:13px 15px;background:#fff9e9;border:1px solid #f5e7bc;border-radius:12px;color:#81672a;font-size:11px;line-height:1.6}
+.modal{display:none;position:fixed;inset:0;background:#101c3577;align-items:center;justify-content:center;padding:16px;z-index:5}.modal.show{display:flex}.dialog{width:min(430px,100%);background:#fff;border-radius:18px;padding:22px}.dialog h2{margin:0 0 16px;font-size:18px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select{border:1px solid var(--line);border-radius:10px;padding:11px;outline:none}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:13px 14px}.brand{padding:2px 5px 12px}.nav-label,.side-bottom{display:none}.nav{display:flex;gap:5px;overflow:auto}.nav a{white-space:nowrap;padding:9px 11px;font-size:12px}.nav a span:last-child{display:none}main{padding:20px 14px}.top{align-items:flex-start}.top h1{font-size:20px}.admin{font-size:0;padding:6px}.stats{gap:10px}.stat{padding:14px}.num{font-size:23px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">A</div><span>ABY-NEXORA</span></div>
+  <div class="nav-label">MENU UTAMA</div>
+  <nav class="nav">
+    <a class="active" href="#dashboard"><span class="ico">▦</span><span>Dashboard</span></a>
+    <a href="#produk"><span class="ico">▣</span><span>Produk</span></a>
+    <a href="#pesanan"><span class="ico">🧾</span><span>Pesanan</span></a>
+    <a href="#pengguna"><span class="ico">♙</span><span>Pengguna</span></a>
+    <a href="#pengaturan"><span class="ico">⚙</span><span>Pengaturan</span></a>
+  </nav>
+  <div class="side-bottom">ABY-NEXORA Admin<br>Panel pengelolaan toko</div>
+</aside>
+<main id="dashboard">
+  <header class="top">
+    <div><h1>Dashboard</h1><div class="sub">Ringkasan aktivitas ABY-NEXORA</div></div>
+    <div class="admin"><div class="avatar">A</div><span>Administrator</span></div>
+  </header>
+  <section class="stats">
+    <article class="stat"><div class="stat-head"><span>Total Pengguna</span><span class="stat-icon">♙</span></div><div class="num">—</div><div class="hint">Belum terhubung ke database</div></article>
+    <article class="stat"><div class="stat-head"><span>Total Produk</span><span class="stat-icon">▣</span></div><div class="num" id="productCount">0</div><div class="hint">Produk tersimpan di browser ini</div></article>
+    <article class="stat"><div class="stat-head"><span>Total Pesanan</span><span class="stat-icon">🧾</span></div><div class="num">—</div><div class="hint">Menunggu koneksi database</div></article>
+    <article class="stat"><div class="stat-head"><span>Total Pendapatan</span><span class="stat-icon">↗</span></div><div class="num">—</div><div class="hint">Belum ada data transaksi</div></article>
+  </section>
+  <section class="grid">
+    <div class="panel" id="produk">
+      <div class="panel-head"><div><h2>Kelola Produk</h2><div class="muted">Tambah dan atur katalog produk</div></div><button class="btn" id="addBtn">+ Tambah Produk</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Nama Produk</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="productRows"><tr><td colspan="5" class="empty">Belum ada produk. Tambahkan produk pertama.</td></tr></tbody></table></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><div><h2>Akses Cepat</h2><div class="muted">Kelola bagian toko</div></div></div>
+      <div class="quick">
+        <button onclick="openProduct()"><span class="stat-icon">＋</span><span><b>Tambah produk</b><small>Masukkan item baru ke katalog</small></span></button>
+        <button onclick="alert('Menu pesanan akan aktif setelah database dan sistem checkout dihubungkan.')"><span class="stat-icon">🧾</span><span><b>Lihat pesanan</b><small>Periksa transaksi pelanggan</small></span></button>
+        <button onclick="alert('Data pengguna akan muncul setelah sistem akun terhubung ke database.')"><span class="stat-icon">♙</span><span><b>Data pengguna</b><small>Kelola akun pelanggan</small></span></button>
+      </div>
+      <div class="note"><b>Catatan:</b> Ini adalah tampilan admin versi awal. Produk memakai penyimpanan browser (localStorage) dan terbaca dari halaman toko pada perangkat serta domain yang sama. Agar semua pengunjung melihat perubahan dari perangkat berbeda, tahap berikutnya perlu database/backend.</div>
+    </div>
+  </section>
+  <section class="panel" id="pesanan" style="margin-top:17px"><div class="panel-head"><div><h2>Pesanan Terbaru</h2><div class="muted">Aktivitas transaksi toko</div></div><span class="status">Menunggu backend</span></div><div class="empty">Belum ada data pesanan yang terhubung.</div></section>
+</main>
+</div>
+<div class="modal" id="productModal">
+  <div class="dialog">
+    <h2 id="modalTitle">Tambah Produk</h2>
+    <form id="productForm">
+      <input type="hidden" id="editIndex">
+      <div class="field"><label for="pname">Nama produk</label><input id="pname" required placeholder="Contoh: Mobile Legends"></div>
+      <div class="field"><label for="pcat">Kategori</label><select id="pcat"><option>Top Up Game</option><option>Sewa Bot</option><option>Sewa Panel</option><option>Lainnya</option></select></div>
+      <div class="field"><label for="pprice">Harga (Rp)</label><input id="pprice" type="number" min="0" required placeholder="Contoh: 15000"></div>
+      <div class="actions"><button type="button" class="btn secondary" onclick="closeProduct()">Batal</button><button class="btn" type="submit">Simpan Produk</button></div>
+    </form>
+  </div>
+</div>
+<script>
+const STORE_KEY='abyNexoraAdminProducts';
+let products=[];
+try{products=JSON.parse(localStorage.getItem(STORE_KEY)||'[]')}catch(e){products=[]}
+const rows=document.getElementById('productRows');
+function save(){localStorage.setItem(STORE_KEY,JSON.stringify(products));render()}
+function rupiah(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)}
+function render(){
+ document.getElementById('productCount').textContent=products.length;
+ if(!products.length){rows.innerHTML='<tr><td colspan="5" class="empty">Belum ada produk. Tambahkan produk pertama.</td></tr>';return}
+ rows.innerHTML=products.map((p,i)=>`<tr><td>${escapeHtml(p.name)}</td><td>${escapeHtml(p.category)}</td><td>${rupiah(p.price)}</td><td><span class="status">Aktif</span></td><td><button class="btn secondary" onclick="editProduct(${i})">Edit</button> <button class="btn danger" onclick="deleteProduct(${i})">Hapus</button></td></tr>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openProduct(){document.getElementById('productForm').reset();document.getElementById('editIndex').value='';document.getElementById('modalTitle').textContent='Tambah Produk';document.getElementById('productModal').classList.add('show')}
+function closeProduct(){document.getElementById('productModal').classList.remove('show')}
+function editProduct(i){const p=products[i];document.getElementById('editIndex').value=i;document.getElementById('pname').value=p.name;document.getElementById('pcat').value=p.category;document.getElementById('pprice').value=p.price;document.getElementById('modalTitle').textContent='Edit Produk';document.getElementById('productModal').classList.add('show')}
+function deleteProduct(i){if(confirm('Hapus produk ini?')){products.splice(i,1);save()}}
+document.getElementById('addBtn').addEventListener('click',openProduct);
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();const item={name:document.getElementById('pname').value.trim(),category:document.getElementById('pcat').value,price:Number(document.getElementById('pprice').value)};const idx=document.getElementById('editIndex').value;if(idx==='')products.push(item);else products[Number(idx)]=item;save();closeProduct()});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+render();
+</script>
+</body>
+</html>
