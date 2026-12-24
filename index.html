@@ -3,11 +3,10 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABY NEXORA</title>
-
 <style>
-:root {
+:root{
   --bg:#070b16;
   --panel:#101a2d;
   --blue:#398bff;
@@ -16,130 +15,113 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
+  margin:0;background:var(--bg);color:var(--white);
   font-family:Arial,sans-serif;
 }
 header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:18px 6%;
-  border-bottom:1px solid #1d2c43;
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:#070b16;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:18px 6%;border-bottom:1px solid #1d2c43;
+  position:sticky;top:0;z-index:10;background:#070b16;
 }
-.logo{
-  font-size:22px;
-  font-weight:bold;
-  color:var(--cyan);
-}
+.logo{font-size:22px;font-weight:bold;color:var(--cyan)}
 .logo span{color:white}
-nav a{
-  color:#cbd8ec;
-  text-decoration:none;
-  margin-left:18px;
-  font-size:13px;
-}
+nav a{color:#cbd8ec;text-decoration:none;margin-left:18px;font-size:13px}
 .hero{
-  padding:75px 7% 55px;
-  text-align:center;
+  padding:75px 7% 55px;text-align:center;
   background:radial-gradient(ellipse at top,#142b50,#070b16 70%);
 }
-.tag{
-  color:var(--cyan);
-  font-size:12px;
-  letter-spacing:3px;
-}
-h1{
-  font-size:clamp(35px,7vw,65px);
-  margin:18px 0;
-}
+.tag{color:var(--cyan);font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(35px,7vw,65px);margin:18px 0}
 h1 span{color:var(--cyan)}
-.hero p{
-  color:#a8b8d0;
-  max-width:520px;
-  margin:0 auto 25px;
-  line-height:1.7;
-}
+.hero p{color:#a8b8d0;max-width:520px;margin:0 auto 25px;line-height:1.7}
 .btn{
-  background:var(--blue);
-  color:white;
-  padding:13px 25px;
-  border-radius:8px;
-  border:0;
-  text-decoration:none;
-  display:inline-block;
-  font-weight:bold;
+  background:var(--blue);color:white;padding:13px 25px;
+  border-radius:8px;border:0;text-decoration:none;
+  display:inline-block;font-weight:bold;cursor:pointer;
 }
 section{padding:40px 6%}
 .heading{text-align:center;margin-bottom:25px}
 .heading h2{font-size:27px}
 .heading p{color:#91a5c1;font-size:13px}
 .search{
-  display:block;
-  width:100%;
-  max-width:500px;
-  margin:0 auto 30px;
-  padding:15px;
-  background:var(--panel);
-  border:1px solid #263b59;
-  border-radius:9px;
-  color:white;
-  outline:none;
+  display:block;width:100%;max-width:500px;margin:0 auto 30px;
+  padding:15px;background:var(--panel);
+  border:1px solid #263b59;border-radius:9px;
+  color:white;outline:none;
 }
 .search:focus{border-color:var(--cyan)}
 .grid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
 }
 .item{
-  background:var(--panel);
-  padding:22px 16px;
-  border:1px solid #1c3452;
-  border-radius:12px;
-  text-decoration:none;
-  color:white;
-  transition:.2s;
+  background:var(--panel);padding:22px 16px;
+  border:1px solid #1c3452;border-radius:12px;
+  text-decoration:none;color:white;transition:.2s;cursor:pointer;
 }
-.item:hover{
-  border-color:var(--cyan);
-  transform:translateY(-4px);
-  box-shadow:0 5px 25px #398bff22;
-}
-.number{
-  color:var(--cyan);
-  font-size:12px;
-}
+.item:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.number{color:var(--cyan);font-size:12px}
 .item h3{font-size:15px;margin:12px 0 7px}
-.item p{
-  font-size:12px;
-  color:#9aacc6;
-  margin:0;
-  line-height:1.5;
+.item p{font-size:12px;color:#9aacc6;margin:0;line-height:1.5}
+#servicePanel{margin-top:35px}
+.panel-title{text-align:center;margin-bottom:20px}
+.panel-title h2{color:var(--cyan)}
+.panel-title p{color:#9aacc6;font-size:13px}
+.back{
+  background:#172844;color:white;border:1px solid #29466b;
+  padding:11px 17px;border-radius:8px;cursor:pointer;
+  margin-bottom:20px;
 }
+.option-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:13px;
+}
+.option{
+  background:var(--panel);border:1px solid #234064;
+  padding:19px;border-radius:11px;color:white;
+  text-align:left;cursor:pointer;
+}
+.option:hover{border-color:var(--cyan)}
+.option strong{display:block;margin-bottom:6px}
+.option small{color:#94a9c5}
+.product-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.product{
+  background:var(--panel);border:1px solid #203a5d;
+  border-radius:10px;padding:15px;
+}
+.product strong{display:block;font-size:15px;margin-bottom:7px}
+.product p{font-size:12px;color:#9aacc6;margin:5px 0}
+.price{color:var(--cyan);font-weight:bold;font-size:16px}
+.product button{
+  margin-top:12px;width:100%;padding:10px;
+  background:#1d69d8;color:white;border:0;
+  border-radius:7px;cursor:pointer;font-weight:bold;
+}
+#selectedProduct{
+  margin-top:20px;background:#101f36;
+  border:1px solid var(--cyan);padding:18px;
+  border-radius:12px;display:none;
+}
+#selectedProduct h3{color:var(--cyan)}
+.order-btn{
+  background:#16834e;color:white;border:0;
+  padding:12px 18px;border-radius:8px;
+  margin-top:10px;cursor:pointer;font-weight:bold;
+}
+.empty{color:#9aacc6;text-align:center;padding:25px}
 footer{
-  text-align:center;
-  padding:30px;
-  border-top:1px solid #1c2b41;
-  color:#8194ae;
-  font-size:12px;
+  text-align:center;padding:30px;
+  border-top:1px solid #1c2b41;color:#8194ae;font-size:12px;
 }
 @media(max-width:650px){
   nav{display:none}
   .grid{grid-template-columns:repeat(2,1fr)}
+  .option-grid{grid-template-columns:repeat(2,1fr)}
   section{padding:30px 5%}
 }
 @media(max-width:360px){
-  .grid{grid-template-columns:1fr}
+  .grid,.option-grid,.product-list{grid-template-columns:1fr}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -162,18 +144,13 @@ footer{
 </div>
 
 <section id="services">
-
   <div class="heading">
     <h2>Our Services</h2>
     <p>Explore all services available at ABY NEXORA</p>
   </div>
 
-  <input
-    class="search"
-    id="search"
-    placeholder="Cari layanan..."
-    oninput="searchService()"
-  >
+  <input class="search" id="search"
+    placeholder="Cari layanan..." oninput="searchService()">
 
   <div class="grid" id="serviceGrid">
 
@@ -185,59 +162,51 @@ footer{
 
     <a class="item" href="#" onclick="openService(event,'JPM')">
       <span class="number">02 / SERVICE</span>
-      <h3>JPM</h3>
-      <p>Jasa push member.</p>
+      <h3>JPM</h3><p>Jasa push member.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'NOKOS')">
       <span class="number">03 / NUMBER</span>
-      <h3>NOKOS</h3>
-      <p>Layanan nomor virtual.</p>
+      <h3>NOKOS</h3><p>Layanan nomor virtual.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'Sewa Bot / Panel')">
       <span class="number">04 / BOT</span>
-      <h3>Sewa Bot & Panel</h3>
-      <p>Layanan sewa bot dan panel.</p>
+      <h3>Sewa Bot & Panel</h3><p>Layanan sewa bot dan panel.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'Kebsos')">
       <span class="number">05 / SOCIAL</span>
-      <h3>Kebsos</h3>
-      <p>Kebutuhan sosial media.</p>
+      <h3>Kebsos</h3><p>Kebutuhan sosial media.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'App Premium')">
       <span class="number">06 / APPLICATION</span>
-      <h3>App Premium</h3>
-      <p>Aplikasi dan layanan premium.</p>
+      <h3>App Premium</h3><p>Aplikasi dan layanan premium.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'Data & Pulsa')">
       <span class="number">07 / PROVIDER</span>
-      <h3>Data & Pulsa</h3>
-      <p>Paket internet dan pulsa.</p>
+      <h3>Data & Pulsa</h3><p>Pilihan pulsa dan paket data semua operator.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'Bot Confess')">
       <span class="number">08 / BOT</span>
-      <h3>Bot Confess</h3>
-      <p>Layanan confess dengan privasi.</p>
+      <h3>Bot Confess</h3><p>Layanan confess dengan privasi.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'Tools')">
       <span class="number">09 / UTILITIES</span>
-      <h3>Tools</h3>
-      <p>Berbagai alat digital.</p>
+      <h3>Tools</h3><p>Berbagai alat digital.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'APK Bug')">
       <span class="number">10 / APK</span>
-      <h3>APK Bug</h3>
-      <p>Kategori aplikasi dan informasi layanan APK.</p>
+      <h3>APK Bug</h3><p>Kategori aplikasi dan informasi layanan APK.</p>
     </a>
-
   </div>
+
+  <div id="servicePanel"></div>
 </section>
 
 <section id="about">
@@ -247,25 +216,271 @@ footer{
   </div>
 </section>
 
-<footer>
-  © 2026 ABY NEXORA. All Rights Reserved.
-</footer>
+<footer>© 2026 ABY NEXORA. All Rights Reserved.</footer>
 
 <script>
+
+// GANTI DENGAN NOMOR WHATSAPP ADMIN.
+// Gunakan format 62, tanpa tanda + atau angka 0 di depan.
+const ADMIN_WA = "GANTI_DENGAN_NOMOR_ADMIN";
+
+const operators = [
+  "AXIS","Indosat","Smartfren",
+  "Telkomsel","Tri","XL","by.U"
+];
+
+// FORMAT: [kuota, masa aktif, harga]
+const data = {
+"AXIS":[
+["8GB","1 hari",9000],["15GB","1 hari",10000],
+["5GB","2 hari",11000],["7GB","2 hari",12000],
+["10GB","2 hari",13000],["3GB","3 hari",12000],
+["5GB","3 hari",13500],["7GB","3 hari",15000],
+["10GB","3 hari",15700],["5GB","5 hari",15000],
+["7GB","5 hari",17000],["10GB","5 hari",18000],
+["16GB","5 hari",24000],["25GB","5 hari",29000],
+["50GB","5 hari",36000],["4GB","7 hari",20000],
+["10GB","7 hari",24000],["14GB","7 hari",25000],
+["7GB","14 hari",25000],["10GB","14 hari",35000],
+["15GB","14 hari",39000],["25GB","14 hari",47500],
+["7GB","28 hari",34000],["10GB","28 hari",39000],
+["30GB","29 hari",67000]
+],
+
+"Indosat":[
+["5GB","1 hari",9000],["7GB","1 hari",10000],
+["10GB","1 hari",11000],["5GB","2 hari",11500],
+["7GB","2 hari",12000],["15GB","2 hari",15000],
+["4GB","3 hari",14500],["7GB","3 hari",15000],
+["10GB","3 hari",16000],["5GB","5 hari",17000],
+["10GB","5 hari",20000],["5GB","7 hari",17000],
+["7.5GB","7 hari",18000],["15GB","7 hari",25000],
+["22GB","7 hari",31000],["7GB","10 hari",23000],
+["9GB","10 hari",25000],["9GB","14 hari",26000],
+["15GB","14 hari",38000],["28GB","14 hari",48000],
+["10GB Freedom","28 hari",40000],
+["20GB Freedom","28 hari",56000],
+["30GB Freedom","28 hari",66000],
+["50GB Freedom","28 hari",88000],
+["100GB Freedom","28 hari",113000]
+],
+
+"Smartfren":[
+["1GB","3 hari",11000],["2GB","3 hari",12000],
+["4GB","3 hari",14000],["4GB","5 hari",17000],
+["1GB","7 hari",11000],["6GB","7 hari",19000],
+["10GB","7 hari",22000],["7.5GB","14 hari",24000],
+["15GB","14 hari",38000],["7GB","30 hari",37000]
+],
+
+"Telkomsel":[
+["4GB","1 hari",9000],["7GB","1 hari",10000],
+["5GB","2 hari",14000],["7GB","2 hari",14000],
+["2GB","3 hari",13000],["5GB","3 hari",15000],
+["7GB","3 hari",16000],["4GB","5 hari",17000],
+["7GB","5 hari",19000],["11GB","5 hari",25000],
+["2GB","7 hari",17000],["5GB","7 hari",22000],
+["7GB","7 hari",23000],["11GB","7 hari",30000],
+["10GB","28 hari",48000],["17GB","28 hari",59000],
+["25GB","28 hari",75000],["50GB","28 hari",100000]
+],
+
+"Tri":[
+["2GB","1 hari",7000],["10GB","1 hari",9000],
+["3GB","2 hari",11000],["5GB","2 hari",12000],
+["10GB","2 hari",14000],["1GB","1 hari",9000],
+["5GB","3 hari",14000],["11GB","3 hari",17000],
+["5GB","5 hari",17000],["7GB","5 hari",18000],
+["10GB","5 hari",20000],["15GB","5 hari",27000],
+["1.5GB","7 hari",11000],["6GB","7 hari",23000],
+["10GB","7 hari",24000],["15GB","7 hari",26000],
+["26GB","7 hari",36000],["8GB","14 hari",28000],
+["12GB","14 hari",30000],["7GB","28 hari",32000],
+["11GB","28 hari",41000],["15GB","28 hari",50000],
+["23GB","28 hari",58000]
+],
+
+"XL":[
+["10GB","1 hari",9000],["12GB","1 hari",12000],
+["7GB","2 hari",12000],["15GB","2 hari",15000],
+["6GB","3 hari",14000],["10GB","3 hari",16000],
+["20GB","3 hari",22000],["7GB","5 hari",17000],
+["10GB","5 hari",20000],["5GB","7 hari",17000],
+["15GB","7 hari",25000],["22GB","7 hari",31000],
+["7GB","10 hari",22000],["11GB","10 hari",29000],
+["7GB","14 hari",25000],["9GB","14 hari",29000],
+["15GB","14 hari",38000],["28GB","14 hari",49000],
+["10GB","28 hari",44000],["15GB","28 hari",47000],
+["28GB","28 hari",67000],["100GB","28 hari",100000]
+],
+
+"by.U":[
+["10GB","1 hari",9000],["6GB","2 hari",12000],
+["12GB","2 hari",14000],["2GB","3 hari",13500],
+["6GB","3 hari",14000],["8GB","3 hari",15000],
+["7.5GB","5 hari",16000],["10GB","5 hari",17000],
+["4GB","7 hari",15000],["6.5GB","7 hari",16000],
+["10GB","7 hari",22000],["14GB","7 hari",24000],
+["7GB","14 hari",26000],["7GB","28 hari",36000],
+["10GB","28 hari",45000],["14GB","28 hari",50000],
+["65GB","28 hari",98000],["75GB","28 hari",155000]
+]
+};
+
+// NOMINAL PULSA DAN HARGA JUAL
+const pulsa = [
+[5000,6000],[10000,12000],[15000,17000],
+[20000,22000],[25000,27000],[30000,32000],
+[35000,37000],[40000,42000],[45000,47000],
+[50000,52000],[55000,57000],[60000,62000],
+[65000,67000],[70000,72000],[80000,82000],
+[85000,87000],[90000,92000],[100000,103000],
+[115000,118000],[125000,128000],[150000,153000],
+[175000,178000],[200000,204000],[225000,229000],
+[250000,254000],[300000,305000],[400000,405000],
+[500000,505000]
+];
+
+let currentType="";
+let currentOperator="";
+
+function rupiah(number){
+  return "Rp"+number.toLocaleString("id-ID");
+}
+
 function searchService(){
   const value=document.getElementById("search").value.toLowerCase();
-
-  document.querySelectorAll(".item").forEach(item=>{
-    item.style.display=item.innerText.toLowerCase().includes(value)
-      ? "" : "none";
+  document.querySelectorAll("#serviceGrid .item").forEach(item=>{
+    item.style.display=item.innerText.toLowerCase().includes(value)?"":"none";
   });
 }
 
 function openService(event,name){
   event.preventDefault();
-  alert(name+" dipilih. Halaman layanan sedang disiapkan.");
+  if(name==="Data & Pulsa"){
+    showMainOptions();
+    return;
+  }
+  document.getElementById("servicePanel").innerHTML=`
+    <button class="back" onclick="closePanel()">← Kembali</button>
+    <div class="panel-title">
+      <h2>${name}</h2>
+      <p>Layanan ${name} ABY NEXORA sedang disiapkan.</p>
+    </div>`;
+  document.getElementById("servicePanel").scrollIntoView({behavior:"smooth"});
+}
+
+function closePanel(){
+  document.getElementById("servicePanel").innerHTML="";
+}
+
+function showMainOptions(){
+  document.getElementById("servicePanel").innerHTML=`
+    <button class="back" onclick="closePanel()">← Kembali ke layanan</button>
+    <div class="panel-title">
+      <h2>PULSA & DATA</h2>
+      <p>Pilih jenis layanan yang ingin kamu pesan.</p>
+    </div>
+    <div class="option-grid">
+      <button class="option" onclick="chooseType('Pulsa')">
+        <strong>📱 PULSA</strong>
+        <small>Isi ulang pulsa semua operator.</small>
+      </button>
+      <button class="option" onclick="chooseType('Paket Data')">
+        <strong>🌐 PAKET DATA</strong>
+        <small>Pilih paket internet sesuai kebutuhan.</small>
+      </button>
+    </div>`;
+  document.getElementById("servicePanel").scrollIntoView({behavior:"smooth"});
+}
+
+function chooseType(type){
+  currentType=type;
+  document.getElementById("servicePanel").innerHTML=`
+    <button class="back" onclick="showMainOptions()">← Kembali</button>
+    <div class="panel-title">
+      <h2>${type.toUpperCase()}</h2>
+      <p>Pilih operator kamu.</p>
+    </div>
+    <div class="option-grid">
+      ${operators.map(op=>`
+        <button class="option" onclick="chooseOperator('${op}')">
+          <strong>${op}</strong>
+          <small>${type==="Pulsa"?"Nominal pulsa tersedia":"Pilihan paket internet"}</small>
+        </button>`).join("")}
+    </div>`;
+}
+
+function chooseOperator(operator){
+  currentOperator=operator;
+  if(currentType==="Pulsa"){
+    showProducts(pulsa.map(p=>[
+      rupiah(p[0]),"Pulsa",p[1]
+    ]));
+  }else{
+    showProducts(data[operator]);
+  }
+}
+
+function showProducts(products){
+  const isPulsa=currentType==="Pulsa";
+  document.getElementById("servicePanel").innerHTML=`
+    <button class="back" onclick="chooseType(currentType)">← Kembali ke operator</button>
+    <div class="panel-title">
+      <h2>${currentOperator}</h2>
+      <p>${currentType} · ${products.length} pilihan tersedia</p>
+    </div>
+    <div class="product-list">
+      ${products.map((p,i)=>`
+        <div class="product">
+          <strong>${isPulsa?p[0]:p[0]+" · "+p[1]}</strong>
+          <p>${isPulsa?"Isi ulang pulsa":"Masa aktif: "+p[1]}</p>
+          <div class="price">${rupiah(p[2])}</div>
+          <button onclick="selectProduct(${i})">Pilih Produk</button>
+        </div>`).join("")}
+    </div>
+    <div id="selectedProduct"></div>`;
+  document.getElementById("servicePanel").scrollIntoView({behavior:"smooth"});
+  window.currentProducts=products;
+}
+
+function selectProduct(index){
+  const p=window.currentProducts[index];
+  const isPulsa=currentType==="Pulsa";
+  const productName=isPulsa?p[0]:p[0]+" / "+p[1];
+  const price=p[2];
+
+  const box=document.getElementById("selectedProduct");
+  box.style.display="block";
+  box.innerHTML=`
+    <h3>Produk Dipilih</h3>
+    <p>Jenis: ${currentType}</p>
+    <p>Operator: ${currentOperator}</p>
+    <p>Produk: ${productName}</p>
+    <p>Harga: <strong class="price">${rupiah(price)}</strong></p>
+    <button class="order-btn" onclick="orderProduct()">
+      PESAN SEKARANG
+    </button>`;
+  box.scrollIntoView({behavior:"smooth"});
+}
+
+function orderProduct(){
+  const number=ADMIN_WA;
+  if(number==="GANTI_DENGAN_NOMOR_ADMIN" || !/^\d+$/.test(number)){
+    alert("Nomor WhatsApp admin belum diatur. Isi ADMIN_WA di bagian script terlebih dahulu.");
+    return;
+  }
+
+  const selected=document.getElementById("selectedProduct");
+  const text=selected.innerText;
+  const message=
+    "Halo Admin ABY NEXORA, saya ingin memesan:\n\n"+
+    text+"\n\nNomor tujuan: ";
+  window.open(
+    "https://wa.me/"+number+"?text="+encodeURIComponent(message),
+    "_blank"
+  );
 }
 </script>
-
 </body>
 </html>
