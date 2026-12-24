@@ -222,7 +222,7 @@ footer{
 
 // GANTI DENGAN NOMOR WHATSAPP ADMIN.
 // Gunakan format 62, tanpa tanda + atau angka 0 di depan.
-const ADMIN_WA = "GANTI_DENGAN_NOMOR_ADMIN";
+const ADMIN_WA = "6285860252673";
 
 const operators = [
   "AXIS","Indosat","Smartfren",
@@ -465,11 +465,11 @@ function selectProduct(index){
 }
 
 function orderProduct(){
-  const ADMIN_WA = "6285860252673";
+  const number=ADMIN_WA;
+
   if(!/^\d+$/.test(number)){
-    alert("Nomor WhatsApp admin belum diatur. Isi ADMIN_WA di bagian script terlebih dahulu.");
+    alert("Nomor WhatsApp admin belum diatur.");
     return;
-  }
 
   const selected=document.getElementById("selectedProduct");
   const text=selected.innerText;
