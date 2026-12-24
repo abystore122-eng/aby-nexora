@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ABY NEXORA</title>
+
 <style>
 :root {
   --bg:#070b16;
@@ -28,6 +29,7 @@ header{
   border-bottom:1px solid #1d2c43;
   position:sticky;
   top:0;
+  z-index:10;
   background:#070b16;
 }
 .logo{
@@ -89,6 +91,7 @@ section{padding:40px 6%}
   color:white;
   outline:none;
 }
+.search:focus{border-color:var(--cyan)}
 .grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -113,7 +116,12 @@ section{padding:40px 6%}
   font-size:12px;
 }
 .item h3{font-size:15px;margin:12px 0 7px}
-.item p{font-size:12px;color:#9aacc6;margin:0;line-height:1.5}
+.item p{
+  font-size:12px;
+  color:#9aacc6;
+  margin:0;
+  line-height:1.5;
+}
 footer{
   text-align:center;
   padding:30px;
@@ -131,6 +139,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -153,21 +162,25 @@ footer{
 </div>
 
 <section id="services">
+
   <div class="heading">
     <h2>Our Services</h2>
     <p>Explore all services available at ABY NEXORA</p>
   </div>
 
-  <input class="search" id="search"
-  placeholder="Cari layanan..."
-  oninput="searchService()">
+  <input
+    class="search"
+    id="search"
+    placeholder="Cari layanan..."
+    oninput="searchService()"
+  >
 
   <div class="grid" id="serviceGrid">
 
     <a class="item" href="games.html">
       <span class="number">01 / GAMING</span>
-      <h3>Top Up All Game</h3>
-      <p>Berbagai kebutuhan top up game.</p>
+      <h3>Top Up All Games</h3>
+      <p>Top up berbagai game termasuk Mobile Legends, Roblox, dan lainnya.</p>
     </a>
 
     <a class="item" href="#" onclick="openService(event,'JPM')">
@@ -184,7 +197,7 @@ footer{
 
     <a class="item" href="#" onclick="openService(event,'Sewa Bot / Panel')">
       <span class="number">04 / BOT</span>
-      <h3>Sewa Bot / Panel</h3>
+      <h3>Sewa Bot & Panel</h3>
       <p>Layanan sewa bot dan panel.</p>
     </a>
 
@@ -211,22 +224,17 @@ footer{
       <h3>Bot Confess</h3>
       <p>Layanan confess dengan privasi.</p>
     </a>
-    <a class="item" href="#" onclick="openService(event,'API Reseller')">
-      <span class="number">10 / PARTNER</span>
-      <h3>API Reseller</h3>
-      <p>Integrasi layanan untuk reseller.</p>
-    </a>
 
     <a class="item" href="#" onclick="openService(event,'Tools')">
-      <span class="number">11 / UTILITIES</span>
+      <span class="number">09 / UTILITIES</span>
       <h3>Tools</h3>
       <p>Berbagai alat digital.</p>
     </a>
 
-    <a class="item" href="#" onclick="openService(event,'APK BUG SYAM')">
-      <span class="number">12 / APK</span>
-      <h3>APK BUG</h3>
-      <p>Kategori aplikasi SYAM.</p>
+    <a class="item" href="#" onclick="openService(event,'APK Bug')">
+      <span class="number">10 / APK</span>
+      <h3>APK Bug</h3>
+      <p>Kategori aplikasi dan informasi layanan APK.</p>
     </a>
 
   </div>
@@ -246,6 +254,7 @@ footer{
 <script>
 function searchService(){
   const value=document.getElementById("search").value.toLowerCase();
+
   document.querySelectorAll(".item").forEach(item=>{
     item.style.display=item.innerText.toLowerCase().includes(value)
       ? "" : "none";
