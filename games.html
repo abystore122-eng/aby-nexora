@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABY NEXORA - Games</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070b16;color:#f4f8ff;
+ font-family:Arial,sans-serif
+}
+header{
+ padding:20px 6%;border-bottom:1px solid #263b59;
+ color:#61d8ff;font-size:22px;font-weight:bold
+}
+main{padding:30px 6%}
+h1{text-align:center}
+.sub{text-align:center;color:#9aacc6}
+input{
+ width:100%;padding:15px;margin:25px 0;
+ background:#101a2d;color:white;
+ border:1px solid #263b59;border-radius:9px
+}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:14px
+}
+.item{
+ overflow:hidden;background:#101a2d;
+ border:1px solid #263b59;border-radius:12px;
+ transition:.2s
+}
+.item:hover{
+ border-color:#61d8ff;
+ transform:translateY(-3px)
+}
+.item img{
+ width:100%;aspect-ratio:1.5;
+ object-fit:cover;background:#17243a;
+ display:block
+}
+.info{padding:13px}
+.num{color:#61d8ff;font-size:11px}
+.item h3{font-size:14px;margin:8px 0}
+.item p{font-size:12px;color:#9aacc6;margin:0}
+footer{text-align:center;padding:30px;color:#8194ae}
+@media(min-width:700px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header>ABY NEXORA</header>
+<main>
+<h1>TOP UP ALL GAME</h1>
+<p class="sub">Choose Your Favorite Game</p>
+
+<input id="search" placeholder="Cari nama game..." oninput="cari()">
+
+<div class="grid" id="games"></div>
+</main>
+<footer>© 2026 ABY NEXORA</footer>
+
+<script>
+const games=[
+["Mobile Legends","Diamond","https://placehold.co/400x260/10254a/61d8ff?text=Mobile+Legends"],
+["Free Fire","Diamond","https://placehold.co/400x260/10254a/61d8ff?text=Free+Fire"],
+["PUBG Mobile","UC","https://placehold.co/400x260/10254a/61d8ff?text=PUBG+Mobile"],
+["Honor of Kings","Token","https://placehold.co/400x260/10254a/61d8ff?text=Honor+of+Kings"],
+["Genshin Impact","Genesis Crystal","https://placehold.co/400x260/10254a/61d8ff?text=Genshin+Impact"],
+["Wuthering Waves","Lunite","https://placehold.co/400x260/10254a/61d8ff?text=Wuthering+Waves"],
+["Call of Duty Mobile","CP","https://placehold.co/400x260/10254a/61d8ff?text=Call+of+Duty"],
+["Arena Breakout","Bonds","https://placehold.co/400x260/10254a/61d8ff?text=Arena+Breakout"],
+["Stumble Guys","Gems","https://placehold.co/400x260/10254a/61d8ff?text=Stumble+Guys"],
+["Sausage Man","Candy","https://placehold.co/400x260/10254a/61d8ff?text=Sausage+Man"],
+["Clash of Clans","Gems","https://placehold.co/400x260/10254a/61d8ff?text=Clash+of+Clans"],
+["Clash Royale","Gems","https://placehold.co/400x260/10254a/61d8ff?text=Clash+Royale"],
+["Higgs Domino","Chip","https://placehold.co/400x260/10254a/61d8ff?text=Higgs+Domino"],
+["Point Blank","Cash","https://placehold.co/400x260/10254a/61d8ff?text=Point+Blank"],
+["Growtopia","Gems","https://placehold.co/400x260/10254a/61d8ff?text=Growtopia"],
+["LifeAfter","Credits","https://placehold.co/400x260/10254a/61d8ff?text=LifeAfter"],
+["Valorant","Points","https://placehold.co/400x260/10254a/61d8ff?text=Valorant"],
+["League of Legends","RP","https://placehold.co/400x260/10254a/61d8ff?text=League+of+Legends"],
+["Minecraft","Minecoins","https://placehold.co/400x260/10254a/61d8ff?text=Minecraft"],
+["Roblox","Robux","https://placehold.co/400x260/10254a/61d8ff?text=Roblox"]
+];
+
+const grid=document.getElementById("games");
+
+function tampilkan(data){
+ grid.innerHTML="";
+ data.forEach((g)=>{
+  const card=document.createElement("div");
+  card.className="item";
+
+  const img=document.createElement("img");
+  img.src=g[2];
+  img.alt=g[0];
+  img.loading="lazy";
+
+  const info=document.createElement("div");
+  info.className="info";
+  info.innerHTML=
+   '<span class="num">GAMING</span>'+
+   '<h3></h3><p>Top Up '+g[1]+'</p>';
+
+  info.querySelector("h3").textContent=g[0];
+  card.append(img,info);
+  grid.appendChild(card);
+ });
+}
+
+function cari(){
+ const q=document.getElementById("search").value.toLowerCase();
+ tampilkan(games.filter(g=>g[0].toLowerCase().includes(q)));
+}
+tampilkan(games);
+</script>
+</body>
+</html>
