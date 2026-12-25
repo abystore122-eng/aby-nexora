@@ -3,12 +3,12 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABY NEXORA</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#050b18;--panel:#0c1830;--blue:#287cff;--line:#203e6e}
-body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
 header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#071020;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
 .logo{font-size:23px;font-weight:900;letter-spacing:2px}
 .logo span{color:#4d9cff}
@@ -32,12 +32,12 @@ button{cursor:pointer}
 .search input{flex:1;min-width:0;padding:12px;background:transparent;color:white;border:0;outline:0}
 .search button{background:#287cff;color:white;border:0;border-radius:8px;padding:0 18px}
 section{padding:30px 6%}
-.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
 .heading h2{font-size:22px}
 .heading small{color:#80b6ff}
 .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .cat{padding:23px 8px;border:1px solid #254a7e;border-radius:14px;background:linear-gradient(145deg,#152b50,#091326);text-align:center;cursor:pointer;transition:.2s}
-.cat:hover{transform:translateY(-5px);border-color:#80baff;box-shadow:0 8px 25px #247cff30}
+.cat:hover,.product:hover{transform:translateY(-3px);border-color:#80baff;box-shadow:0 8px 25px #247cff30}
 .cat .ico{font-size:34px}
 .cat h3{font-size:13px;margin:12px 0 0}
 .columns{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px}
@@ -56,19 +56,35 @@ footer{padding:30px 6%;border-top:1px solid var(--line);display:flex;justify-con
 .stat{padding:23px;background:#11264b;border:1px solid #31598c;border-radius:14px}
 .stat strong{display:block;font-size:34px;color:#83baff;margin-top:12px}
 .adminNav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
-.adminNav button{background:#14294c;color:white;border:1px solid #345c91;padding:12px;border-radius:8px}
+.adminNav button,.operatorBtn{background:#14294c;color:white;border:1px solid #345c91;padding:12px;border-radius:8px}
 table{width:100%;border-collapse:collapse;font-size:13px}
 td,th{text-align:left;padding:12px;border-bottom:1px solid #315078}
 .table{overflow:auto}
+#catalog{padding-top:20px}
+.back{margin-bottom:20px}
+.operatorGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.operatorBtn{padding:19px 10px;text-align:center;font-weight:bold;background:linear-gradient(145deg,#152e55,#091326);font-size:15px}
+.operatorBtn span{display:block;font-size:25px;margin-bottom:8px}
+.productGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.product{padding:17px;background:linear-gradient(145deg,#122849,#091326);border:1px solid #294b7a;border-radius:13px;transition:.2s}
+.product h3{font-size:15px;margin:0 0 9px}
+.product p{font-size:12px;color:#a9c2e5;margin:5px 0}
+.price{font-size:19px;color:#75b3ff;font-weight:bold;margin:12px 0}
+.product .btn{width:100%;padding:10px}
+.catalogSearch{width:100%;padding:13px;background:#09172e;border:1px solid #31588c;border-radius:9px;color:white;margin-bottom:17px}
+.count{color:#80b6ff;font-size:12px}
 @media(max-width:750px){
- nav a{display:none}
- .hero{min-height:510px;align-items:flex-start;padding-top:55px}
- .heroText{max-width:100%}
- .anime{width:60%;height:62%;right:-5%;opacity:.8}
- .hero h1{font-size:52px}
- .categories{grid-template-columns:repeat(2,1fr)}
- .columns{grid-template-columns:1fr}
+nav a{display:none}
+.hero{min-height:510px;align-items:flex-start;padding-top:55px}
+.heroText{max-width:100%}
+.anime{width:60%;height:62%;right:-5%;opacity:.8}
+.hero h1{font-size:52px}
+.categories{grid-template-columns:repeat(2,1fr)}
+.columns{grid-template-columns:1fr}
+.operatorGrid{grid-template-columns:repeat(2,1fr)}
+.productGrid{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:390px){.productGrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -93,7 +109,6 @@ td,th{text-align:left;padding:12px;border-bottom:1px solid #315078}
   <button class="btn" onclick="document.getElementById('kategori').scrollIntoView({behavior:'smooth'})">EXPLORE SERVICES →</button>
  </div>
  <div class="anime">
-  <!-- Letakkan ilustrasi anime cowok di file anime-cowok.png -->
   <img src="anime-cowok.png" alt="Karakter anime cowok ABY NEXORA"
   onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
   <div class="placeholder" style="display:none">ABY NEXORA<br>CHARACTER AREA</div>
@@ -108,6 +123,21 @@ td,th{text-align:left;padding:12px;border-bottom:1px solid #315078}
 <section id="kategori">
  <div class="heading"><h2>✦ Kategori Layanan</h2><small>10 CATEGORIES</small></div>
  <div class="categories" id="categories"></div>
+</section>
+
+<section id="catalog" class="hidden">
+ <button class="outline back" onclick="showCategories()">← Kembali ke kategori</button>
+ <div class="heading">
+  <div><div class="tag">ABY NEXORA STORE</div><h2 id="catalogTitle">Data & Pulsa</h2></div>
+  <small class="count" id="catalogCount"></small>
+ </div>
+ <div id="operatorArea"></div>
+ <div id="productArea" class="hidden">
+  <button class="outline back" onclick="showOperators()">← Pilih operator lain</button>
+  <h2 id="productTitle"></h2>
+  <input class="catalogSearch" id="productSearch" placeholder="Cari kuota atau masa aktif..." oninput="filterProducts()">
+  <div class="productGrid" id="productGrid"></div>
+ </div>
 </section>
 
 <section id="promo">
@@ -187,14 +217,133 @@ td,th{text-align:left;padding:12px;border-bottom:1px solid #315078}
 <script>
 const WA="6285860252673";
 const ADMIN_PASSWORD="ganti-password-admin";
+
 const cats=[
  ["🎮","Top Up Game"],["👥","JPM"],["📱","Nokos"],
  ["🤖","Sewa Bot"],["📸","Kebsos"],["👑","App Premium"],
  ["📶","Data & Pulsa"],["💬","Bot Confess"],["🔧","Tools"],["📦","APK Bug"]
 ];
+
+// FORMAT: [kuota/nominal, masa aktif, harga, keterangan]
+const data={
+"Token PLN":[
+["5.000","Token","7.000"],["10.000","Token","12.000"],
+["15.000","Token","17.000"],["20.000","Token","22.000"],
+["25.000","Token","27.000"],["50.000","Token","53.000"],
+["100.000","Token","103.000"],["200.000","Token","203.000"],
+["500.000","Token","505.000"],["1.000.000","Token","1.010.000"]
+],
+"Pulsa Reguler":[
+["5.000","","6.000"],["10.000","","12.000"],
+["15.000","","17.000"],["20.000","","22.000"],
+["25.000","","27.000"],["30.000","","32.000"],
+["35.000","","37.000"],["40.000","","42.000"],
+["45.000","","47.000"],["50.000","","52.000"],
+["55.000","","57.000"],["60.000","","62.000"],
+["65.000","","67.000"],["70.000","","72.000"],
+["80.000","","82.000"],["85.000","","87.000"],
+["90.000","","92.000"],["100.000","","103.000"],
+["115.000","","118.000"],["125.000","","128.000"],
+["150.000","","153.000"],["175.000","","178.000"],
+["200.000","","204.000"],["225.000","","229.000"],
+["250.000","","254.000"],["300.000","","305.000"],
+["400.000","","405.000"],["500.000","","505.000"]
+],
+"Three":[
+["2 GB","1 hari","7.000"],["10 GB","1 hari","9.000"],
+["3 GB","2 hari","11.000"],["5 GB","2 hari","12.000"],
+["10 GB","2 hari","14.000"],["1 GB","1 hari","9.000"],
+["5 GB","3 hari","14.000"],["11 GB","3 hari","17.000"],
+["5 GB","5 hari","17.000"],["7 GB","5 hari","18.000"],
+["10 GB","5 hari","20.000"],["15 GB","5 hari","27.000"],
+["1,5 GB","7 hari","11.000"],["6 GB","7 hari","23.000"],
+["10 GB","7 hari","24.000"],["15 GB","7 hari","26.000"],
+["26 GB","7 hari","36.000"],["8 GB","14 hari","28.000"],
+["12 GB","14 hari","30.000"],["7 GB","28 hari","32.000"],
+["11 GB","28 hari","41.000"],["15 GB","28 hari","50.000"],
+["23 GB","28 hari","58.000"]
+],
+"Telkomsel":[
+["4 GB","1 hari","9.000"],["7 GB","1 hari","10.000"],
+["5 GB","2 hari","14.000"],["7 GB","2 hari","14.000"],
+["2 GB","3 hari","13.000"],["5 GB","3 hari","15.000"],
+["7 GB","3 hari","16.000"],["4 GB","5 hari","17.000"],
+["7 GB","5 hari","19.000"],["11 GB","5 hari","25.000"],
+["2 GB","7 hari","17.000"],["5 GB","7 hari","22.000"],
+["7 GB","7 hari","23.000"],["11 GB","7 hari","30.000"],
+["10 GB","28 hari","48.000"],["17 GB","28 hari","59.000"],
+["25 GB","28 hari","75.000"],["50 GB","28 hari","100.000"]
+],
+"XL":[
+["10 GB","1 hari","9.000"],["12 GB","1 hari","12.000"],
+["7 GB","2 hari","12.000"],["15 GB","2 hari","15.000"],
+["6 GB","3 hari","14.000"],["10 GB","3 hari","16.000"],
+["20 GB","3 hari","22.000"],["7 GB","5 hari","17.000"],
+["10 GB","5 hari","20.000"],["5 GB","7 hari","17.000"],
+["15 GB","7 hari","25.000"],["22 GB","7 hari","31.000"],
+["7 GB","10 hari","22.000"],["11 GB","10 hari","29.000"],
+["7 GB","14 hari","25.000"],["9 GB","14 hari","29.000"],
+["15 GB","14 hari","38.000"],["28 GB","14 hari","49.000"],
+["10 GB","28 hari","44.000"],["15 GB","28 hari","47.000"],
+["28 GB","28 hari","67.000"],["100 GB","28 hari","100.000"]
+],
+"AXIS":[
+["8 GB","1 hari","9.000"],["15 GB","1 hari","10.000"],
+["5 GB","2 hari","11.000"],["7 GB","2 hari","12.000"],
+["10 GB","2 hari","13.000"],["3 GB","3 hari","12.000"],
+["5 GB","3 hari","13.500"],["7 GB","3 hari","15.000"],
+["10 GB","3 hari","15.700"],["5 GB","5 hari","15.000"],
+["7 GB","5 hari","17.000"],["10 GB","5 hari","18.000"],
+["16 GB","5 hari","24.000"],["25 GB","5 hari","29.000"],
+["50 GB","5 hari","36.000"],["4 GB","7 hari","20.000"],
+["10 GB","7 hari","24.000"],["14 GB","7 hari","25.000"],
+["7 GB","14 hari","25.000"],["10 GB","14 hari","35.000"],
+["15 GB","14 hari","39.000"],["25 GB","14 hari","47.500"],
+["7 GB","28 hari","34.000"],["10 GB","28 hari","39.000"],
+["30 GB","29 hari","67.000"]
+],
+"Indosat":[
+["5 GB","1 hari","9.000"],["7 GB","1 hari","10.000"],
+["10 GB","1 hari","11.000"],["5 GB","2 hari","11.500"],
+["7 GB","2 hari","12.000"],["15 GB","2 hari","15.000"],
+["4 GB","3 hari","14.500"],["7 GB","3 hari","15.000"],
+["10 GB","3 hari","16.000"],["5 GB","5 hari","17.000"],
+["10 GB","5 hari","20.000"],["5 GB","7 hari","17.000"],
+["7,5 GB","7 hari","18.000"],["15 GB","7 hari","25.000"],
+["22 GB","7 hari","31.000"],["7 GB","10 hari","23.000"],
+["9 GB","10 hari","25.000"],["9 GB","14 hari","26.000"],
+["15 GB","14 hari","38.000"],["28 GB","14 hari","48.000"],
+["Freedom 10 GB","28 hari","40.000"],
+["Freedom 20 GB","28 hari","56.000"],
+["Freedom 30 GB","28 hari","66.000"],
+["Freedom 50 GB","28 hari","88.000"],
+["Freedom 100 GB","28 hari","113.000"]
+],
+"Smartfren":[
+["1 GB","3 hari","11.000"],["2 GB","3 hari","12.000"],
+["4 GB","3 hari","14.000"],["4 GB","5 hari","17.000"],
+["1 GB","7 hari","11.000"],["6 GB","7 hari","19.000"],
+["10 GB","7 hari","22.000"],["7,5 GB","14 hari","24.000"],
+["15 GB","14 hari","38.000"],["7 GB","30 hari","37.000"]
+],
+"by.U":[
+["10 GB","1 hari","9.000"],["6 GB","2 hari","12.000"],
+["12 GB","2 hari","14.000"],["2 GB","3 hari","13.500"],
+["6 GB","3 hari","14.000"],["8 GB","3 hari","15.000"],
+["7,5 GB","5 hari","16.000"],["10 GB","5 hari","17.000"],
+["4 GB","7 hari","15.000"],["6,5 GB","7 hari","16.000"],
+["10 GB","7 hari","22.000"],["14 GB","7 hari","24.000"],
+["7 GB","14 hari","26.000"],["7 GB","28 hari","36.000"],
+["10 GB","28 hari","45.000"],["14 GB","28 hari","50.000"],
+["65 GB","28 hari","98.000"],["75 GB","28 hari","155.000"]
+]
+};
+
 let mode="register";
+let currentOperator="";
 const get=k=>JSON.parse(localStorage.getItem(k)||"[]");
 const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const totalProducts=Object.values(data).reduce((n,a)=>n+a.length,0);
 
 function render(list=cats){
  document.getElementById("categories").innerHTML=list.map(c=>
@@ -205,16 +354,79 @@ function searchCat(){
  render(cats.filter(c=>c[1].toLowerCase().includes(q)));
 }
 function choose(name){
- if(!localStorage.getItem("abyUser")){
-  alert("Silakan login terlebih dahulu.");openUser();return;
+ if(name==="Data & Pulsa"){
+  document.getElementById("catalog").classList.remove("hidden");
+  document.getElementById("catalog").scrollIntoView({behavior:"smooth"});
+  showOperators();
+  return;
  }
- let orders=get("abyOrders");
- orders.push({name,user:localStorage.getItem("abyUser"),date:new Date().toLocaleString("id-ID")});
- save("abyOrders",orders);
- refresh();
- window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Halo admin, saya ingin memesan "+name),"_blank");
+ contact(name);
 }
-function contact(){window.open("https://wa.me/"+WA,"_blank")}
+function showCategories(){
+ document.getElementById("catalog").classList.add("hidden");
+ document.getElementById("kategori").scrollIntoView({behavior:"smooth"});
+}
+function showOperators(){
+ currentOperator="";
+ document.getElementById("catalogTitle").innerText="Data & Pulsa";
+ document.getElementById("catalogCount").innerText=totalProducts+" PRODUK";
+ document.getElementById("productArea").classList.add("hidden");
+ document.getElementById("operatorArea").classList.remove("hidden");
+
+ let operators=[
+ ["📱","Pulsa Reguler"],["⚡","Token PLN"],
+ ["🔴","Three"],["🔵","Telkomsel"],
+ ["💠","XL"],["🟣","AXIS"],
+ ["🟠","Indosat"],["🟢","Smartfren"],
+ ["🔷","by.U"]
+ ];
+ document.getElementById("operatorArea").innerHTML=
+ `<div class="operatorGrid">`+
+ operators.map(o=>`<button class="operatorBtn" onclick="showProducts('${o[1]}')"><span>${o[0]}</span>${o[1]}<small style="display:block;color:#80b6ff;margin-top:8px">${data[o[1]].length} produk</small></button>`).join("")+
+ `</div>`;
+}
+function showProducts(operator){
+ currentOperator=operator;
+ document.getElementById("productArea").classList.remove("hidden");
+ document.getElementById("operatorArea").classList.add("hidden");
+ document.getElementById("productTitle").innerText=operator;
+ document.getElementById("productSearch").value="";
+ document.getElementById("catalogCount").innerText=data[operator].length+" PRODUK";
+ renderProducts(data[operator]);
+}
+function renderProducts(products){
+ document.getElementById("productGrid").innerHTML=products.map((p,i)=>`
+ <div class="product">
+  <h3>${p[0]}</h3>
+  <p>${p[1]||"Pulsa reguler"}</p>
+  <div class="price">Rp${p[2]}</div>
+  <button class="btn" onclick="orderProduct('${currentOperator}',${data[currentOperator].indexOf(p)})">PESAN SEKARANG</button>
+ </div>`).join("")||"<p>Produk tidak ditemukan.</p>";
+}
+function filterProducts(){
+ let q=document.getElementById("productSearch").value.toLowerCase();
+ renderProducts(data[currentOperator].filter(p=>p.join(" ").toLowerCase().includes(q)));
+}
+function orderProduct(operator,index){
+ let p=data[operator][index];
+ if(!p)return;
+ let product=p[0]+(p[1]?" - "+p[1]:"");
+ let message="Halo admin ABY NEXORA, saya ingin memesan:\nKategori: "+operator+"\nProduk: "+product+"\nHarga: Rp"+p[2];
+ let orders=get("abyOrders");
+ orders.push({
+  name:operator+" - "+product,
+  user:localStorage.getItem("abyUser")||"Pelanggan",
+  date:new Date().toLocaleString("id-ID")
+ });
+ save("abyOrders",orders);
+ let recent=document.getElementById("recent");
+ if(recent)recent.innerText="Pesanan terakhir: "+product+" ("+operator+")";
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(message),"_blank");
+}
+function contact(name=""){
+ let message=name?"Halo admin, saya tertarik dengan layanan "+name:"Halo admin ABY NEXORA, saya ingin bertanya tentang layanan.";
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(message),"_blank");
+}
 function openUser(){
  mode="register";
  document.getElementById("userTitle").innerText="Daftar Pengguna";
@@ -222,49 +434,4 @@ function openUser(){
 }
 function userAction(){
  let name=document.getElementById("name").value.trim();
- let email=document.getElementById("email").value.trim();
- let pass=document.getElementById("pass").value;
- if(!email||!pass||(mode==="register"&&!name)){alert("Lengkapi data.");return}
- let users=get("abyUsers");
- if(mode==="register"){
-  if(users.some(u=>u.email===email)){alert("Email sudah terdaftar.");return}
-  users.push({name,email,pass});save("abyUsers",users);
-  alert("Pendaftaran berhasil. Silakan login.");
-  mode="login";document.getElementById("userTitle").innerText="Login Pengguna";
- }else{
-  let u=users.find(u=>u.email===email&&u.pass===pass);
-  if(!u){alert("Email atau password salah.");return}
-  localStorage.setItem("abyUser",u.name);
-  closeModal("userModal");alert("Selamat datang "+u.name);
- }
-}
-function closeModal(id){document.getElementById(id).classList.add("hidden")}
-function openAdmin(){document.getElementById("adminModal").classList.remove("hidden")}
-function loginAdmin(){
- if(document.getElementById("adminPass").value!==ADMIN_PASSWORD){
-  document.getElementById("error").innerText="Password salah.";return;
- }
- closeModal("adminModal");
- document.getElementById("main").classList.add("hidden");
- document.getElementById("adminPage").classList.remove("hidden");
- refresh();
-}
-function refresh(){
- document.getElementById("users").innerText=get("abyUsers").length;
- document.getElementById("orders").innerText=get("abyOrders").length;
-}
-function logoutAdmin(){
- document.getElementById("adminPage").classList.add("hidden");
- document.getElementById("main").classList.remove("hidden");
-}
-function adminTab(tab){
- let el=document.getElementById("adminContent");
- if(tab==="home")el.innerHTML="<h2>Dashboard ABY NEXORA</h2>Selamat datang, Athar.";
- if(tab==="products")el.innerHTML="<h2>Daftar Produk</h2>"+cats.map(c=>"<p>"+c[0]+" "+c[1]+"</p>").join("");
- if(tab==="users")el.innerHTML="<h2>Daftar Pengguna</h2><div class='table'><table><tr><th>Nama</th><th>Email</th></tr>"+get("abyUsers").map(u=>"<tr><td>"+u.name+"</td><td>"+u.email+"</td></tr>").join("")+"</table></div>";
- if(tab==="orders")el.innerHTML="<h2>Daftar Pesanan</h2><div class='table'><table><tr><th>Pengguna</th><th>Produk</th><th>Waktu</th></tr>"+get("abyOrders").map(o=>"<tr><td>"+o.user+"</td><td>"+o.name+"</td><td>"+o.date+"</td></tr>").join("")+"</table></div>";
-}
-render();
-</script>
-</body>
-</html>
+ let email=d
