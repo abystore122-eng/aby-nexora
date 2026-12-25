@@ -1,60 +1,270 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ABY NEXORA — Premium Digital Store</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABY NEXORA</title>
 <style>
-:root{--bg:#030817;--panel:#08152b;--panel2:#0b1d39;--line:#174a87;--blue:#1677ff;--cyan:#58d9ff;--text:#f4f8ff;--muted:#9cb3d3}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 8%,#123c78 0,transparent 32%),radial-gradient(ellipse at 8% 42%,#082957 0,transparent 28%),var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#2a68a522 1px,transparent 1px),linear-gradient(90deg,#2a68a522 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent 75%)}
-a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:#030817df;backdrop-filter:blur(18px);border-bottom:1px solid #16457c}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px;font-size:19px}.mark{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#69e5ff,#1268ff 65%,#173eae);color:white;box-shadow:0 0 26px #1687ff88;font-size:22px;font-weight:900}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:27px;color:#c5d7f2;font-size:13px}.navlinks a:hover{color:var(--cyan)}.navright{display:flex;align-items:center;gap:10px}.search{width:190px;border:1px solid #20518c;background:#07152c;color:white;border-radius:12px;padding:11px 13px;outline:none}.adminlink,.primary{border:1px solid #399bff;background:linear-gradient(110deg,#1267ed,#0aa9e8);color:white;padding:11px 16px;border-radius:12px;font-weight:800;font-size:12px;box-shadow:0 8px 28px #087bff44;cursor:pointer}
-.hero{position:relative;overflow:hidden;margin:28px auto 34px;min-height:350px;border:1px solid #1761ac;border-radius:27px;background:linear-gradient(105deg,#07152c 0%,#0a2b59 54%,#07162d 100%);box-shadow:0 24px 80px #001b4677}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 72% 45%,#168cff88,transparent 28%),linear-gradient(90deg,#041027 0%,#04102722 65%,#04102755);z-index:1}
-.hero-art{position:absolute;right:2%;top:-20%;height:140%;width:53%;object-fit:cover;object-position:center;opacity:.62;mix-blend-mode:screen;mask-image:linear-gradient(90deg,transparent,#000 23%,#000 85%,transparent)}
-.hero-content{position:relative;z-index:2;padding:48px 48px;max-width:660px}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#a9eaff;border:1px solid #2879c8;background:#082a55a8;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:700}.hero h1{font-size:clamp(38px,6vw,68px);line-height:.98;letter-spacing:-2px;margin:20px 0 13px;font-weight:950}.gradient{background:linear-gradient(90deg,#fff,#60d8ff 55%,#3489ff);background-clip:text;color:transparent}.hero p{color:#c3d5ef;line-height:1.7;max-width:500px;font-size:15px}.hero-actions{display:flex;gap:12px;align-items:center;margin-top:23px}.ghost{padding:11px 16px;border-radius:12px;border:1px solid #3970a9;background:#0b1e39;color:#d9eaff;font-weight:700;font-size:12px}
-.trust{display:flex;gap:20px;flex-wrap:wrap;margin-top:22px;color:#a9c8ee;font-size:12px}.trust span:before{content:"✓";color:#55e0ff;font-weight:900;margin-right:7px}
-.section-title{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:32px 0 16px}.section-title h2{margin:0;font-size:22px}.section-title p{margin:6px 0 0;color:var(--muted);font-size:12px}.tag{color:#70dfff;font-size:11px;border:1px solid #1c548f;border-radius:30px;padding:8px 12px;background:#071a34}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.cat{position:relative;text-align:left;min-height:145px;padding:19px;border:1px solid #1b5ba3;border-radius:18px;background:linear-gradient(145deg,#102e58d9,#07162beF);color:white;cursor:pointer;overflow:hidden;transition:.22s}.cat:after{content:"";position:absolute;width:100px;height:100px;right:-34px;bottom:-45px;border-radius:50%;background:#167cff44;filter:blur(15px)}.cat:hover{transform:translateY(-4px);border-color:#60d7ff;box-shadow:0 12px 35px #006eff33}.cat-icon{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#1d83ff,#0b3b80);box-shadow:0 0 20px #1385ff55;font-size:21px;margin-bottom:13px}.cat b{display:block;font-size:14px}.cat small{display:block;color:#a9c3e4;font-size:11px;line-height:1.5;margin-top:6px}
-.feature-row{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:13px;margin:24px 0 36px}.feature{padding:18px;border:1px solid #174a80;border-radius:17px;background:linear-gradient(145deg,#0c2040,#071329)}.feature strong{display:block;margin:8px 0 5px}.feature p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}.feature-icon{color:#65dfff;font-size:20px}
-#catalog{display:none;margin:32px 0 50px}.catalog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.back{background:#0b1e38;border:1px solid #23558d;color:#cfe5ff;padding:10px 14px;border-radius:11px;cursor:pointer}.items{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.item{border:1px solid #1c5ca4;border-radius:15px;background:linear-gradient(145deg,#0c2850,#07152a);padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}.item b{font-size:13px}.item small{display:block;color:#a8c2e3;font-size:11px;margin-top:5px}.item button{white-space:nowrap;border:0;border-radius:10px;padding:9px 12px;color:white;background:linear-gradient(110deg,#1267ed,#0aa9e8);font-size:11px;font-weight:800;cursor:pointer}
-footer{border-top:1px solid #14385f;padding:25px 0;color:#819bbd;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:850px){.navlinks{display:none}.categories{grid-template-columns:repeat(2,1fr)}.hero-content{padding:38px 28px}.hero-art{width:65%;right:-12%;opacity:.35}.feature-row{grid-template-columns:1fr 1fr}.feature:first-child{grid-column:span 2}}
-@media(max-width:560px){.wrap{width:min(100% - 24px,1160px)}.nav{height:62px}.brand{font-size:16px}.mark{width:34px;height:34px}.search{display:none}.hero{margin-top:16px;min-height:330px}.hero-content{padding:32px 22px}.hero h1{font-size:43px}.hero p{font-size:13px}.hero-art{width:100%;right:-30%;opacity:.25}.hero-actions{flex-wrap:wrap}.section-title h2{font-size:19px}.categories{gap:9px}.cat{min-height:132px;padding:14px}.cat b{font-size:13px}.items{grid-template-columns:1fr}.feature-row{grid-template-columns:1fr}.feature:first-child{grid-column:auto}.tag{display:none}}
-</style></head>
+*{box-sizing:border-box}
+:root{--bg:#050b18;--panel:#0c1830;--blue:#287cff;--line:#203e6e}
+body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif}
+header{height:70px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;background:#071020;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px}
+.logo span{color:#4d9cff}
+nav{display:flex;align-items:center;gap:20px}
+nav a{color:#c7d9f7;text-decoration:none;font-size:13px}
+button{cursor:pointer}
+.btn{border:0;border-radius:9px;padding:12px 18px;background:linear-gradient(110deg,#1765e8,#56a5ff);color:white;font-weight:bold}
+.outline{border:1px solid #477fce;background:transparent;color:white;padding:10px 15px;border-radius:9px}
+.hero{min-height:480px;display:flex;align-items:center;position:relative;overflow:hidden;padding:55px 7%;background:radial-gradient(ellipse at 78% 50%,#174b91 0,transparent 43%),linear-gradient(110deg,#030817,#0b1d3c)}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(125deg,transparent 0 90px,#65aaff0b 91px 93px)}
+.heroText{position:relative;z-index:2;max-width:550px}
+.tag{color:#79b8ff;letter-spacing:4px;font-size:12px}
+.hero h1{font-size:clamp(48px,8vw,83px);margin:18px 0 8px;line-height:1}
+.hero h1 span{color:#5b9fff;text-shadow:0 0 30px #287cff}
+.hero h2{font-size:21px;letter-spacing:2px}
+.hero p{color:#b4c9e9;line-height:1.8}
+.anime{position:absolute;right:5%;bottom:0;width:43%;height:95%;display:flex;align-items:end;justify-content:center}
+.anime img{height:100%;width:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 35px #368cff66)}
+.anime .placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#7aaeff;font-size:13px;letter-spacing:3px;background:radial-gradient(ellipse at bottom,#2459a355,transparent 65%)}
+.search{max-width:600px;margin:30px auto;display:flex;background:#0b1830;border:1px solid #31588c;border-radius:12px;padding:6px}
+.search input{flex:1;min-width:0;padding:12px;background:transparent;color:white;border:0;outline:0}
+.search button{background:#287cff;color:white;border:0;border-radius:8px;padding:0 18px}
+section{padding:30px 6%}
+.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.heading h2{font-size:22px}
+.heading small{color:#80b6ff}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.cat{padding:23px 8px;border:1px solid #254a7e;border-radius:14px;background:linear-gradient(145deg,#152b50,#091326);text-align:center;cursor:pointer;transition:.2s}
+.cat:hover{transform:translateY(-5px);border-color:#80baff;box-shadow:0 8px 25px #247cff30}
+.cat .ico{font-size:34px}
+.cat h3{font-size:13px;margin:12px 0 0}
+.columns{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:14px}
+.panel{padding:22px;border:1px solid #294b7a;border-radius:15px;background:linear-gradient(145deg,#112448,#091326)}
+.panel p{color:#b5c9e7;font-size:13px;line-height:1.8}
+.promo{text-align:center;background:radial-gradient(circle at 70% 20%,#285db0,#0a1831 70%)}
+.promo h2{font-size:27px;color:#a8ceff}
+footer{padding:30px 6%;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:15px;color:#9bb6dc;font-size:12px}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#000c;z-index:10;display:flex;align-items:center;justify-content:center;padding:15px}
+.modalBox{width:100%;max-width:390px;background:#0c1b36;border:1px solid #4778bc;border-radius:16px;padding:25px}
+.modalBox input{display:block;width:100%;margin:12px 0;padding:13px;background:#050e20;border:1px solid #345785;color:white;border-radius:8px}
+.close{float:right;background:none;border:0;color:white;font-size:23px}
+#adminPage{padding:30px 6%;min-height:80vh}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.stat{padding:23px;background:#11264b;border:1px solid #31598c;border-radius:14px}
+.stat strong{display:block;font-size:34px;color:#83baff;margin-top:12px}
+.adminNav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}
+.adminNav button{background:#14294c;color:white;border:1px solid #345c91;padding:12px;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{text-align:left;padding:12px;border-bottom:1px solid #315078}
+.table{overflow:auto}
+@media(max-width:750px){
+ nav a{display:none}
+ .hero{min-height:510px;align-items:flex-start;padding-top:55px}
+ .heroText{max-width:100%}
+ .anime{width:60%;height:62%;right:-5%;opacity:.8}
+ .hero h1{font-size:52px}
+ .categories{grid-template-columns:repeat(2,1fr)}
+ .columns{grid-template-columns:1fr}
+}
+</style>
+</head>
 <body>
-<header><div class="wrap nav"><a class="brand" href="#"><span class="mark">A</span><span style="color:white">ABY <span>NEXORA</span></span></a><nav class="navlinks"><a href="#">Home</a><a href="#layanan">Layanan</a><a href="#keunggulan">Keunggulan</a><a href="#kontak">Kontak</a></nav><div class="navright"><input class="search" id="search" placeholder="Cari layanan..."><a class="adminlink" href="admin.html">⌑ Admin</a></div></div></header>
-<main class="wrap">
-<section class="hero"><img class="hero-art" alt="" src="https://images.unsplash.com/photo-1614728263952-84ea256f9679?auto=format&fit=crop&w=1200&q=85"><div class="hero-content"><div class="eyebrow">✦ WELCOME TO ABY NEXORA</div><h1>ABY <span class="gradient">NEXORA</span></h1><h2 style="font-size:clamp(17px,2.5vw,24px);margin:0">Top Up • Tools • Jasa dalam Satu Tempat</h2><p>Temukan berbagai layanan digital pilihan dengan proses pemesanan yang mudah, tampilan katalog yang jelas, dan bantuan admin.</p><div class="hero-actions"><a class="primary" href="#layanan">Mulai Jelajahi&nbsp; →</a><a class="ghost" href="#keunggulan">Kenapa ABY NEXORA?</a></div><div class="trust"><span>Praktis</span><span>Responsif</span><span>Admin Support</span></div></div></section>
-<section id="layanan"><div class="section-title"><div><h2>Kategori Layanan</h2><p>Pilih kategori untuk membuka katalog yang tersedia.</p></div><span class="tag">✦ OFFICIAL STORE</span></div>
-<div class="categories" id="categories">
-<button class="cat" data-cat="Top Up Game"><span class="cat-icon">🎮</span><b>Top Up All Game</b><small>Mobile Legends, Free Fire, PUBG, dan lainnya.</small></button>
-<button class="cat" data-cat="Robux"><span class="cat-icon">💎</span><b>Robux</b><small>Gamepass, Username, VILOG, dan item Roblox.</small></button>
-<button class="cat" data-cat="Tools"><span class="cat-icon">⚙</span><b>Tools</b><small>Berbagai tools pilihan.</small></button>
-<button class="cat" data-cat="NOKOS"><span class="cat-icon">☎</span><b>NOKOS</b><small>Nomor kosong sesuai ketersediaan.</small></button>
-<button class="cat" data-cat="Pulsa & Paket Data"><span class="cat-icon">▣</span><b>Pulsa + Paket Data</b><small>Kebutuhan pulsa dan internet.</small></button>
-<button class="cat" data-cat="JPM Nusantara"><span class="cat-icon">♧</span><b>JPM Nusantara</b><small>Jasa push member.</small></button>
-<button class="cat" data-cat="Suntik Sosmed"><span class="cat-icon">↗</span><b>Suntik Sosmed</b><small>Instagram, TikTok, Facebook, dan lainnya.</small></button>
-<button class="cat" data-cat="Sewa Bot & Panel"><span class="cat-icon">⌘</span><b>Sewa Bot / Panel</b><small>Layanan sewa bot dan panel.</small></button>
-</div></section>
-<section id="catalog"><div class="catalog-head"><div><div class="tag">KATALOG ABY NEXORA</div><h2 id="catalogTitle" style="margin:12px 0 0">Produk</h2></div><button class="back" id="back">← Kembali</button></div><div class="items" id="items"></div></section>
-<section id="keunggulan"><div class="section-title"><div><h2>Kenapa Pilih ABY NEXORA?</h2><p>Pengalaman belanja yang dibuat sederhana dan nyaman.</p></div></div><div class="feature-row"><article class="feature"><div class="feature-icon">✦</div><strong>Katalog lebih tertata</strong><p>Pilih kategori terlebih dahulu, lalu lihat pilihan produk yang tersedia.</p></article><article class="feature"><div class="feature-icon">◈</div><strong>Tampilan responsif</strong><p>Nyaman dibuka melalui HP maupun desktop.</p></article><article class="feature"><div class="feature-icon">◉</div><strong>Bantuan admin</strong><p>Hubungi admin untuk konfirmasi detail pesanan dan ketersediaan.</p></article></div></section>
-</main><footer id="kontak"><div class="wrap foot"><span>© 2026 ABY NEXORA · Premium Digital Store</span><span>Order dan konfirmasi melalui admin resmi.</span></div></footer>
+
+<header>
+ <div class="logo">ABY <span>NEXORA</span></div>
+ <nav>
+  <a href="#home">Beranda</a>
+  <a href="#kategori">Layanan</a>
+  <a href="#promo">Promo</a>
+  <button class="outline" onclick="openUser()">Login</button>
+ </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+ <div class="heroText">
+  <div class="tag">✦ OFFICIAL DIGITAL STORE ✦</div>
+  <h1>ABY <span>NEXORA</span></h1>
+  <h2>LEVEL UP YOUR DIGITAL WORLD</h2>
+  <p>One Place For All Your Gaming & Digital Needs.</p>
+  <button class="btn" onclick="document.getElementById('kategori').scrollIntoView({behavior:'smooth'})">EXPLORE SERVICES →</button>
+ </div>
+ <div class="anime">
+  <!-- Letakkan ilustrasi anime cowok di file anime-cowok.png -->
+  <img src="anime-cowok.png" alt="Karakter anime cowok ABY NEXORA"
+  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+  <div class="placeholder" style="display:none">ABY NEXORA<br>CHARACTER AREA</div>
+ </div>
+</section>
+
+<div class="search">
+ <input id="search" placeholder="Cari kategori layanan..." oninput="searchCat()">
+ <button>⌕</button>
+</div>
+
+<section id="kategori">
+ <div class="heading"><h2>✦ Kategori Layanan</h2><small>10 CATEGORIES</small></div>
+ <div class="categories" id="categories"></div>
+</section>
+
+<section id="promo">
+ <div class="columns">
+  <div class="panel">
+   <h3>✦ Keunggulan Kami</h3>
+   <p>✓ Pilihan layanan lengkap</p>
+   <p>✓ Pelayanan admin</p>
+   <p>✓ Pemesanan mudah</p>
+  </div>
+  <div class="panel promo">
+   <h2>WELCOME TO ABY NEXORA</h2>
+   <p>Find your favorite digital services here.</p>
+   <button class="btn" onclick="contact()">ORDER NOW →</button>
+  </div>
+  <div class="panel">
+   <h3>◈ Informasi Toko</h3>
+   <p>Official ABY NEXORA</p>
+   <p>Customer Service</p>
+   <p>WhatsApp Admin tersedia.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="heading"><h2>Transaksi Terbaru</h2><small>RECENT ACTIVITY</small></div>
+ <div class="panel" id="recent">Belum ada transaksi.</div>
+</section>
+</main>
+
+<main id="adminPage" class="hidden">
+ <div class="heading">
+  <div><div class="tag">PRIVATE ADMIN PANEL</div><h1>Dashboard Admin</h1><p>Athar · Owner</p></div>
+  <button class="outline" onclick="logoutAdmin()">Keluar</button>
+ </div>
+ <div class="stats">
+  <div class="stat">Total Pengguna<strong id="users">0</strong></div>
+  <div class="stat">Total Pesanan<strong id="orders">0</strong></div>
+ </div>
+ <div class="adminNav">
+  <button onclick="adminTab('home')">Dashboard</button>
+  <button onclick="adminTab('users')">Pengguna</button>
+  <button onclick="adminTab('orders')">Pesanan</button>
+  <button onclick="adminTab('products')">Produk</button>
+ </div>
+ <div class="panel" id="adminContent">Selamat datang, Athar.</div>
+</main>
+
+<footer>
+ <div><b>ABY NEXORA</b><p>Official Digital Store</p></div>
+ <div>Beranda · Layanan · Promo · Kontak</div>
+ <div>© 2026 ABY NEXORA</div>
+</footer>
+
+<div class="modal hidden" id="userModal">
+ <div class="modalBox">
+  <button class="close" onclick="closeModal('userModal')">×</button>
+  <h2 id="userTitle">Daftar Pengguna</h2>
+  <input id="name" placeholder="Nama pengguna">
+  <input id="email" type="email" placeholder="Email">
+  <input id="pass" type="password" placeholder="Password">
+  <button class="btn" style="width:100%" onclick="userAction()">Lanjutkan</button>
+  <p style="font-size:12px">Sudah punya akun? <a href="#" onclick="mode='login';document.getElementById('userTitle').innerText='Login Pengguna';return false">Login</a></p>
+ </div>
+</div>
+
+<div class="modal hidden" id="adminModal">
+ <div class="modalBox">
+  <button class="close" onclick="closeModal('adminModal')">×</button>
+  <h2>Admin Athar</h2>
+  <input id="adminPass" type="password" placeholder="Password admin">
+  <button class="btn" style="width:100%" onclick="loginAdmin()">Masuk Dashboard</button>
+  <p id="error" style="color:#ff9999"></p>
+ </div>
+</div>
+
 <script>
-const catalog={
-"Top Up Game":["Mobile Legends","Free Fire","PUBG Mobile","Honor of Kings","Magic Chess: Go Go","Genshin Impact","Roblox"],
-"Robux":["Gamepass","Username","VILOG","Item Roblox"],
-"Tools":["Tools pilihan"],
-"NOKOS":["NOKOS Indonesia","NOKOS negara lain"],
-"Pulsa & Paket Data":["Pulsa","Paket Data"],
-"JPM Nusantara":["Jasa Push Member (JPM)"],
-"Suntik Sosmed":["Instagram","TikTok","Facebook","YouTube","Shopee / Tokopedia","Twitter / X","Twitch","Pinterest","Spotify","Telegram","LinkedIn","WhatsApp"],
-"Sewa Bot & Panel":["Sewa Bot WhatsApp","Sewa Panel"]
-};
-const catButtons=[...document.querySelectorAll(".cat")],catalogBox=document.getElementById("catalog"),items=document.getElementById("items");
-function openCategory(name){document.getElementById("catalogTitle").textContent=name;items.innerHTML="";(catalog[name]||[]).forEach(label=>{let card=document.createElement("article");card.className="item";let info=document.createElement("div");let b=document.createElement("b");b.textContent=label;let sm=document.createElement("small");sm.textContent="Detail dan harga dikonfirmasi melalui admin";info.append(b,sm);let btn=document.createElement("button");btn.textContent="Pilih";btn.onclick=()=>{let msg=`Halo admin ABY NEXORA, saya ingin bertanya tentang ${name} - ${label}.`;location.href="https://wa.me/?text="+encodeURIComponent(msg)};card.append(info,btn);items.append(card)});document.getElementById("layanan").style.display="none";catalogBox.style.display="block";catalogBox.scrollIntoView({behavior:"smooth"})}
-catButtons.forEach(b=>b.addEventListener("click",()=>openCategory(b.dataset.cat)));
-document.getElementById("back").onclick=()=>{catalogBox.style.display="none";document.getElementById("layanan").style.display="block";document.getElementById("layanan").scrollIntoView({behavior:"smooth"})};
-document.getElementById("search").addEventListener("input",e=>{let q=e.target.value.toLowerCase();catButtons.forEach(b=>b.style.display=b.dataset.cat.toLowerCase().includes(q)?"":"none")});
-</script></body></html>
+const WA="6285860252673";
+const ADMIN_PASSWORD="ganti-password-admin";
+const cats=[
+ ["🎮","Top Up Game"],["👥","JPM"],["📱","Nokos"],
+ ["🤖","Sewa Bot"],["📸","Kebsos"],["👑","App Premium"],
+ ["📶","Data & Pulsa"],["💬","Bot Confess"],["🔧","Tools"],["📦","APK Bug"]
+];
+let mode="register";
+const get=k=>JSON.parse(localStorage.getItem(k)||"[]");
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+
+function render(list=cats){
+ document.getElementById("categories").innerHTML=list.map(c=>
+ `<div class="cat" onclick="choose('${c[1]}')"><div class="ico">${c[0]}</div><h3>${c[1]}</h3></div>`).join("");
+}
+function searchCat(){
+ let q=document.getElementById("search").value.toLowerCase();
+ render(cats.filter(c=>c[1].toLowerCase().includes(q)));
+}
+function choose(name){
+ if(!localStorage.getItem("abyUser")){
+  alert("Silakan login terlebih dahulu.");openUser();return;
+ }
+ let orders=get("abyOrders");
+ orders.push({name,user:localStorage.getItem("abyUser"),date:new Date().toLocaleString("id-ID")});
+ save("abyOrders",orders);
+ refresh();
+ window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("Halo admin, saya ingin memesan "+name),"_blank");
+}
+function contact(){window.open("https://wa.me/"+WA,"_blank")}
+function openUser(){
+ mode="register";
+ document.getElementById("userTitle").innerText="Daftar Pengguna";
+ document.getElementById("userModal").classList.remove("hidden");
+}
+function userAction(){
+ let name=document.getElementById("name").value.trim();
+ let email=document.getElementById("email").value.trim();
+ let pass=document.getElementById("pass").value;
+ if(!email||!pass||(mode==="register"&&!name)){alert("Lengkapi data.");return}
+ let users=get("abyUsers");
+ if(mode==="register"){
+  if(users.some(u=>u.email===email)){alert("Email sudah terdaftar.");return}
+  users.push({name,email,pass});save("abyUsers",users);
+  alert("Pendaftaran berhasil. Silakan login.");
+  mode="login";document.getElementById("userTitle").innerText="Login Pengguna";
+ }else{
+  let u=users.find(u=>u.email===email&&u.pass===pass);
+  if(!u){alert("Email atau password salah.");return}
+  localStorage.setItem("abyUser",u.name);
+  closeModal("userModal");alert("Selamat datang "+u.name);
+ }
+}
+function closeModal(id){document.getElementById(id).classList.add("hidden")}
+function openAdmin(){document.getElementById("adminModal").classList.remove("hidden")}
+function loginAdmin(){
+ if(document.getElementById("adminPass").value!==ADMIN_PASSWORD){
+  document.getElementById("error").innerText="Password salah.";return;
+ }
+ closeModal("adminModal");
+ document.getElementById("main").classList.add("hidden");
+ document.getElementById("adminPage").classList.remove("hidden");
+ refresh();
+}
+function refresh(){
+ document.getElementById("users").innerText=get("abyUsers").length;
+ document.getElementById("orders").innerText=get("abyOrders").length;
+}
+function logoutAdmin(){
+ document.getElementById("adminPage").classList.add("hidden");
+ document.getElementById("main").classList.remove("hidden");
+}
+function adminTab(tab){
+ let el=document.getElementById("adminContent");
+ if(tab==="home")el.innerHTML="<h2>Dashboard ABY NEXORA</h2>Selamat datang, Athar.";
+ if(tab==="products")el.innerHTML="<h2>Daftar Produk</h2>"+cats.map(c=>"<p>"+c[0]+" "+c[1]+"</p>").join("");
+ if(tab==="users")el.innerHTML="<h2>Daftar Pengguna</h2><div class='table'><table><tr><th>Nama</th><th>Email</th></tr>"+get("abyUsers").map(u=>"<tr><td>"+u.name+"</td><td>"+u.email+"</td></tr>").join("")+"</table></div>";
+ if(tab==="orders")el.innerHTML="<h2>Daftar Pesanan</h2><div class='table'><table><tr><th>Pengguna</th><th>Produk</th><th>Waktu</th></tr>"+get("abyOrders").map(o=>"<tr><td>"+o.user+"</td><td>"+o.name+"</td><td>"+o.date+"</td></tr>").join("")+"</table></div>";
+}
+render();
+</script>
+</body>
+</html>
