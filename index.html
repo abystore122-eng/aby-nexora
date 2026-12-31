@@ -7,273 +7,545 @@
 <title>ABY NEXORA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--blue:#318cff;--bg:#050914;--text:#eef5ff}
+:root{
+--blue:#1685ff;
+--cyan:#39d9ff;
+--bg:#030817;
+--white:#f1f7ff;
+}
 body{
- background:var(--bg);color:var(--text);
- font-family:Arial,sans-serif;min-height:100vh;
+background:
+radial-gradient(ellipse at 10% 10%,#073b83 0%,transparent 35%),
+radial-gradient(ellipse at 90% 60%,#062b65 0%,transparent 38%),
+linear-gradient(135deg,#020611,#07152c 50%,#020817);
+background-attachment:fixed;
+color:var(--white);
+font-family:Arial,sans-serif;
+min-height:100vh;
+overflow-x:hidden;
 }
 body:before{
- content:"";position:fixed;z-index:-1;
- width:350px;height:350px;right:-130px;top:-130px;
- background:#0769ff;filter:blur(150px);opacity:.25
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+opacity:.13;
+background-image:
+linear-gradient(#4b9dff 1px,transparent 1px),
+linear-gradient(90deg,#4b9dff 1px,transparent 1px);
+background-size:45px 45px;
+mask-image:linear-gradient(to bottom,black,transparent);
+}
+body:after{
+content:"";
+position:fixed;
+width:260px;height:260px;
+border:1px solid #268bff25;
+border-radius:50%;
+right:-120px;bottom:10%;
+box-shadow:0 0 80px #087bff20;
+z-index:-1;
 }
 header{
- display:flex;align-items:center;justify-content:space-between;
- padding:20px 6%;border-bottom:1px solid #ffffff12;
- position:sticky;top:0;background:#050914eF;
- backdrop-filter:blur(15px);z-index:10
+position:sticky;top:0;z-index:10;
+display:flex;align-items:center;
+justify-content:space-between;
+padding:18px 6%;
+background:#040c1df5;
+border-bottom:1px solid #248aff50;
+box-shadow:0 5px 25px #0008;
+backdrop-filter:blur(15px);
 }
-.logo{font-size:20px;font-weight:900;letter-spacing:2px}
-.logo span{color:var(--blue)}
-.online{font-size:10px;color:#51e7a1}
-main{max-width:1050px;margin:auto;padding:30px 6%}
-.hero{padding:35px 0}
-.tag{font-size:10px;letter-spacing:3px;color:#59a8ff}
-h1{font-size:clamp(38px,8vw,65px);margin:17px 0}
-h1 span{color:var(--blue)}
-.desc{font-size:13px;line-height:1.8;color:#8494ae}
+.logo{
+font-size:20px;font-weight:900;
+letter-spacing:2px;
+}
+.logo span{color:var(--cyan)}
+.online{font-size:10px;color:#55e9b2}
+main{max-width:1050px;margin:auto;padding:25px 6%}
+.slide{display:none;animation:slide .3s ease}
+.slide.active{display:block}
+@keyframes slide{
+from{opacity:0;transform:translateX(20px)}
+to{opacity:1;transform:translateX(0)}
+}
+.hero{
+position:relative;
+overflow:hidden;
+padding:35px 22px;
+border:1px solid #258cff65;
+border-radius:23px;
+background:linear-gradient(135deg,#0c3975,#0755a7 55%,#07316b);
+box-shadow:0 12px 40px #006cff24;
+}
+.hero:after{
+content:"NEXORA";
+position:absolute;
+right:-15px;bottom:5px;
+font-size:65px;font-weight:900;
+color:#ffffff0a;
+pointer-events:none;
+}
+.tag{
+font-size:10px;letter-spacing:3px;
+color:#83dfff;
+}
+h1{
+font-size:clamp(38px,8vw,65px);
+margin:18px 0;
+letter-spacing:-2px;
+}
+h1 span{color:var(--cyan)}
+.desc{
+font-size:13px;line-height:1.8;
+color:#d1e6ff;
+max-width:500px;
+}
 .btn{
- display:inline-block;margin-top:22px;padding:13px 22px;
- background:linear-gradient(100deg,#1765df,#379cff);
- border-radius:30px;text-decoration:none;color:white;
- font-size:11px;font-weight:bold
+display:inline-block;
+margin-top:22px;
+padding:14px 22px;
+background:linear-gradient(100deg,#00a5ff,#35d8ff);
+color:#00152b;
+text-decoration:none;
+font-size:11px;font-weight:900;
+border-radius:30px;
+box-shadow:0 5px 20px #00aaff55;
 }
-.heading{margin:30px 0 18px}
-.heading h2{font-size:19px}
-.heading p{font-size:11px;color:#74839d;margin-top:7px}
+.heading{margin:28px 0 18px}
+.heading h2{font-size:20px}
+.heading p{font-size:11px;color:#9ab1d2;margin-top:7px}
 .grid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:12px
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
 }
 .service{
- padding:17px 13px;border:1px solid #ffffff13;
- background:linear-gradient(140deg,#14233a,#091321);
- border-radius:17px;cursor:pointer;
- display:flex;align-items:center;gap:11px;
- transition:.2s;min-width:0
+background:linear-gradient(145deg,#0869ce,#07439b);
+border:1px solid #43aaff;
+border-radius:16px;
+padding:16px 12px;
+display:flex;align-items:center;
+gap:10px;cursor:pointer;
+min-width:0;
+box-shadow:0 5px 15px #001b4c80;
+transition:.2s;
 }
-.service:hover{border-color:#398dff;transform:translateY(-2px)}
-.service:active{transform:scale(.97)}
+.service:hover,.product:hover{
+transform:translateY(-3px);
+border-color:var(--cyan);
+box-shadow:0 8px 25px #008cff45;
+}
 .icon{
- width:42px;height:42px;flex-shrink:0;
- display:grid;place-items:center;
- border-radius:13px;background:#1b3a65;
- font-size:20px
+width:42px;height:42px;
+flex-shrink:0;
+display:grid;place-items:center;
+border-radius:12px;
+background:#003a86;
+font-size:20px;
+border:1px solid #50baff;
 }
-.service h3{font-size:12px;line-height:1.4}
-.service small{font-size:9px;color:#7e91ac}
-.arrow{margin-left:auto;color:#4b9aff;font-size:17px}
-.panel{
- display:none;margin-top:25px;padding:20px;
- background:#0b1728;border:1px solid #ffffff19;
- border-radius:20px;animation:show .25s ease
-}
-@keyframes show{
- from{opacity:0;transform:translateY(8px)}
- to{opacity:1;transform:translateY(0)}
-}
-.panel.active{display:block}
-.panel-top{display:flex;align-items:center;justify-content:space-between}
-.panel h2{font-size:17px}
-.close{
- border:1px solid #ffffff20;background:#14243a;
- color:white;border-radius:20px;padding:8px 13px;
- font-size:10px;cursor:pointer
+.service h3{font-size:11px;line-height:1.5}
+.service small{font-size:9px;color:#c6e5ff}
+.arrow{margin-left:auto;color:#9ceaff;font-size:20px}
+.back{
+padding:11px 17px;
+background:#0756ae;
+border:1px solid #39aaff;
+color:white;
+border-radius:25px;
+font-size:11px;
+font-weight:bold;
+cursor:pointer;
+margin-bottom:20px;
 }
 .subgrid{
- display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:9px;margin-top:18px
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:11px;
 }
-.sub{
- padding:14px 12px;text-align:left;
- color:#e5efff;background:#101f33;
- border:1px solid #ffffff10;border-radius:12px;
- cursor:pointer;font-size:11px;line-height:1.5
+.product{
+background:linear-gradient(145deg,#0968ce,#073d91);
+border:1px solid #328fff;
+border-radius:15px;
+padding:17px 13px;
+min-height:78px;
+display:flex;
+align-items:center;
+gap:10px;
+cursor:pointer;
+transition:.2s;
 }
-.sub:hover{border-color:#328aff;background:#162c49}
-.sub span{color:#5b9fff;float:right}
-.note{font-size:10px;color:#8191a9;margin-top:15px}
-.detail{
- display:none;margin-top:15px;padding:15px;
- background:#102747;border-radius:13px;
- border:1px solid #328aff55
+.product-icon{
+width:35px;height:35px;
+display:grid;place-items:center;
+background:#003b82;
+border:1px solid #4caeff;
+border-radius:10px;
+flex-shrink:0;
 }
-.detail.active{display:block}
-.detail h3{font-size:13px}
-.detail p{font-size:11px;color:#a5bad8;margin-top:7px;line-height:1.6}
+.product h3{font-size:11px;line-height:1.5}
+.product span{margin-left:auto;color:#a6eaff}
+.detail-card{
+background:linear-gradient(145deg,#0752a5,#062c69);
+border:1px solid #3a9cff;
+border-radius:19px;
+padding:19px;
+box-shadow:0 8px 30px #001d4b80;
+}
+.detail-card h3{
+font-size:16px;
+color:#a4eaff;
+margin-bottom:10px;
+}
+.detail-card p{
+font-size:11px;
+color:#d1e5ff;
+line-height:1.8;
+}
+.price-list{
+width:100%;
+border-collapse:collapse;
+font-size:11px;
+margin-top:10px;
+}
+.price-list td,.price-list th{
+padding:12px 5px;
+border-bottom:1px solid #ffffff25;
+text-align:left;
+}
+.price-list th{color:#a8eaff}
+.price-list td:last-child{
+text-align:right;
+color:#fff;
+font-weight:bold;
+}
+.buy-small{
+display:inline-block;
+background:#30d5ff;
+color:#00234a;
+font-size:10px;
+font-weight:900;
+padding:8px 11px;
+border-radius:20px;
+text-decoration:none;
+}
 .order{
- display:inline-block;margin-top:13px;
- padding:11px 17px;background:#267cff;
- color:white;text-decoration:none;
- border-radius:20px;font-size:11px;font-weight:bold
+display:block;
+text-align:center;
+margin-top:20px;
+padding:14px;
+background:linear-gradient(100deg,#00a5ff,#43dcff);
+color:#001b39;
+font-weight:900;
+font-size:12px;
+text-decoration:none;
+border-radius:25px;
+box-shadow:0 5px 20px #00aaff40;
+}
+.note{
+font-size:10px;
+color:#a7c5e9;
+line-height:1.7;
+margin-top:13px;
 }
 footer{
- text-align:center;color:#64758e;
- border-top:1px solid #ffffff12;
- padding:25px 10px;font-size:10px;margin-top:40px
+text-align:center;
+color:#7894b9;
+border-top:1px solid #ffffff18;
+padding:25px 10px;
+font-size:10px;
+margin-top:45px;
 }
 @media(min-width:650px){
- .grid{grid-template-columns:repeat(3,1fr)}
- .subgrid{grid-template-columns:repeat(3,1fr)}
+.grid{grid-template-columns:repeat(3,1fr)}
+.subgrid{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">ABY <span>NEXORA</span></div>
- <div class="online">● ONLINE STORE</div>
+<div class="logo">ABY <span>NEXORA</span></div>
+<div class="online">● ONLINE STORE</div>
 </header>
 
 <main>
-<section class="hero">
- <div class="tag">WELCOME TO OFFICIAL STORE</div>
- <h1>ABY <span>NEXORA.</span></h1>
- <p class="desc">
-  Your Digital Needs, One Place.<br>
-  Temukan layanan digital yang kamu butuhkan
-  dengan mudah di ABY NEXORA.
- </p>
- <a href="#layanan" class="btn">EXPLORE SERVICES ↗</a>
+
+<!-- HOME -->
+<section class="slide active" id="home">
+<div class="hero">
+<div class="tag">WELCOME TO OFFICIAL STORE</div>
+<h1>ABY <span>NEXORA.</span></h1>
+<p class="desc">
+Your Digital Needs, One Place.<br>
+Temukan layanan digital yang kamu butuhkan
+dengan mudah di ABY NEXORA.
+</p>
+<button class="btn" onclick="showSlide('services')">
+EXPLORE SERVICES ↗
+</button>
+</div>
 </section>
 
-<section id="layanan">
- <div class="heading">
-  <h2>Our Services</h2>
-  <p>Pilih layanan untuk melihat kategori produk.</p>
- </div>
-
- <div class="grid" id="serviceGrid"></div>
+<!-- SERVICES -->
+<section class="slide" id="services">
+<button class="back" onclick="showSlide('home')">← KEMBALI</button>
+<div class="heading">
+<h2>OUR SERVICES</h2>
+<p>Pilih layanan yang kamu butuhkan.</p>
+</div>
+<div class="grid" id="serviceGrid"></div>
 </section>
 
-<section class="panel" id="panel">
- <div class="panel-top">
-  <h2 id="panelTitle">Layanan</h2>
-  <button class="close" onclick="closePanel()">TUTUP ✕</button>
- </div>
- <div class="subgrid" id="subGrid"></div>
- <p class="note">Pilih salah satu produk untuk melihat detailnya.</p>
- <div class="detail" id="detail">
-  <h3 id="detailTitle"></h3>
-  <p id="detailDesc">Silakan hubungi admin untuk informasi produk dan harga.</p>
-  <a id="orderLink" class="order" target="_blank">HUBUNGI ADMIN ↗</a>
- </div>
+<!-- CATEGORY -->
+<section class="slide" id="category">
+<button class="back" onclick="showSlide('services')">← KEMBALI</button>
+<div class="heading">
+<h2 id="categoryTitle"></h2>
+<p>Pilih produk untuk melihat detail dan harga.</p>
+</div>
+<div class="subgrid" id="subGrid"></div>
 </section>
+
+<!-- PRODUCT -->
+<section class="slide" id="product">
+<button class="back" onclick="showSlide('category')">← KEMBALI</button>
+<div class="heading">
+<h2 id="productTitle"></h2>
+<p>Detail produk ABY NEXORA.</p>
+</div>
+<div id="productContent"></div>
+</section>
+
 </main>
 
 <footer>
- © 2026 ABY NEXORA · ALL RIGHTS RESERVED
+© 2026 ABY NEXORA · ALL RIGHTS RESERVED
 </footer>
 
 <script>
-const admin = "6285860252673";
+const admin="6285860252673";
 
-const services = [
+const services=[
 {
- icon:"🎮",name:"TOP UP GAME",desc:"20 pilihan game",
- items:[
- "Mobile Legends","Free Fire","PUBG Mobile",
- "Roblox","Honor of Kings","Genshin Impact",
- "Wuthering Waves","Call of Duty Mobile",
- "Blood Strike","Arena Breakout","Clash of Clans",
- "Clash Royale","Higgs Domino","Sausage Man",
- "Point Blank","Valorant","Minecraft",
- "Magic Chess: Go Go (MCGG)",
- "Zenless Zone Zero","FC Mobile"
- ]
+icon:"🎮",name:"TOP UP GAME",desc:"20 pilihan game",
+items:[
+"Mobile Legends","Free Fire","PUBG Mobile",
+"Roblox","Honor of Kings","Genshin Impact",
+"Wuthering Waves","Call of Duty Mobile",
+"Blood Strike","Arena Breakout","Clash of Clans",
+"Clash Royale","Higgs Domino","Sausage Man",
+"Point Blank","Valorant","Minecraft",
+"Magic Chess: Go Go (MCGG)",
+"Zenless Zone Zero","FC Mobile"
+]
 },
 {
- icon:"👥",name:"JPM",desc:"Jasa push member",
- items:["JPM Reguler","JPM VVIP","Jasher"]
+icon:"👥",name:"JPM",desc:"Jasa push member",
+items:["JPM Reguler","JPM VVIP","Jasher"]
 },
 {
- icon:"💻",name:"SCRIPT",desc:"Script bot & JPM",
- items:["Script Bot","Script JPM"]
+icon:"💻",name:"SCRIPT",desc:"Script bot & JPM",
+items:["Script Bot","Script JPM"]
 },
 {
- icon:"📡",name:"PULSA DATA",desc:"Pulsa, paket data & PLN",
- items:[
- "AXIS","Indosat","XL","Smartfren",
- "Telkomsel","by.U","Pulsa Reguler","PLN"
- ]
+icon:"📡",name:"PULSA DATA",desc:"Pulsa, paket data & PLN",
+items:[
+"AXIS","Indosat","XL","Smartfren",
+"Telkomsel","by.U","Pulsa Reguler","PLN"
+]
 },
 {
- icon:"📱",name:"NOKOS",desc:"Nomor virtual",
- items:["Nokos WhatsApp All Negara","Nokos APK Lainnya"]
+icon:"📱",name:"NOKOS",desc:"Nomor virtual",
+items:["Nokos WhatsApp All Negara","Nokos APK Lainnya"]
 },
 {
- icon:"💬",name:"BOT CONFESS",desc:"Pesan anonim",
- items:["Confess","Pesan Anonim"]
+icon:"💬",name:"BOT CONFESS",desc:"Pesan anonim",
+items:["Confess","Pesan Anonim"]
 },
 {
- icon:"💎",name:"APP PREMIUM",desc:"Aplikasi premium",
- items:["Lihat App Premium"]
+icon:"💎",name:"APP PREMIUM",desc:"Aplikasi premium",
+items:["Lihat App Premium"]
 },
 {
- icon:"🔐",name:"JASA PEMULIHAN AKUN",desc:"Bantuan pemulihan akun",
- items:[
- "WhatsApp","Instagram","Facebook",
- "TikTok","Email","Akun Lainnya"
- ]
+icon:"🔐",name:"JASA PEMULIHAN AKUN",desc:"Bantuan pemulihan akun",
+items:[
+"WhatsApp","Instagram","Facebook",
+"TikTok","Email","Akun Lainnya"
+]
 },
 {
- icon:"📈",name:"KEBSOS",desc:"Layanan sosial media",
- items:["Kebsos Otomatis","Kebsos Manual"]
+icon:"📈",name:"KEBSOS",desc:"Layanan sosial media",
+items:["Kebsos Otomatis","Kebsos Manual"]
 },
 {
- icon:"🧰",name:"APK BUG & LAINNYA",desc:"Aplikasi & tools",
- items:["APK Bug","APK Lainnya"]
+icon:"🧰",name:"APK BUG & LAINNYA",desc:"Aplikasi & tools",
+items:["APK Bug","APK Lainnya"]
 }
 ];
 
+const prices={
+"JPM Reguler":[
+["100 Member","Rp10.000"],
+["200 Member","Rp21.000"],
+["300 Member","Rp31.000"],
+["400 Member","Rp41.000"],
+["500 Member","Rp51.000"],
+["600 Member","Rp61.000"],
+["700 Member","Rp71.000"],
+["800 Member","Rp81.000"],
+["900 Member","Rp91.000"],
+["1.000 Member","Rp101.000"],
+["1.350 Member","Rp140.000"],
+["Full Member","Rp170.000"]
+],
+"JPM VVIP":[
+["50 Member","Rp8.000"],
+["100 Member","Rp15.000"],
+["200 Member","Rp30.000"],
+["300 Member","Rp45.000"],
+["400 Member","Rp60.000"],
+["500 Member","Rp75.000"],
+["600 Member","Rp90.000"],
+["700 Member","Rp105.000"],
+["800 Member","Rp120.000"],
+["900 Member","Rp135.000"],
+["1.000 Member","Rp150.000"]
+]
+};
+
+const jasher={
+"15 LPM":[
+["1 Hari","Rp1.000"],["2 Hari","Rp2.000"],
+["3 Hari","Rp3.000"],["4 Hari","Rp4.000"],
+["5 Hari","Rp5.000"]
+],
+"25 LPM":[
+["1 Hari","Rp2.000"],["2 Hari","Rp4.000"],
+["3 Hari","Rp6.000"],["4 Hari","Rp8.000"],
+["5 Hari","Rp10.000"]
+],
+"50 LPM":[
+["1 Hari","Rp4.000"],["2 Hari","Rp8.000"],
+["3 Hari","Rp12.000"],["4 Hari","Rp16.000"],
+["5 Hari","Rp20.000"]
+],
+"100 LPM":[
+["1 Hari","Rp7.000"],["2 Hari","Rp14.000"],
+["3 Hari","Rp21.000"],["4 Hari","Rp28.000"],
+["5 Hari","Rp35.000"]
+]
+};
+
+let currentCategory="";
+
+function showSlide(id){
+document.querySelectorAll(".slide").forEach(s=>{
+s.classList.remove("active");
+});
+document.getElementById(id).classList.add("active");
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
 const grid=document.getElementById("serviceGrid");
-const panel=document.getElementById("panel");
-const subGrid=document.getElementById("subGrid");
-const detail=document.getElementById("detail");
 
 services.forEach((s,i)=>{
- const el=document.createElement("div");
- el.className="service";
- el.innerHTML=`
- <div class="icon">${s.icon}</div>
- <div><h3>${s.name}</h3><small>${s.desc}</small></div>
- <span class="arrow">›</span>`;
- el.onclick=()=>openService(i);
- grid.appendChild(el);
+const el=document.createElement("div");
+el.className="service";
+el.innerHTML=`
+<div class="icon">${s.icon}</div>
+<div>
+<h3>${s.name}</h3>
+<small>${s.desc}</small>
+</div>
+<span class="arrow">›</span>
+`;
+el.onclick=()=>openService(i);
+grid.appendChild(el);
 });
 
-function openService(index){
- const s=services[index];
- document.getElementById("panelTitle").textContent=s.name;
- subGrid.innerHTML="";
- detail.classList.remove("active");
+function openService(i){
+const s=services[i];
+currentCategory=s.name;
+document.getElementById("categoryTitle").textContent=s.name;
 
- s.items.forEach(item=>{
-  const btn=document.createElement("button");
-  btn.className="sub";
-  btn.textContent=item+"  ›";
-  btn.onclick=()=>selectItem(item);
-  subGrid.appendChild(btn);
- });
+const sub=document.getElementById("subGrid");
+sub.innerHTML="";
 
- panel.classList.add("active");
- panel.scrollIntoView({behavior:"smooth",block:"start"});
+s.items.forEach((item,index)=>{
+const b=document.createElement("div");
+b.className="product";
+b.innerHTML=`
+<div class="product-icon">${s.icon}</div>
+<h3>${item}</h3>
+<span>›</span>
+`;
+b.onclick=()=>openProduct(item);
+sub.appendChild(b);
+});
+
+showSlide("category");
 }
 
-function selectItem(item){
- document.getElementById("detailTitle").textContent=item;
- document.getElementById("detailDesc").textContent=
- "Informasi harga dan ketersediaan "+item+
- " dapat ditanyakan langsung kepada admin ABY NEXORA.";
- document.getElementById("orderLink").href=
- "https://wa.me/"+admin+"?text="+
- encodeURIComponent("Halo admin ABY NEXORA, saya ingin bertanya tentang "+item+".");
- detail.classList.add("active");
- detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+function orderURL(item){
+return "https://wa.me/"+admin+"?text="+
+encodeURIComponent("Halo admin ABY NEXORA, saya ingin membeli "+item+".");
 }
 
-function closePanel(){
- panel.classList.remove("active");
+function makeTable(rows,item){
+return `
+<table class="price-list">
+<tr>
+<th>Produk</th>
+<th>Harga</th>
+<th></th>
+</tr>
+${rows.map(r=>`
+<tr>
+<td>${r[0]}</td>
+<td>${r[1]}</td>
+<td><a class="buy-small" target="_blank" rel="noopener" href="${orderURL(item+" "+r[0])}">BELI</a></td>
+</tr>`).join("")}
+</table>`;
+}
+
+function openProduct(item){
+document.getElementById("productTitle").textContent=item;
+let html="";
+
+if(prices[item]){
+html=`
+<div class="detail-card">
+<h3>${item}</h3>
+<p>Pilih paket member yang ingin dipesan.</p>
+${makeTable(prices[item],item)}
+</div>`;
+}
+else if(item==="Jasher"){
+html=Object.entries(jasher).map(([lpm,rows])=>`
+<div class="detail-card" style="margin-bottom:13px">
+<h3>${lpm}</h3>
+${makeTable(rows,"Jasher "+lpm)}
+</div>`).join("");
+}
+else{
+html=`
+<div class="detail-card">
+<h3>${item}</h3>
+<p>
+Produk ${item} tersedia melalui ABY NEXORA.
+Silakan hubungi admin untuk informasi harga,
+pilihan produk, dan ketersediaan.
+</p>
+<a class="order" target="_blank" rel="noopener"
+href="${orderURL(item)}">BELI SEKARANG ↗</a>
+</div>`;
+}
+
+document.getElementById("productContent").innerHTML=html;
+showSlide("product");
 }
 </script>
 
