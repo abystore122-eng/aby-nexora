@@ -7,260 +7,136 @@
 <title>ABY NEXORA</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{
---blue:#1685ff;
---cyan:#39d9ff;
---bg:#030817;
---white:#f1f7ff;
-}
+:root{--blue:#1685ff;--cyan:#39d9ff;--bg:#030817;--white:#f1f7ff}
 body{
 background:
 radial-gradient(ellipse at 10% 10%,#073b83 0%,transparent 35%),
 radial-gradient(ellipse at 90% 60%,#062b65 0%,transparent 38%),
 linear-gradient(135deg,#020611,#07152c 50%,#020817);
-background-attachment:fixed;
-color:var(--white);
-font-family:Arial,sans-serif;
-min-height:100vh;
-overflow-x:hidden;
+background-attachment:fixed;color:var(--white);
+font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden
 }
 body:before{
-content:"";
-position:fixed;
-inset:0;
-z-index:-1;
-pointer-events:none;
+content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 opacity:.13;
-background-image:
-linear-gradient(#4b9dff 1px,transparent 1px),
+background-image:linear-gradient(#4b9dff 1px,transparent 1px),
 linear-gradient(90deg,#4b9dff 1px,transparent 1px);
 background-size:45px 45px;
-mask-image:linear-gradient(to bottom,black,transparent);
-}
-body:after{
-content:"";
-position:fixed;
-width:260px;height:260px;
-border:1px solid #268bff25;
-border-radius:50%;
-right:-120px;bottom:10%;
-box-shadow:0 0 80px #087bff20;
-z-index:-1;
+mask-image:linear-gradient(to bottom,black,transparent)
 }
 header{
-position:sticky;top:0;z-index:10;
-display:flex;align-items:center;
-justify-content:space-between;
-padding:18px 6%;
-background:#040c1df5;
+position:sticky;top:0;z-index:10;display:flex;
+align-items:center;justify-content:space-between;
+padding:18px 6%;background:#040c1df5;
 border-bottom:1px solid #248aff50;
-box-shadow:0 5px 25px #0008;
-backdrop-filter:blur(15px);
+box-shadow:0 5px 25px #0008;backdrop-filter:blur(15px)
 }
-.logo{
-font-size:20px;font-weight:900;
-letter-spacing:2px;
-}
+.logo{font-size:20px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--cyan)}
 .online{font-size:10px;color:#55e9b2}
 main{max-width:1050px;margin:auto;padding:25px 6%}
 .slide{display:none;animation:slide .3s ease}
 .slide.active{display:block}
-@keyframes slide{
-from{opacity:0;transform:translateX(20px)}
-to{opacity:1;transform:translateX(0)}
-}
+@keyframes slide{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 .hero{
-position:relative;
-overflow:hidden;
-padding:35px 22px;
-border:1px solid #258cff65;
-border-radius:23px;
+position:relative;overflow:hidden;padding:35px 22px;
+border:1px solid #258cff65;border-radius:23px;
 background:linear-gradient(135deg,#0c3975,#0755a7 55%,#07316b);
-box-shadow:0 12px 40px #006cff24;
+box-shadow:0 12px 40px #006cff24
 }
 .hero:after{
-content:"NEXORA";
-position:absolute;
-right:-15px;bottom:5px;
-font-size:65px;font-weight:900;
-color:#ffffff0a;
-pointer-events:none;
+content:"NEXORA";position:absolute;right:-15px;bottom:5px;
+font-size:65px;font-weight:900;color:#ffffff0a;pointer-events:none
 }
-.tag{
-font-size:10px;letter-spacing:3px;
-color:#83dfff;
-}
-h1{
-font-size:clamp(38px,8vw,65px);
-margin:18px 0;
-letter-spacing:-2px;
-}
+.tag{font-size:10px;letter-spacing:3px;color:#83dfff}
+h1{font-size:clamp(38px,8vw,65px);margin:18px 0;letter-spacing:-2px}
 h1 span{color:var(--cyan)}
-.desc{
-font-size:13px;line-height:1.8;
-color:#d1e6ff;
-max-width:500px;
-}
+.desc{font-size:13px;line-height:1.8;color:#d1e6ff;max-width:500px}
 .btn{
-display:inline-block;
-margin-top:22px;
-padding:14px 22px;
+display:inline-block;margin-top:22px;padding:14px 22px;
 background:linear-gradient(100deg,#00a5ff,#35d8ff);
-color:#00152b;
-text-decoration:none;
-font-size:11px;font-weight:900;
-border-radius:30px;
-box-shadow:0 5px 20px #00aaff55;
+color:#00152b;text-decoration:none;font-size:11px;
+font-weight:900;border-radius:30px;box-shadow:0 5px 20px #00aaff55;
+border:0;cursor:pointer
 }
 .heading{margin:28px 0 18px}
 .heading h2{font-size:20px}
 .heading p{font-size:11px;color:#9ab1d2;margin-top:7px}
-.grid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;
+.grid,.subgrid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px
 }
 .service{
 background:linear-gradient(145deg,#0869ce,#07439b);
-border:1px solid #43aaff;
-border-radius:16px;
-padding:16px 12px;
-display:flex;align-items:center;
-gap:10px;cursor:pointer;
-min-width:0;
-box-shadow:0 5px 15px #001b4c80;
-transition:.2s;
+border:1px solid #43aaff;border-radius:16px;padding:16px 12px;
+display:flex;align-items:center;gap:10px;cursor:pointer;
+min-width:0;box-shadow:0 5px 15px #001b4c80;transition:.2s
 }
 .service:hover,.product:hover{
-transform:translateY(-3px);
-border-color:var(--cyan);
-box-shadow:0 8px 25px #008cff45;
+transform:translateY(-3px);border-color:var(--cyan);
+box-shadow:0 8px 25px #008cff45
 }
-.icon{
-width:42px;height:42px;
-flex-shrink:0;
-display:grid;place-items:center;
-border-radius:12px;
-background:#003a86;
-font-size:20px;
-border:1px solid #50baff;
+.icon,.product-icon{
+display:grid;place-items:center;background:#003a86;
+border:1px solid #50baff;flex-shrink:0
 }
+.icon{width:42px;height:42px;border-radius:12px;font-size:20px}
 .service h3{font-size:11px;line-height:1.5}
 .service small{font-size:9px;color:#c6e5ff}
 .arrow{margin-left:auto;color:#9ceaff;font-size:20px}
 .back{
-padding:11px 17px;
-background:#0756ae;
-border:1px solid #39aaff;
-color:white;
-border-radius:25px;
-font-size:11px;
-font-weight:bold;
-cursor:pointer;
-margin-bottom:20px;
-}
-.subgrid{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:11px;
+padding:11px 17px;background:#0756ae;border:1px solid #39aaff;
+color:white;border-radius:25px;font-size:11px;font-weight:bold;
+cursor:pointer;margin-bottom:20px
 }
 .product{
 background:linear-gradient(145deg,#0968ce,#073d91);
-border:1px solid #328fff;
-border-radius:15px;
-padding:17px 13px;
-min-height:78px;
-display:flex;
-align-items:center;
-gap:10px;
-cursor:pointer;
-transition:.2s;
+border:1px solid #328fff;border-radius:15px;padding:17px 13px;
+min-height:78px;display:flex;align-items:center;gap:10px;
+cursor:pointer;transition:.2s;min-width:0
 }
 .product-icon{
-width:35px;height:35px;
-display:grid;place-items:center;
-background:#003b82;
-border:1px solid #4caeff;
-border-radius:10px;
-flex-shrink:0;
+width:35px;height:35px;border-radius:10px;font-size:17px
 }
 .product h3{font-size:11px;line-height:1.5}
 .product span{margin-left:auto;color:#a6eaff}
 .detail-card{
 background:linear-gradient(145deg,#0752a5,#062c69);
-border:1px solid #3a9cff;
-border-radius:19px;
-padding:19px;
-box-shadow:0 8px 30px #001d4b80;
+border:1px solid #3a9cff;border-radius:19px;padding:19px;
+box-shadow:0 8px 30px #001d4b80;margin-bottom:13px
 }
-.detail-card h3{
-font-size:16px;
-color:#a4eaff;
-margin-bottom:10px;
-}
-.detail-card p{
-font-size:11px;
-color:#d1e5ff;
-line-height:1.8;
-}
-.price-list{
-width:100%;
-border-collapse:collapse;
-font-size:11px;
-margin-top:10px;
-}
+.detail-card h3{font-size:16px;color:#a4eaff;margin-bottom:10px}
+.detail-card p{font-size:11px;color:#d1e5ff;line-height:1.8}
+.price-list{width:100%;border-collapse:collapse;font-size:11px;margin-top:10px}
 .price-list td,.price-list th{
-padding:12px 5px;
-border-bottom:1px solid #ffffff25;
-text-align:left;
+padding:12px 5px;border-bottom:1px solid #ffffff25;text-align:left
 }
 .price-list th{color:#a8eaff}
-.price-list td:last-child{
-text-align:right;
-color:#fff;
-font-weight:bold;
-}
+.price-list td:last-child{text-align:right;color:#fff;font-weight:bold}
+.price-list td:nth-child(3){text-align:center}
 .buy-small{
-display:inline-block;
-background:#30d5ff;
-color:#00234a;
-font-size:10px;
-font-weight:900;
-padding:8px 11px;
-border-radius:20px;
-text-decoration:none;
+display:inline-block;background:#30d5ff;color:#00234a;
+font-size:9px;font-weight:900;padding:8px 10px;
+border-radius:20px;text-decoration:none;white-space:nowrap
 }
 .order{
-display:block;
-text-align:center;
-margin-top:20px;
-padding:14px;
+display:block;text-align:center;margin-top:20px;padding:14px;
 background:linear-gradient(100deg,#00a5ff,#43dcff);
-color:#001b39;
-font-weight:900;
-font-size:12px;
-text-decoration:none;
-border-radius:25px;
-box-shadow:0 5px 20px #00aaff40;
+color:#001b39;font-weight:900;font-size:12px;
+text-decoration:none;border-radius:25px;box-shadow:0 5px 20px #00aaff40
 }
-.note{
-font-size:10px;
-color:#a7c5e9;
-line-height:1.7;
-margin-top:13px;
-}
+.note{font-size:10px;color:#a7c5e9;line-height:1.7;margin-top:13px}
 footer{
-text-align:center;
-color:#7894b9;
-border-top:1px solid #ffffff18;
-padding:25px 10px;
-font-size:10px;
-margin-top:45px;
+text-align:center;color:#7894b9;border-top:1px solid #ffffff18;
+padding:25px 10px;font-size:10px;margin-top:45px
 }
 @media(min-width:650px){
 .grid{grid-template-columns:repeat(3,1fr)}
 .subgrid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:380px){
+.price-list{font-size:10px}
+.price-list td,.price-list th{padding:10px 3px}
+.buy-small{padding:7px}
 }
 </style>
 </head>
@@ -273,7 +149,6 @@ margin-top:45px;
 
 <main>
 
-<!-- HOME -->
 <section class="slide active" id="home">
 <div class="hero">
 <div class="tag">WELCOME TO OFFICIAL STORE</div>
@@ -289,7 +164,6 @@ EXPLORE SERVICES ↗
 </div>
 </section>
 
-<!-- SERVICES -->
 <section class="slide" id="services">
 <button class="back" onclick="showSlide('home')">← KEMBALI</button>
 <div class="heading">
@@ -299,7 +173,6 @@ EXPLORE SERVICES ↗
 <div class="grid" id="serviceGrid"></div>
 </section>
 
-<!-- CATEGORY -->
 <section class="slide" id="category">
 <button class="back" onclick="showSlide('services')">← KEMBALI</button>
 <div class="heading">
@@ -309,7 +182,6 @@ EXPLORE SERVICES ↗
 <div class="subgrid" id="subGrid"></div>
 </section>
 
-<!-- PRODUCT -->
 <section class="slide" id="product">
 <button class="back" onclick="showSlide('category')">← KEMBALI</button>
 <div class="heading">
@@ -321,9 +193,7 @@ EXPLORE SERVICES ↗
 
 </main>
 
-<footer>
-© 2026 ABY NEXORA · ALL RIGHTS RESERVED
-</footer>
+<footer>© 2026 ABY NEXORA · ALL RIGHTS RESERVED</footer>
 
 <script>
 const admin="6285860252673";
@@ -332,86 +202,55 @@ const services=[
 {
 icon:"🎮",name:"TOP UP GAME",desc:"20 pilihan game",
 items:[
-"Mobile Legends","Free Fire","PUBG Mobile",
-"Roblox","Honor of Kings","Genshin Impact",
-"Wuthering Waves","Call of Duty Mobile",
-"Blood Strike","Arena Breakout","Clash of Clans",
-"Clash Royale","Higgs Domino","Sausage Man",
-"Point Blank","Valorant","Minecraft",
-"Magic Chess: Go Go (MCGG)",
+"Mobile Legends","Free Fire","PUBG Mobile","Roblox",
+"Honor of Kings","Genshin Impact","Wuthering Waves",
+"Call of Duty Mobile","Blood Strike","Arena Breakout",
+"Clash of Clans","Clash Royale","Higgs Domino","Sausage Man",
+"Point Blank","Valorant","Minecraft","Magic Chess: Go Go (MCGG)",
 "Zenless Zone Zero","FC Mobile"
 ]
 },
-{
-icon:"👥",name:"JPM",desc:"Jasa push member",
-items:["JPM Reguler","JPM VVIP","Jasher"]
-},
-{
-icon:"💻",name:"SCRIPT",desc:"Script bot & JPM",
-items:["Script Bot","Script JPM"]
-},
+{icon:"👥",name:"JPM",desc:"Jasa push member",
+items:["JPM Reguler","JPM VVIP","Jasher"]},
+{icon:"💻",name:"SCRIPT",desc:"Script bot & JPM",
+items:["Script Bot","Script JPM"]},
 {
 icon:"📡",name:"PULSA DATA",desc:"Pulsa, paket data & PLN",
-items:[
-"AXIS","Indosat","XL","Smartfren",
-"Telkomsel","by.U","Pulsa Reguler","PLN"
-]
+items:["AXIS","Indosat","XL","Smartfren","Telkomsel",
+"by.U","Tri","Pulsa Reguler","PLN"]
 },
-{
-icon:"📱",name:"NOKOS",desc:"Nomor virtual",
-items:["Nokos WhatsApp All Negara","Nokos APK Lainnya"]
-},
-{
-icon:"💬",name:"BOT CONFESS",desc:"Pesan anonim",
-items:["Confess","Pesan Anonim"]
-},
-{
-icon:"💎",name:"APP PREMIUM",desc:"Aplikasi premium",
-items:["Lihat App Premium"]
-},
+{icon:"📱",name:"NOKOS",desc:"Nomor virtual",
+items:["Nokos WhatsApp All Negara","Nokos APK Lainnya"]},
+{icon:"💬",name:"BOT CONFESS",desc:"Pesan anonim",
+items:["Confess","Pesan Anonim"]},
+{icon:"💎",name:"APP PREMIUM",desc:"Aplikasi premium",
+items:["Lihat App Premium"]},
 {
 icon:"🔐",name:"JASA PEMULIHAN AKUN",desc:"Bantuan pemulihan akun",
-items:[
-"WhatsApp","Instagram","Facebook",
-"TikTok","Email","Akun Lainnya"
-]
+items:["WhatsApp","Instagram","Facebook","TikTok","Email","Akun Lainnya"]
 },
-{
-icon:"📈",name:"KEBSOS",desc:"Layanan sosial media",
-items:["Kebsos Otomatis","Kebsos Manual"]
-},
-{
-icon:"🧰",name:"APK BUG & LAINNYA",desc:"Aplikasi & tools",
-items:["APK Bug","APK Lainnya"]
-}
+{icon:"📈",name:"KEBSOS",desc:"Layanan sosial media",
+items:["Kebsos Otomatis","Kebsos Manual"]},
+{icon:"🧰",name:"APK BUG & LAINNYA",desc:"Aplikasi & tools",
+items:["APK Bug","APK Lainnya"]}
 ];
 
+// FORMAT: [nama paket, harga]
 const prices={
 "JPM Reguler":[
-["100 Member","Rp10.000"],
-["200 Member","Rp21.000"],
-["300 Member","Rp31.000"],
-["400 Member","Rp41.000"],
-["500 Member","Rp51.000"],
-["600 Member","Rp61.000"],
-["700 Member","Rp71.000"],
-["800 Member","Rp81.000"],
-["900 Member","Rp91.000"],
-["1.000 Member","Rp101.000"],
-["1.350 Member","Rp140.000"],
-["Full Member","Rp170.000"]
+["100 Member","Rp10.000"],["200 Member","Rp21.000"],
+["300 Member","Rp31.000"],["400 Member","Rp41.000"],
+["500 Member","Rp51.000"],["600 Member","Rp61.000"],
+["700 Member","Rp71.000"],["800 Member","Rp81.000"],
+["900 Member","Rp91.000"],["1.000 Member","Rp101.000"],
+["1.350 Member","Rp140.000"],["Full Member","Rp170.000"]
 ],
 "JPM VVIP":[
-["50 Member","Rp8.000"],
-["100 Member","Rp15.000"],
-["200 Member","Rp30.000"],
-["300 Member","Rp45.000"],
-["400 Member","Rp60.000"],
-["500 Member","Rp75.000"],
-["600 Member","Rp90.000"],
-["700 Member","Rp105.000"],
-["800 Member","Rp120.000"],
-["900 Member","Rp135.000"],
+["50 Member","Rp8.000"],["100 Member","Rp15.000"],
+["200 Member","Rp30.000"],["300 Member","Rp45.000"],
+["400 Member","Rp60.000"],["500 Member","Rp75.000"],
+["600 Member","Rp90.000"],["700 Member","Rp105.000"],
+["800 Member","Rp120.000"],["900 Member","Rp135.000"],
 ["1.000 Member","Rp150.000"]
 ]
 };
@@ -419,32 +258,241 @@ const prices={
 const jasher={
 "15 LPM":[
 ["1 Hari","Rp1.000"],["2 Hari","Rp2.000"],
-["3 Hari","Rp3.000"],["4 Hari","Rp4.000"],
-["5 Hari","Rp5.000"]
+["3 Hari","Rp3.000"],["4 Hari","Rp4.000"],["5 Hari","Rp5.000"]
 ],
 "25 LPM":[
 ["1 Hari","Rp2.000"],["2 Hari","Rp4.000"],
-["3 Hari","Rp6.000"],["4 Hari","Rp8.000"],
-["5 Hari","Rp10.000"]
+["3 Hari","Rp6.000"],["4 Hari","Rp8.000"],["5 Hari","Rp10.000"]
 ],
 "50 LPM":[
 ["1 Hari","Rp4.000"],["2 Hari","Rp8.000"],
-["3 Hari","Rp12.000"],["4 Hari","Rp16.000"],
-["5 Hari","Rp20.000"]
+["3 Hari","Rp12.000"],["4 Hari","Rp16.000"],["5 Hari","Rp20.000"]
 ],
 "100 LPM":[
 ["1 Hari","Rp7.000"],["2 Hari","Rp14.000"],
-["3 Hari","Rp21.000"],["4 Hari","Rp28.000"],
-["5 Hari","Rp35.000"]
+["3 Hari","Rp21.000"],["4 Hari","Rp28.000"],["5 Hari","Rp35.000"]
 ]
 };
+
+// PAKET DATA
+// Format: [kuota, masa aktif, harga]
+const dataProducts={
+
+"AXIS":[
+["8 GB","1 hari","Rp9.000"],
+["15 GB","1 hari","Rp10.000"],
+["5 GB","2 hari","Rp11.000"],
+["7 GB","2 hari","Rp12.000"],
+["10 GB","2 hari","Rp13.000"],
+["3 GB","3 hari","Rp12.000"],
+["5 GB","3 hari","Rp13.500"],
+["7 GB","3 hari","Rp15.000"],
+["10 GB","3 hari","Rp15.700"],
+["5 GB","5 hari","Rp15.000"],
+["7 GB","5 hari","Rp17.000"],
+["10 GB","5 hari","Rp18.000"],
+["16 GB","5 hari","Rp24.000"],
+["25 GB","5 hari","Rp29.000"],
+["50 GB","5 hari","Rp36.000"],
+["4 GB","7 hari","Rp20.000"],
+["10 GB","7 hari","Rp24.000"],
+["14 GB","7 hari","Rp25.000"],
+["7 GB","14 hari","Rp25.000"],
+["10 GB","14 hari","Rp35.000"],
+["15 GB","14 hari","Rp39.000"],
+["25 GB","14 hari","Rp47.500"],
+["7 GB","28 hari","Rp34.000"],
+["10 GB","28 hari","Rp39.000"],
+["30 GB","29 hari","Rp67.000"]
+],
+
+"Indosat":[
+["5 GB","1 hari","Rp9.000"],
+["7 GB","1 hari","Rp10.000"],
+["10 GB","1 hari","Rp11.000"],
+["5 GB","2 hari","Rp11.500"],
+["7 GB","2 hari","Rp12.000"],
+["15 GB","2 hari","Rp15.000"],
+["4 GB","3 hari","Rp14.500"],
+["7 GB","3 hari","Rp15.000"],
+["10 GB","3 hari","Rp16.000"],
+["5 GB","5 hari","Rp17.000"],
+["10 GB","5 hari","Rp20.000"],
+["5 GB","7 hari","Rp17.000"],
+["7,5 GB","7 hari","Rp18.000"],
+["15 GB","7 hari","Rp25.000"],
+["22 GB","7 hari","Rp31.000"],
+["7 GB","10 hari","Rp23.000"],
+["9 GB","10 hari","Rp25.000"],
+["9 GB","14 hari","Rp26.000"],
+["15 GB","14 hari","Rp38.000"],
+["28 GB","14 hari","Rp48.000"],
+["Freedom 10 GB","28 hari","Rp40.000"],
+["Freedom 20 GB","28 hari","Rp56.000"],
+["Freedom 30 GB","28 hari","Rp66.000"],
+["Freedom 50 GB","28 hari","Rp88.000"],
+["Freedom 100 GB","28 hari","Rp113.000"],
+["Freedom 150 GB","28 hari","Rp140.000"]
+],
+
+"XL":[
+["10 GB","1 hari","Rp9.000"],
+["12 GB","1 hari","Rp12.000"],
+["7 GB","2 hari","Rp12.000"],
+["15 GB","2 hari","Rp15.000"],
+["6 GB","3 hari","Rp14.000"],
+["10 GB","3 hari","Rp16.000"],
+["20 GB","3 hari","Rp22.000"],
+["7 GB","5 hari","Rp17.000"],
+["10 GB","5 hari","Rp20.000"],
+["5 GB","7 hari","Rp17.000"],
+["15 GB","7 hari","Rp25.000"],
+["22 GB","7 hari","Rp31.000"],
+["7 GB","10 hari","Rp22.000"],
+["11 GB","10 hari","Rp29.000"],
+["7 GB","14 hari","Rp25.000"],
+["9 GB","14 hari","Rp29.000"],
+["15 GB","14 hari","Rp38.000"],
+["28 GB","14 hari","Rp49.000"],
+["10 GB","28 hari","Rp44.000"],
+["15 GB","28 hari","Rp47.000"],
+["28 GB","28 hari","Rp67.000"],
+["100 GB","28 hari","Rp100.000"]
+],
+
+"Smartfren":[
+["1 GB","3 hari","Rp11.000"],
+["2 GB","3 hari","Rp12.000"],
+["4 GB","3 hari","Rp14.000"],
+["4 GB","5 hari","Rp17.000"],
+["1 GB","7 hari","Rp11.000"],
+["6 GB","7 hari","Rp19.000"],
+["10 GB","7 hari","Rp22.000"],
+["7,5 GB","14 hari","Rp24.000"],
+["15 GB","14 hari","Rp38.000"],
+["7 GB","30 hari","Rp37.000"]
+],
+
+"Telkomsel":[
+["4 GB","1 hari","Rp9.000"],
+["7 GB","1 hari","Rp10.000"],
+["5 GB","2 hari","Rp14.000"],
+["7 GB","2 hari","Rp14.000"],
+["2 GB","3 hari","Rp13.000"],
+["5 GB","3 hari","Rp15.000"],
+["7 GB","3 hari","Rp16.000"],
+["4 GB","5 hari","Rp17.000"],
+["7 GB","5 hari","Rp19.000"],
+["11 GB","5 hari","Rp25.000"],
+["2 GB","7 hari","Rp17.000"],
+["5 GB","7 hari","Rp22.000"],
+["7 GB","7 hari","Rp23.000"],
+["11 GB","7 hari","Rp30.000"],
+["10 GB","28 hari","Rp48.000"],
+["17 GB","28 hari","Rp59.000"],
+["25 GB","28 hari","Rp75.000"],
+["50 GB","28 hari","Rp100.000"]
+],
+
+"by.U":[
+["10 GB","1 hari","Rp9.000"],
+["6 GB","2 hari","Rp12.000"],
+["12 GB","2 hari","Rp14.000"],
+["2 GB","3 hari","Rp13.500"],
+["6 GB","3 hari","Rp14.000"],
+["8 GB","3 hari","Rp15.000"],
+["7,5 GB","5 hari","Rp16.000"],
+["10 GB","5 hari","Rp17.000"],
+["4 GB","7 hari","Rp15.000"],
+["6,5 GB","7 hari","Rp16.000"],
+["10 GB","7 hari","Rp22.000"],
+["14 GB","7 hari","Rp24.000"],
+["7 GB","14 hari","Rp26.000"],
+["7 GB","28 hari","Rp36.000"],
+["10 GB","28 hari","Rp45.000"],
+["14 GB","28 hari","Rp50.000"],
+["65 GB","28 hari","Rp98.000"],
+["75 GB","28 hari","Rp155.000"]
+],
+
+"Tri":[
+["2 GB","1 hari","Rp7.000"],
+["10 GB","1 hari","Rp9.000"],
+["3 GB","2 hari","Rp11.000"],
+["5 GB","2 hari","Rp12.000"],
+["10 GB","2 hari","Rp14.000"],
+["1 GB","1 hari","Rp9.000"],
+["5 GB","3 hari","Rp14.000"],
+["11 GB","3 hari","Rp17.000"],
+["5 GB","5 hari","Rp17.000"],
+["7 GB","5 hari","Rp18.000"],
+["10 GB","5 hari","Rp20.000"],
+["15 GB","5 hari","Rp27.000"],
+["1,5 GB","7 hari","Rp11.000"],
+["6 GB","7 hari","Rp23.000"],
+["10 GB","7 hari","Rp24.000"],
+["15 GB","7 hari","Rp26.000"],
+["26 GB","7 hari","Rp36.000"],
+["8 GB","14 hari","Rp28.000"],
+["12 GB","14 hari","Rp30.000"],
+["7 GB","28 hari","Rp32.000"],
+["11 GB","28 hari","Rp41.000"],
+["15 GB","28 hari","Rp50.000"],
+["23 GB","28 hari","Rp58.000"]
+]
+
+};
+
+// PULSA REGULER
+const pulsa=[
+["Rp5.000","Rp6.000"],
+["Rp10.000","Rp12.000"],
+["Rp15.000","Rp17.000"],
+["Rp20.000","Rp22.000"],
+["Rp25.000","Rp27.000"],
+["Rp30.000","Rp32.000"],
+["Rp35.000","Rp37.000"],
+["Rp40.000","Rp42.000"],
+["Rp45.000","Rp47.000"],
+["Rp50.000","Rp52.000"],
+["Rp55.000","Rp57.000"],
+["Rp60.000","Rp62.000"],
+["Rp65.000","Rp67.000"],
+["Rp70.000","Rp72.000"],
+["Rp80.000","Rp82.000"],
+["Rp85.000","Rp87.000"],
+["Rp90.000","Rp92.000"],
+["Rp100.000","Rp103.000"],
+["Rp115.000","Rp118.000"],
+["Rp125.000","Rp128.000"],
+["Rp150.000","Rp153.000"],
+["Rp175.000","Rp178.000"],
+["Rp200.000","Rp204.000"],
+["Rp225.000","Rp229.000"],
+["Rp250.000","Rp254.000"],
+["Rp300.000","Rp305.000"],
+["Rp400.000","Rp405.000"],
+["Rp500.000","Rp505.000"]
+];
+
+// TOKEN PLN
+const pln=[
+["Rp5.000","Rp7.000"],
+["Rp10.000","Rp12.000"],
+["Rp15.000","Rp17.000"],
+["Rp20.000","Rp22.000"],
+["Rp25.000","Rp27.000"],
+["Rp50.000","Rp53.000"],
+["Rp100.000","Rp103.000"],
+["Rp200.000","Rp203.000"],
+["Rp500.000","Rp505.000"],
+["Rp1.000.000","Rp1.010.000"]
+];
 
 let currentCategory="";
 
 function showSlide(id){
-document.querySelectorAll(".slide").forEach(s=>{
-s.classList.remove("active");
-});
+document.querySelectorAll(".slide").forEach(s=>s.classList.remove("active"));
 document.getElementById(id).classList.add("active");
 window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -456,12 +504,8 @@ const el=document.createElement("div");
 el.className="service";
 el.innerHTML=`
 <div class="icon">${s.icon}</div>
-<div>
-<h3>${s.name}</h3>
-<small>${s.desc}</small>
-</div>
-<span class="arrow">›</span>
-`;
+<div><h3>${s.name}</h3><small>${s.desc}</small></div>
+<span class="arrow">›</span>`;
 el.onclick=()=>openService(i);
 grid.appendChild(el);
 });
@@ -470,43 +514,58 @@ function openService(i){
 const s=services[i];
 currentCategory=s.name;
 document.getElementById("categoryTitle").textContent=s.name;
-
 const sub=document.getElementById("subGrid");
 sub.innerHTML="";
 
-s.items.forEach((item,index)=>{
+s.items.forEach(item=>{
 const b=document.createElement("div");
 b.className="product";
 b.innerHTML=`
 <div class="product-icon">${s.icon}</div>
-<h3>${item}</h3>
-<span>›</span>
-`;
+<h3>${item}</h3><span>›</span>`;
 b.onclick=()=>openProduct(item);
 sub.appendChild(b);
 });
-
 showSlide("category");
 }
 
 function orderURL(item){
-return "https://wa.me/"+admin+"?text="+
-encodeURIComponent("Halo admin ABY NEXORA, saya ingin membeli "+item+".");
+const message=
+"Halo admin ABY NEXORA!\n"+
+"Saya ingin memesan:\n"+
+item+"\n\n"+
+"Nama:\nNomor tujuan:\n\n"+
+"Mohon diproses. Terima kasih.";
+return "https://wa.me/"+admin+"?text="+encodeURIComponent(message);
 }
 
 function makeTable(rows,item){
 return `
 <table class="price-list">
+<tr><th>Produk</th><th>Harga</th><th>Pesan</th></tr>
+${rows.map(r=>`
 <tr>
-<th>Produk</th>
-<th>Harga</th>
-<th></th>
+<td>${r[0]}</td>
+<td>${r[1]}</td>
+<td><a class="buy-small" target="_blank" rel="noopener"
+href="${orderURL(item+" - "+r[0]+" - "+r[1])}">BELI</a></td>
+</tr>`).join("")}
+</table>`;
+}
+
+function makeDataTable(rows,item){
+return `
+<table class="price-list">
+<tr>
+<th>Paket</th><th>Aktif</th><th>Harga</th><th></th>
 </tr>
 ${rows.map(r=>`
 <tr>
 <td>${r[0]}</td>
 <td>${r[1]}</td>
-<td><a class="buy-small" target="_blank" rel="noopener" href="${orderURL(item+" "+r[0])}">BELI</a></td>
+<td>${r[2]}</td>
+<td><a class="buy-small" target="_blank" rel="noopener"
+href="${orderURL(item+" - "+r[0]+" - "+r[1]+" - "+r[2])}">BELI</a></td>
 </tr>`).join("")}
 </table>`;
 }
@@ -525,10 +584,34 @@ ${makeTable(prices[item],item)}
 }
 else if(item==="Jasher"){
 html=Object.entries(jasher).map(([lpm,rows])=>`
-<div class="detail-card" style="margin-bottom:13px">
+<div class="detail-card">
 <h3>${lpm}</h3>
 ${makeTable(rows,"Jasher "+lpm)}
 </div>`).join("");
+}
+else if(dataProducts[item]){
+html=`
+<div class="detail-card">
+<h3>Paket Data ${item}</h3>
+<p>Pilih paket data yang ingin kamu pesan.</p>
+${makeDataTable(dataProducts[item],item)}
+</div>`;
+}
+else if(item==="Pulsa Reguler"){
+html=`
+<div class="detail-card">
+<h3>Pulsa Reguler</h3>
+<p>Pilih nominal pulsa yang ingin kamu pesan.</p>
+${makeTable(pulsa,"Pulsa Reguler")}
+</div>`;
+}
+else if(item==="PLN"){
+html=`
+<div class="detail-card">
+<h3>Token Listrik PLN</h3>
+<p>Pilih nominal token listrik yang ingin kamu pesan.</p>
+${makeTable(pln,"Token PLN")}
+</div>`;
 }
 else{
 html=`
@@ -540,7 +623,7 @@ Silakan hubungi admin untuk informasi harga,
 pilihan produk, dan ketersediaan.
 </p>
 <a class="order" target="_blank" rel="noopener"
-href="${orderURL(item)}">BELI SEKARANG ↗</a>
+href="${orderURL(item)}">HUBUNGI ADMIN ↗</a>
 </div>`;
 }
 
@@ -548,6 +631,5 @@ document.getElementById("productContent").innerHTML=html;
 showSlide("product");
 }
 </script>
-
 </body>
 </html>
